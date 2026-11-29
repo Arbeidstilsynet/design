@@ -27,7 +27,7 @@ jobs:
           fetch-depth: 0
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
       - name: Mark Chromatic as skipped
-        uses: chromaui/action@2b75e3340bcec86b4ae38c6a10f14831114e8137 # v18
+        uses: chromaui/action@0a7067e5ffc663a631b14db505d8a94b26e1bf2f # v18
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           workingDir: apps/storybook
@@ -54,7 +54,7 @@ jobs:
       - name: Build CSS
         run: pnpm --filter @arbeidstilsynet/design-css build
       - name: Run Chromatic
-        uses: chromaui/action@2b75e3340bcec86b4ae38c6a10f14831114e8137 # v18
+        uses: chromaui/action@0a7067e5ffc663a631b14db505d8a94b26e1bf2f # v18
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           workingDir: apps/storybook
