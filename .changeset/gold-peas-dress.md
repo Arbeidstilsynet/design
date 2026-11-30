@@ -1,5 +1,5 @@
 ---
-"@arbeidstilsynet/design-css": minor
+"@arbeidstilsynet/design-css": patch
 ---
 
-Center the header illustration and reduce gap between illustration and logo
+**Header**: Center the header illustration and reduce gap between illustration and logo
