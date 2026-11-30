@@ -1,5 +1,13 @@
 # @arbeidstilsynet/design-css
 
+## 0.12.6
+
+Released: 2026-11-30
+
+### Patch Changes
+
+- **Header**: Center the header illustration and reduce gap between illustration and logo ([#1493](https://github.com/Arbeidstilsynet/design/pull/1493))
+
 ## 0.12.5
 
 Released: 2026-10-28
