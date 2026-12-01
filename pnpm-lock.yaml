@@ -196,8 +196,8 @@ importers:
         specifier: 1.0.1
         version: 1.0.1
       '@changesets/types':
-        specifier: 7.0.0
-        version: 7.0.0
+        specifier: 7.1.0
+        version: 7.1.0
       '@digdir/designsystemet':
         specifier: 1.23.0
         version: 1.23.0(@types/node@26.6.11)
@@ -594,10 +594,6 @@ packages:
 
   '@changesets/should-skip-package@1.0.1':
     resolution: {integrity: sha512-dWyV0BrdwMYEhUYOa/qqjiXak/G/YKNJJj9bJQXFW9mwar0edWf/IZUmNpFqjKB/lEopbepvrQkXdR6Gx0jgWw==}
-    engines: {node: ^22.11 || ^24 || >=26}
-
-  '@changesets/types@7.0.0':
-    resolution: {integrity: sha512-c5GoiQyt3pxiXjrWSNoP8/GRf4kG+VnKzovx1OQM8dYYALlSwgedmkPmJ+ZqGxqwg9D3Bkj85Uo4KLd5BN3A0w==}
     engines: {node: ^22.11 || ^24 || >=26}
 
   '@changesets/types@7.1.0':
@@ -4348,7 +4344,7 @@ snapshots:
     dependencies:
       '@changesets/get-dependents-graph': 3.0.1
       '@changesets/should-skip-package': 1.0.1
-      '@changesets/types': 7.0.0
+      '@changesets/types': 7.1.0
       '@manypkg/get-packages': 3.1.0
       picomatch: 4.0.7
 
@@ -4404,8 +4400,6 @@ snapshots:
   '@changesets/should-skip-package@1.0.1':
     dependencies:
       '@changesets/types': 7.1.0
-
-  '@changesets/types@7.0.0': {}
 
   '@changesets/types@7.1.0': {}
 
