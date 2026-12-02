@@ -208,6 +208,12 @@ export * from "../../../packages/react/src";
 
   const componentBlocks = components.map(({ name, subs }) => {
     const decl = declName(name);
+    // When both Foo and EXPERIMENTAL_Foo are exported (during graduation),
+    // re-export the stable wrapper under the experimental alias instead of
+    // declaring a duplicate function.
+    if (decl !== name && wrappedNames.has(decl)) {
+      return `export { ${decl} as ${name} };`;
+    }
     // Re-export under the original (e.g. EXPERIMENTAL_-prefixed) name so the
     // package's public API and story imports are unchanged.
     const aliasExport = decl === name ? "" : `\nexport { ${decl} as ${name} };`;

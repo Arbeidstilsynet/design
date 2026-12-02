@@ -9,6 +9,7 @@ export type * from "@digdir/designsystemet-react";
 export {
   Alert,
   Avatar,
+  AvatarStack,
   Badge,
   BadgePosition,
   Breadcrumbs,

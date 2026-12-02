@@ -45,6 +45,10 @@ export function Avatar(props: ComponentProps<typeof Base.Avatar>) {
   return <Base.Avatar {...props} />;
 }
 
+export function AvatarStack(props: ComponentProps<typeof Base.AvatarStack>) {
+  return <Base.AvatarStack {...props} />;
+}
+
 export const Badge = Object.assign(
   function Badge(props: ComponentProps<typeof Base.Badge>) {
     return <Base.Badge {...props} />;
@@ -219,9 +223,6 @@ export function DropdownTriggerContext(props: ComponentProps<typeof Base.Dropdow
   return <Base.DropdownTriggerContext {...props} />;
 }
 
-function AvatarStack(props: ComponentProps<typeof Base.EXPERIMENTAL_AvatarStack>) {
-  return <Base.EXPERIMENTAL_AvatarStack {...props} />;
-}
 export { AvatarStack as EXPERIMENTAL_AvatarStack };
 
 const Suggestion = Object.assign(

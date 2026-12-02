@@ -72,13 +72,8 @@ Avatar stack uses CSS `mask` to create the visible space between avatars. This c
 
 ## React
 
-{/* Gnist: start, fixes upstream: @arbeidstilsynet/design-react exports EXPERIMENTAL_AvatarStack (AvatarStack not yet re-exported in digdir.ts) */}
-
 ```tsx
-import {
-  EXPERIMENTAL_AvatarStack as AvatarStack,
-  Avatar,
-} from "@arbeidstilsynet/design-react";
+import { AvatarStack, Avatar } from "@arbeidstilsynet/design-react";
 
 <AvatarStack aria-label="contributors">
   <li>
@@ -91,8 +86,6 @@ import {
   </li>
 </AvatarStack>;
 ```
-
-{/* Gnist: end */}
 
 <Canvas of={AvatarStackStories.Preview} />
 

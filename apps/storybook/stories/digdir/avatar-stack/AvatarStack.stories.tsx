@@ -1,11 +1,10 @@
 // upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/avatar-stack/avatar-stack.stories.tsx
 // upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/avatar-stack/metadata.json
 
-// Gnist: @arbeidstilsynet/design-react exports EXPERIMENTAL_AvatarStack (AvatarStack not yet re-exported in digdir.ts).
 import {
   Avatar,
   Checkbox,
-  EXPERIMENTAL_AvatarStack,
+  AvatarStack,
   Field,
   Label,
   Tooltip,
@@ -23,7 +22,7 @@ import cat6 from "../../assets/img/cats/Cat 6.jpg";
 
 const meta = preview.meta({
   title: "designsystemet.no/AvatarStack",
-  component: EXPERIMENTAL_AvatarStack,
+  component: AvatarStack,
   tags: ["!autodocs"],
   parameters: {
     docs: {
@@ -42,7 +41,7 @@ const meta = preview.meta({
 
 export const Preview = meta.story({
   render: (args) => (
-    <EXPERIMENTAL_AvatarStack {...args}>
+    <AvatarStack {...args}>
       <li>
         <Avatar aria-label="cat">
           <img src={cat1} alt="" />
@@ -62,7 +61,7 @@ export const Preview = meta.story({
       <li>
         <Avatar aria-label="Ola Nordman">on</Avatar>
       </li>
-    </EXPERIMENTAL_AvatarStack>
+    </AvatarStack>
   ),
 });
 
@@ -142,7 +141,7 @@ export const Playground = meta.story({
           </Field>
         </fieldset>
         <br />
-        <EXPERIMENTAL_AvatarStack
+        <AvatarStack
           expandable={expandable || undefined}
           style={
             {
@@ -177,7 +176,7 @@ export const Playground = meta.story({
             </Avatar>
           </li>
           <li>+10</li>
-        </EXPERIMENTAL_AvatarStack>
+        </AvatarStack>
       </>
     );
   },
@@ -200,7 +199,7 @@ export const Expandable = meta.story({
     >
       <fieldset>
         <legend>expandable</legend>
-        <EXPERIMENTAL_AvatarStack expandable>
+        <AvatarStack expandable>
           <li>
             <Avatar aria-label="">
               <img src={cat1} alt="" />
@@ -221,11 +220,11 @@ export const Expandable = meta.story({
               <img src={cat6} alt="" />
             </Avatar>
           </li>
-        </EXPERIMENTAL_AvatarStack>
+        </AvatarStack>
       </fieldset>
       <fieldset>
         <legend>expandable="fixed"</legend>
-        <EXPERIMENTAL_AvatarStack expandable="fixed">
+        <AvatarStack expandable="fixed">
           <li>
             <Avatar aria-label="">
               <img src={cat1} alt="" />
@@ -246,7 +245,7 @@ export const Expandable = meta.story({
               <img src={cat6} alt="" />
             </Avatar>
           </li>
-        </EXPERIMENTAL_AvatarStack>
+        </AvatarStack>
       </fieldset>
     </div>
   ),
@@ -259,7 +258,7 @@ export const Expandable = meta.story({
 
 export const Radius = meta.story({
   render: () => (
-    <EXPERIMENTAL_AvatarStack
+    <AvatarStack
       aria-label="example of square avatars"
       expandable
       style={
@@ -291,7 +290,7 @@ export const Radius = meta.story({
           <img src={cat4} alt="" />
         </Avatar>
       </li>
-    </EXPERIMENTAL_AvatarStack>
+    </AvatarStack>
   ),
   parameters: {
     customStyles: {
@@ -302,7 +301,7 @@ export const Radius = meta.story({
 
 export const DataSize = meta.story({
   render: () => (
-    <EXPERIMENTAL_AvatarStack
+    <AvatarStack
       style={
         {
           "--dsc-avatar-stack-size": "clamp(5rem, 1.5rem + 2vw, 10rem)",
@@ -329,7 +328,7 @@ export const DataSize = meta.story({
           <img src={cat1} alt="" />
         </Avatar>
       </li>
-    </EXPERIMENTAL_AvatarStack>
+    </AvatarStack>
   ),
   parameters: {
     customStyles: {
@@ -340,7 +339,7 @@ export const DataSize = meta.story({
 
 export const Gap = meta.story({
   render: () => (
-    <EXPERIMENTAL_AvatarStack
+    <AvatarStack
       style={
         {
           "--dsc-avatar-stack-gap": "6px",
@@ -359,7 +358,7 @@ export const Gap = meta.story({
       <li>
         <Avatar aria-label="">DD</Avatar>
       </li>
-    </EXPERIMENTAL_AvatarStack>
+    </AvatarStack>
   ),
   parameters: {
     customStyles: {
@@ -371,7 +370,7 @@ export const Gap = meta.story({
 export const AdditionalAvatars = meta.story({
   render: () => (
     <>
-      <EXPERIMENTAL_AvatarStack>
+      <AvatarStack>
         <li>
           <Avatar aria-label="">
             <img src={cat1} alt="" />
@@ -394,8 +393,8 @@ export const AdditionalAvatars = meta.story({
             +14
           </Avatar>
         </li>
-      </EXPERIMENTAL_AvatarStack>
-      <EXPERIMENTAL_AvatarStack>
+      </AvatarStack>
+      <AvatarStack>
         <li>
           <Avatar aria-label="">
             <img src={cat1} alt="" />
@@ -413,7 +412,7 @@ export const AdditionalAvatars = meta.story({
           <Avatar aria-label="">on</Avatar>
         </li>
         <li>+14</li>
-      </EXPERIMENTAL_AvatarStack>
+      </AvatarStack>
     </>
   ),
   parameters: {
@@ -428,7 +427,7 @@ export const WithTooltipAndLink = meta.story({
     <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--ds-size-4)" }}>
       <fieldset>
         <legend>Link + Tooltip</legend>
-        <EXPERIMENTAL_AvatarStack aria-label="contributors">
+        <AvatarStack aria-label="contributors">
           <li>
             <Tooltip content="Ola Cat">
               <Avatar aria-label="" asChild>
@@ -463,11 +462,11 @@ export const WithTooltipAndLink = meta.story({
               </Avatar>
             </Tooltip>
           </li>
-        </EXPERIMENTAL_AvatarStack>
+        </AvatarStack>
       </fieldset>
       <fieldset>
         <legend>Link + Tooltip expandable</legend>
-        <EXPERIMENTAL_AvatarStack expandable="fixed" aria-label="contributors">
+        <AvatarStack expandable="fixed" aria-label="contributors">
           <li>
             <Tooltip content="Ola Cat">
               <Avatar aria-label="" asChild>
@@ -502,7 +501,7 @@ export const WithTooltipAndLink = meta.story({
               </Avatar>
             </Tooltip>
           </li>
-        </EXPERIMENTAL_AvatarStack>
+        </AvatarStack>
       </fieldset>
     </div>
   ),
