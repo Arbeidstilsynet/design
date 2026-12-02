@@ -1,4 +1,4 @@
-{/* upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/avatar-stack/en/code.mdx */}
+{/* upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/avatar-stack/en/code.mdx */}
 
 import {
   Canvas,
@@ -72,6 +72,8 @@ Avatar stack uses CSS `mask` to create the visible space between avatars. This c
 
 ## React
 
+{/* Gnist: start, fixes upstream: @arbeidstilsynet/design-react exports EXPERIMENTAL_AvatarStack (AvatarStack not yet re-exported in digdir.ts) */}
+
 ```tsx
 import {
   EXPERIMENTAL_AvatarStack as AvatarStack,
@@ -89,6 +91,8 @@ import {
   </li>
 </AvatarStack>;
 ```
+
+{/* Gnist: end */}
 
 <Canvas of={AvatarStackStories.Preview} />
 

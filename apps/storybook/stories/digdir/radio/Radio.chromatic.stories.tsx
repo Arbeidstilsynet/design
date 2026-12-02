@@ -1,4 +1,4 @@
-// upstream: digdir/designsystemet@v1.23.0 packages/react/src/components/radio/radio.chromatic.tsx
+// upstream: digdir/designsystemet@v1.24.1 packages/react/src/components/radio/radio.chromatic.tsx
 
 import { Radio } from "@arbeidstilsynet/design-react";
 import preview from "../../../.storybook/preview";

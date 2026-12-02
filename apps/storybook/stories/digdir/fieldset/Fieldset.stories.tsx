@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/fieldset/fieldset.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/fieldset/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/fieldset/fieldset.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/fieldset/metadata.json
 
 import {
   Checkbox,

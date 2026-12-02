@@ -1,10 +1,12 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/search/search.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/search/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/search/search.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/search/metadata.json
 
 import {
   Button,
   Divider,
+  EXPERIMENTAL_Suggestion,
   Field,
+  Input,
   Label,
   Paragraph,
   Search,
@@ -38,55 +40,57 @@ const meta = preview.meta({
   },
 });
 
-export const Preview = meta.story({
-  render: (args) => (
-    <Search {...args}>
-      <Search.Input type="text" aria-label="Search" />
-      <Search.Clear />
-      <Button>Search</Button>
-    </Search>
-  ),
-});
+export const Preview = meta.story(() => (
+  <Input type="search" aria-label="Search" />
+));
+
+export const WithInput = meta.story(() => (
+  <Field>
+    <Label>Search</Label>
+    <Input type="search" />
+  </Field>
+));
 
 export const WithLabel = meta.story(() => (
   <Field>
     <Label>Search for cats</Label>
-    <Search>
-      <Search.Input type="text" name="cat-search" />
-      <Search.Clear />
-      <Button>Search</Button>
-    </Search>
+    <EXPERIMENTAL_Suggestion>
+      <EXPERIMENTAL_Suggestion.Input type="text" name="cat-search" />
+      <EXPERIMENTAL_Suggestion.Clear />
+      <Button type="submit">Search</Button>
+    </EXPERIMENTAL_Suggestion>
   </Field>
 ));
 
-export const Variants = meta.story(() => (
+export const WithClear = meta.story(() => (
+  <EXPERIMENTAL_Suggestion>
+    <EXPERIMENTAL_Suggestion.Input type="search" aria-label="Search" />
+    <EXPERIMENTAL_Suggestion.Clear />
+  </EXPERIMENTAL_Suggestion>
+));
+
+export const WithSearchButton = meta.story(() => (
   <>
-    <Search>
-      <Search.Input aria-label="Search" />
-      <Search.Clear />
-    </Search>
+    <EXPERIMENTAL_Suggestion>
+      <EXPERIMENTAL_Suggestion.Input type="text" aria-label="Search" />
+      <EXPERIMENTAL_Suggestion.Clear />
+      <Button type="submit">Search</Button>
+    </EXPERIMENTAL_Suggestion>
 
     <Divider style={{ marginTop: "var(--ds-size-4)" }} />
 
-    <Search>
-      <Search.Input type="text" aria-label="Search" />
-      <Search.Clear />
-      <Button>Search</Button>
-    </Search>
-
-    <Divider style={{ marginTop: "var(--ds-size-4)" }} />
-
-    <Search>
-      <Search.Input type="text" aria-label="Search" />
-      <Search.Clear />
-      <Button variant="secondary">Search</Button>
-    </Search>
+    <EXPERIMENTAL_Suggestion>
+      <EXPERIMENTAL_Suggestion.Input type="text" aria-label="Search" />
+      <EXPERIMENTAL_Suggestion.Clear />
+      <Button type="submit" variant="secondary">
+        Search
+      </Button>
+    </EXPERIMENTAL_Suggestion>
   </>
 ));
 
 export const Form = meta.story({
   render: function Form() {
-    const [value, setValue] = useState<string>();
     const [submittedValue, setSubmittedValue] = useState<string>();
 
     return (
@@ -95,19 +99,20 @@ export const Form = meta.story({
           onSubmit={(e) => {
             // Prevent navigation from Storybook
             e.preventDefault();
-            setSubmittedValue(value);
+            setSubmittedValue(
+              new FormData(e.currentTarget).get("search")?.toString(),
+            );
           }}
         >
-          <Search>
-            <Search.Input
+          <EXPERIMENTAL_Suggestion>
+            <EXPERIMENTAL_Suggestion.Input
               type="text"
+              name="search"
               aria-label="Search"
-              value={value}
-              onChange={(e) => setValue(e.target.value)}
             />
-            <Search.Clear />
-            <Search.Button />
-          </Search>
+            <EXPERIMENTAL_Suggestion.Clear />
+            <Button type="submit">Search</Button>
+          </EXPERIMENTAL_Suggestion>
         </form>
 
         <Paragraph data-size="md" style={{ marginTop: "var(--ds-size-2)" }}>

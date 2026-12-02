@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/switch/switch.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/switch/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/switch/switch.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/switch/metadata.json
 
 import {
   Divider,

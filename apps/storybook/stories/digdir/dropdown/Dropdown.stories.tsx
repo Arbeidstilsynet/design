@@ -1,9 +1,9 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/dropdown/dropdown.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/dropdown/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/dropdown/dropdown.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/dropdown/metadata.json
 
 import { Button, Dropdown } from "@arbeidstilsynet/design-react";
 import { ChevronDownIcon, ChevronUpIcon, LinkIcon } from "@navikt/aksel-icons";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { expect, waitFor } from "storybook/test";
 import preview from "../../../.storybook/preview";
 
@@ -153,19 +153,29 @@ export const Headings = meta.story({
 
 export const Controlled = meta.story({
   render: function Controlled() {
+    const dropdownRef = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState(false);
+    const id = useId();
+
+    useEffect(() => {
+      dropdownRef.current?.togglePopover(open);
+    }, [open]);
 
     return (
-      <Dropdown.TriggerContext>
-        <Dropdown.Trigger onClick={() => setOpen(!open)}>
+      <>
+        <Button popovertarget={id}>
           Dropdown
           {open ? (
-            <ChevronDownIcon aria-hidden />
+            <ChevronUpIcon aria-hidden="true" />
           ) : (
-            <ChevronUpIcon aria-hidden />
+            <ChevronDownIcon aria-hidden="true" />
           )}
-        </Dropdown.Trigger>
-        <Dropdown open={open} onClose={() => setOpen(false)}>
+        </Button>
+        <Dropdown
+          ref={dropdownRef}
+          id={id}
+          onToggle={(event) => setOpen(event.newState === "open")}
+        >
           <Dropdown.List>
             <Dropdown.Item>
               <Dropdown.Button onClick={() => setOpen(false)}>
@@ -179,23 +189,7 @@ export const Controlled = meta.story({
             </Dropdown.Item>
           </Dropdown.List>
         </Dropdown>
-      </Dropdown.TriggerContext>
+      </>
     );
   },
 });
-
-export const TriggerContext = meta.story(() => (
-  <Dropdown.TriggerContext>
-    <Dropdown.Trigger>Trigger</Dropdown.Trigger>
-    <Dropdown>
-      <Dropdown.List>
-        <Dropdown.Item>
-          <Dropdown.Button>Item 1</Dropdown.Button>
-        </Dropdown.Item>
-        <Dropdown.Item>
-          <Dropdown.Button>Item 2</Dropdown.Button>
-        </Dropdown.Item>
-      </Dropdown.List>
-    </Dropdown>
-  </Dropdown.TriggerContext>
-));

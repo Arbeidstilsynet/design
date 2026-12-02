@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/button/button.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/button/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/button/button.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/button/metadata.json
 
 import { Button, type ButtonProps } from "@arbeidstilsynet/design-react";
 import { PencilWritingIcon } from "@navikt/aksel-icons";

@@ -1,6 +1,7 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/avatar-stack/avatar-stack.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/avatar-stack/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/avatar-stack/avatar-stack.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/avatar-stack/metadata.json
 
+// Gnist: @arbeidstilsynet/design-react exports EXPERIMENTAL_AvatarStack (AvatarStack not yet re-exported in digdir.ts).
 import {
   Avatar,
   Checkbox,

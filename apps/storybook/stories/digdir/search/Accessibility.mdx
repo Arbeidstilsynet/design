@@ -1,4 +1,4 @@
-{/* upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/search/en/accessibility.mdx */}
+{/* upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/search/en/accessibility.mdx */}
 
 import { Meta, Subtitle, Title } from "@storybook/addon-docs/blocks";
 import { Alert } from "@arbeidstilsynet/design-react";
@@ -8,6 +8,13 @@ import * as SearchStories from "./Search.stories";
 
 <Title />
 <Subtitle />
+
+<Alert data-color="warning" className="sb-unstyled">
+  `Search` is deprecated and will be removed in the next major version. Read
+  [Search is being removed, what should you
+  do?](https://designsystemet.no/en/blog/search-is-being-removed-what-should-you-do)
+  to see how you can make your own search field.
+</Alert>
 
 <Alert data-color="info" className="sb-unstyled">
 

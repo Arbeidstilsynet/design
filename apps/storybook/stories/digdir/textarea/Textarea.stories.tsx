@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/textarea/textarea.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/textarea/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/textarea/textarea.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/textarea/metadata.json
 
 import { Field, Label, Textarea } from "@arbeidstilsynet/design-react";
 import preview from "../../../.storybook/preview";
@@ -24,10 +24,9 @@ const meta = preview.meta({
   },
 });
 
-const column = {
+const block = {
   customStyles: {
-    flexDirection: "column",
-    alignItems: "flex-start",
+    display: "block",
   },
 };
 
@@ -38,7 +37,7 @@ export const Preview = meta.story({
       <Textarea {...args} />
     </Field>
   ),
-  parameters: column,
+  parameters: block,
 });
 
 export const WithRows = meta.story({
@@ -48,7 +47,7 @@ export const WithRows = meta.story({
       <Textarea rows={6} />
     </Field>
   ),
-  parameters: column,
+  parameters: block,
 });
 
 export const Disabled = meta.story({
@@ -58,7 +57,7 @@ export const Disabled = meta.story({
       <Textarea disabled value="Disabled textarea" />
     </Field>
   ),
-  parameters: column,
+  parameters: block,
 });
 
 export const ReadOnly = meta.story({
@@ -75,5 +74,5 @@ export const ReadOnly = meta.story({
       />
     </Field>
   ),
-  parameters: column,
+  parameters: block,
 });

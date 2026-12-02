@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/chip/chip.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/chip/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/chip/chip.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/chip/metadata.json
 
 import { Chip } from "@arbeidstilsynet/design-react";
 import { Fragment, useId } from "react";

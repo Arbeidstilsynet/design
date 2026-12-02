@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/dialog/dialog.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/dialog/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/dialog/dialog.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/dialog/metadata.json
 
 import {
   Button,
@@ -31,7 +31,7 @@ const meta = preview.meta({
   parameters: {
     docs: {
       subtitle:
-        "There are two types of dialogs: modal and non-modal. A modal dialog requires users to take action before they can continue using the page. A non-modal dialog allows users to continue using the page, even while the dialog is open.",
+        "There are two types of dialogs: modal and non-modal. When a modal dialog is open, the rest of the page is dimmed, and users can only interact with content inside the dialog. A non-modal dialog allows users to continue using the page, even while the dialog is open.",
     },
     customStyles: {
       display: "flex",
@@ -51,7 +51,10 @@ export const Preview = meta.story({
     return (
       <>
         <Button command="show-modal" commandfor={id}>
-          Open Dialog
+          Open modal Dialog
+        </Button>
+        <Button command="--show-non-modal" commandfor={id}>
+          Open non-modal Dialog
         </Button>
         <Dialog {...args} id={id}>
           <Heading style={{ marginBottom: "var(--ds-size-2)" }}>
@@ -67,7 +70,9 @@ export const Preview = meta.story({
   },
   // Gnist: open the dialog, so its snapshot shows the open state.
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Open Dialog" }));
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Open modal Dialog" }),
+    );
     const dialog = canvas.getByRole("dialog");
     await expect(dialog).toHaveAttribute("open");
     await waitFor(() => expect(dialog).toBeVisible());
@@ -110,22 +115,6 @@ export const WithCommand = meta.story({
     );
   },
 });
-
-export const TriggerContext = meta.story(() => (
-  <Dialog.TriggerContext>
-    <Dialog.Trigger>Open Dialog</Dialog.Trigger>
-    <Dialog>
-      <Heading style={{ marginBottom: "var(--ds-size-2)" }}>
-        Dialog header
-      </Heading>
-      <Paragraph style={{ marginBottom: "var(--ds-size-2)" }}>
-        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Blanditiis
-        doloremque obcaecati assumenda odio ducimus sunt et.
-      </Paragraph>
-      <Paragraph data-size="sm">Dialog footer</Paragraph>
-    </Dialog>
-  </Dialog.TriggerContext>
-));
 
 export const WithRef = meta.story({
   render: function WithRef() {

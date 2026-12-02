@@ -1,4 +1,4 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/checkbox/checkbox.dodont.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/checkbox/checkbox.dodont.tsx
 
 import {
   Checkbox,

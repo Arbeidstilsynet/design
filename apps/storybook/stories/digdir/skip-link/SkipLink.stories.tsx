@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/skip-link/skip-link.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/skip-link/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/skip-link/skip-link.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/skip-link/metadata.json
 
 import { Paragraph, SkipLink } from "@arbeidstilsynet/design-react";
 import { useId } from "react";

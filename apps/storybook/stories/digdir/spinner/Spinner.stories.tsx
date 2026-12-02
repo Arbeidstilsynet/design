@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/spinner/spinner.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/spinner/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/spinner/spinner.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/spinner/metadata.json
 
 import { Paragraph, Spinner } from "@arbeidstilsynet/design-react";
 import preview from "../../../.storybook/preview";

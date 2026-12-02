@@ -1,4 +1,4 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/switch/switch.dodont.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/switch/switch.dodont.tsx
 
 import { Fieldset, Switch } from "@arbeidstilsynet/design-react";
 import preview from "../../../.storybook/preview";

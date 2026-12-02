@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/link/link.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/link/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/link/link.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/link/metadata.json
 
 import { Link, Paragraph } from "@arbeidstilsynet/design-react";
 import { Chat2Icon } from "@navikt/aksel-icons";
