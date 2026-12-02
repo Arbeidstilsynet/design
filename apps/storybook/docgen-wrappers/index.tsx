@@ -223,8 +223,6 @@ export function DropdownTriggerContext(props: ComponentProps<typeof Base.Dropdow
   return <Base.DropdownTriggerContext {...props} />;
 }
 
-export { AvatarStack as EXPERIMENTAL_AvatarStack };
-
 const Suggestion = Object.assign(
   function Suggestion(props: ComponentProps<typeof Base.EXPERIMENTAL_Suggestion>) {
     return <Base.EXPERIMENTAL_Suggestion {...props} />;

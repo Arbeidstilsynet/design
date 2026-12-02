@@ -43,7 +43,6 @@ export {
   DropdownList,
   DropdownTrigger,
   DropdownTriggerContext,
-  EXPERIMENTAL_AvatarStack,
   EXPERIMENTAL_Suggestion,
   EXPERIMENTAL_SuggestionClear,
   EXPERIMENTAL_SuggestionEmpty,
