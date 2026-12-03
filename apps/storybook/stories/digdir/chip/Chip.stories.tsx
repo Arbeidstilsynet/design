@@ -2,7 +2,7 @@
 // upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/chip/metadata.json
 
 import { Chip } from "@arbeidstilsynet/design-react";
-import { Fragment, useId } from "react";
+import { useId } from "react";
 import preview from "../../../.storybook/preview";
 
 const meta = preview.meta({
@@ -67,63 +67,3 @@ export const Wrap = meta.story(() => (
     </Chip.Button>
   </div>
 ));
-
-// Gnist: unchecked chips in a selection of colours, covering what our
-// override changes. Keep this single matrix: it is the override's part of the
-// combined Chromatic snapshot in Chip.chromatic.stories.tsx.
-
-const chipColors = ["accent", "neutral", "info", "warning", "danger"] as const;
-const chipKinds = ["radio", "checkbox", "button", "disabled"] as const;
-
-const HelpText = ({ text }: { text: string }) => (
-  <span
-    style={{
-      fontSize: "var(--ds-font-size-3)",
-      color: `var(--ds-color-neutral-text-subtle)`,
-    }}
-  >
-    {text}
-  </span>
-);
-
-export const ColorMatrix = meta.story({
-  render: function ColorMatrix() {
-    const name = useId();
-
-    return (
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: `repeat(${chipKinds.length + 1}, max-content)`,
-          gap: "var(--ds-size-4)",
-          placeItems: "center",
-        }}
-      >
-        <div style={{ visibility: "hidden" }} />
-        {chipKinds.map((kind) => (
-          <HelpText key={kind} text={kind} />
-        ))}
-        {chipColors.map((color) => (
-          <Fragment key={color}>
-            <HelpText text={color} />
-            <Chip.Radio name={`${name}-${color}`} data-color={color}>
-              Radio
-            </Chip.Radio>
-            <Chip.Checkbox data-color={color}>Checkbox</Chip.Checkbox>
-            <Chip.Button data-color={color}>Button</Chip.Button>
-            <Chip.Checkbox data-color={color} disabled>
-              Disabled
-            </Chip.Checkbox>
-          </Fragment>
-        ))}
-      </div>
-    );
-  },
-  parameters: {
-    docs: {
-      source: {
-        code: `<Chip.Checkbox data-color={color}>Checkbox</Chip.Checkbox>`,
-      },
-    },
-  },
-});

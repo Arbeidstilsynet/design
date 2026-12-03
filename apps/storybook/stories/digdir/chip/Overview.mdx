@@ -1,22 +1,12 @@
 {/* upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/chip/en/overview.mdx */}
 
 import { Canvas, Meta, Subtitle, Title } from "@storybook/addon-docs/blocks";
-import { Alert } from "@arbeidstilsynet/design-react";
 import * as ChipStories from "./Chip.stories";
 
 <Meta of={ChipStories} name="Overview" />
 
 <Title />
 <Subtitle />
-
-{/* Gnist: start */}
-
-<Alert data-color="info" className="sb-unstyled">
-  Gnist overrides the styles of Chip. See [Gnist overrides](#gnist-overrides)
-  and [Overrides](?path=/docs/overrides--docs).
-</Alert>
-
-{/* Gnist: end */}
 
 <Canvas of={ChipStories.Preview} />
 
@@ -60,16 +50,3 @@ Avoid placing chip vertically. If you need to show options stacked vertically, u
 ## Text
 
 Chip should contain as few words as possible, preferably just one or two.
-
-{/* Gnist: start */}
-
-## Gnist overrides
-
-Gnist changes the background of unchecked chips from `surface-tinted` to
-`surface-default`, in every `data-color`. Checked and removable chips, and the
-hover and active states, are unchanged. This matrix shows unchecked chips in a
-selection of colours with our override applied.
-
-<Canvas of={ChipStories.ColorMatrix} />
-
-{/* Gnist: end */}
