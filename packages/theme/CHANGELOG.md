@@ -1,5 +1,13 @@
 # @arbeidstilsynet/design-theme
 
+## 0.10.1
+
+Released: 2026-12-03
+
+### Patch Changes
+
+- Regenerate design-tokens and theme with `@digdir/designsystemet` CLI `v1.24.1`. ([#1524](https://github.com/Arbeidstilsynet/design/pull/1524))
+
 ## 0.10.0
 
 Released: 2026-10-06
