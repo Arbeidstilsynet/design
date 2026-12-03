@@ -1,5 +1,5 @@
 ---
-"@arbeidstilsynet/design-css": patch
+"@arbeidstilsynet/design-css": minor
 ---
 
 **Button**: Remove Gnist style overrides; Button uses the Designsystemet styles.
