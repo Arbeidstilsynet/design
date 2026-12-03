@@ -13,7 +13,9 @@ Designsystemet version. Vocabulary is in `GLOSSARY.md`; the reasons are in
 Worked examples, one per kind of component. Read every file of the matching
 one before the first component of that kind, and match its shape:
 
-- override: `apps/storybook/stories/digdir-overrides/button/`
+- override: none today (`apps/storybook/stories/Overrides.mdx`). The last
+  one, Button, removed by #1528, is in history:
+  `git show a15e535:apps/storybook/stories/digdir-overrides/button/`
 - plain, static: `apps/storybook/stories/digdir/alert/`
 - plain, interactive: `apps/storybook/stories/digdir/dialog/` (subcomponents,
   `useId`, Preview `play`)

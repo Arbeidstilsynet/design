@@ -1,7 +1,6 @@
 {/* upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/button/en/overview.mdx */}
 
 import { Canvas, Meta, Subtitle, Title } from "@storybook/addon-docs/blocks";
-import { Alert } from "@arbeidstilsynet/design-react";
 import { DoDont } from "../../../../../packages/react/src/docs-components/DoDont";
 import * as ButtonStories from "./Button.stories";
 import * as DoDontStories from "./Button.dodont.stories";
@@ -10,15 +9,6 @@ import * as DoDontStories from "./Button.dodont.stories";
 
 <Title />
 <Subtitle />
-
-{/* Gnist: start */}
-
-<Alert data-color="info" className="sb-unstyled">
-  Gnist overrides the styles of Button. See [Gnist overrides](#gnist-overrides)
-  and [Overrides](?path=/docs/overrides--docs).
-</Alert>
-
-{/* Gnist: end */}
 
 <Canvas of={ButtonStories.Preview} />
 
@@ -167,16 +157,3 @@ Use verbs in the imperative form on buttons to show users that they can perform 
 ### Be consistent
 
 Use the same terms in button labels that are used elsewhere in your service. Read about the [terms we recommend](https://designsystemet.no/en/best-practices/content-work/terms).
-
-{/* Gnist: start */}
-
-## Gnist overrides
-
-Gnist changes the colours of the `secondary` and `tertiary` variants, adds an
-underline on hover to `tertiary`, and adjusts padding and icon size. This
-matrix shows every variant in a selection of colours with our overrides
-applied: text, icon with text, icon-only and rounded icon-only buttons.
-
-<Canvas of={ButtonStories.VariantMatrix} />
-
-{/* Gnist: end */}

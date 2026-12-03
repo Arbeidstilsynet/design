@@ -1,7 +1,6 @@
 {/* upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/link/en/overview.mdx */}
 
 import { Canvas, Meta, Subtitle, Title } from "@storybook/addon-docs/blocks";
-import { Alert } from "@arbeidstilsynet/design-react";
 import { DoDont } from "../../../../../packages/react/src/docs-components/DoDont";
 import * as LinkStories from "./Link.stories";
 import * as DoDontStories from "./Link.dodont.stories";
@@ -10,15 +9,6 @@ import * as DoDontStories from "./Link.dodont.stories";
 
 <Title />
 <Subtitle />
-
-{/* Gnist: start */}
-
-<Alert data-color="info" className="sb-unstyled">
-  Gnist overrides the styles of Link. See [Gnist overrides](#gnist-overrides)
-  and [Overrides](?path=/docs/overrides--docs).
-</Alert>
-
-{/* Gnist: end */}
 
 <Canvas of={LinkStories.Preview} />
 
@@ -115,16 +105,3 @@ Good links are self-explanatory and make it clear where the user will end up whe
 </div>
 
 Find more guidance in the article [Labelling links](https://designsystemet.no/en/patterns/external-links#spr%C3%A5k).
-
-{/* Gnist: start */}
-
-## Gnist overrides
-
-Gnist changes the link colour from `text-subtle` to `text-default` and the
-hover colour from `text-default` to `base-hover`, in every `data-color`,
-including `neutral`. This matrix shows a link alone and in text in a selection
-of colours with our overrides applied.
-
-<Canvas of={LinkStories.ColorMatrix} />
-
-{/* Gnist: end */}

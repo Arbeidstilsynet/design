@@ -3,7 +3,7 @@
 
 import { Link, Paragraph } from "@arbeidstilsynet/design-react";
 import { Chat2Icon } from "@navikt/aksel-icons";
-import { Fragment, useId } from "react";
+import { useId } from "react";
 import preview from "../../../.storybook/preview";
 
 const meta = preview.meta({
@@ -64,61 +64,3 @@ export const Neutral = meta.story(() => (
     Privacy Policy
   </Link>
 ));
-
-// Gnist: a link alone and in text in a selection of colours, covering what
-// our override changes. Keep this single matrix: it is the override's part of
-// the combined Chromatic snapshot in Link.chromatic.stories.tsx.
-
-const linkColors = ["accent", "neutral", "info", "warning", "danger"] as const;
-
-const HelpText = ({ text }: { text: string }) => (
-  <span
-    style={{
-      fontSize: "var(--ds-font-size-3)",
-      color: `var(--ds-color-neutral-text-subtle)`,
-    }}
-  >
-    {text}
-  </span>
-);
-
-export const ColorMatrix = meta.story({
-  render: () => (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(3, max-content)",
-        gap: "var(--ds-size-4)",
-        alignItems: "center",
-      }}
-    >
-      <div style={{ visibility: "hidden" }} />
-      <HelpText text="link" />
-      <HelpText text="in text" />
-      {linkColors.map((color) => (
-        <Fragment key={color}>
-          <HelpText text={color} />
-          <Link href="https://designsystemet.no/" data-color={color}>
-            Link
-          </Link>
-          <Paragraph>
-            Text with a{" "}
-            <Link href="https://designsystemet.no/" data-color={color}>
-              link
-            </Link>
-            .
-          </Paragraph>
-        </Fragment>
-      ))}
-    </div>
-  ),
-  parameters: {
-    docs: {
-      source: {
-        code: `<Link href={href} data-color={color}>
-  Link
-</Link>`,
-      },
-    },
-  },
-});
