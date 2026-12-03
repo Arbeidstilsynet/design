@@ -1,5 +1,16 @@
 # @arbeidstilsynet/design-css
 
+## 0.13.0
+
+Released: 2026-12-03
+
+### Patch Changes
+
+- Updated dependency `@digdir/designsystemet-css` to `1.24.1`. ([#1524](https://github.com/Arbeidstilsynet/design/pull/1524))
+  Updated dependency `@digdir/designsystemet-react` to `1.24.1`.
+  Updated dependency `@digdir/designsystemet-types` to `1.24.1`.
+  Updated dependency `@digdir/designsystemet` to `1.24.1`.
+
 ## 0.12.6
 
 Released: 2026-11-30
