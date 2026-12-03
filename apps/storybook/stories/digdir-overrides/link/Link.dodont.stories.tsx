@@ -1,4 +1,4 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/link/link.dodont.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/link/link.dodont.tsx
 
 import { Link } from "@arbeidstilsynet/design-react";
 import { ExternalLinkIcon } from "@navikt/aksel-icons";

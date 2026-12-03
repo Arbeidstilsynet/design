@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/breadcrumbs/breadcrumbs.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/breadcrumbs/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/breadcrumbs/breadcrumbs.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/breadcrumbs/metadata.json
 
 import { Breadcrumbs } from "@arbeidstilsynet/design-react";
 import preview from "../../../.storybook/preview";
@@ -90,7 +90,7 @@ export const LongItems = meta.story(() => (
   <Breadcrumbs aria-label="Breadcrumbs menu">
     <Breadcrumbs.Link
       href="#"
-      aria-label="Back to health certificate for seafood"
+      aria-label="Back to How to apply for a health certificate for seafood"
     >
       How to apply for a health certificate for seafood
     </Breadcrumbs.Link>

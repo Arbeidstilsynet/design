@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/pagination/pagination.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/pagination/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/pagination/pagination.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/pagination/metadata.json
 
 import { Pagination, usePagination } from "@arbeidstilsynet/design-react";
 import { useState } from "react";

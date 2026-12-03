@@ -1,12 +1,20 @@
-{/* upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/search/en/overview.mdx */}
+{/* upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/search/en/overview.mdx */}
 
 import { Canvas, Meta, Subtitle, Title } from "@storybook/addon-docs/blocks";
+import { Alert } from "@arbeidstilsynet/design-react";
 import * as SearchStories from "./Search.stories";
 
 <Meta of={SearchStories} name="Overview" />
 
 <Title />
 <Subtitle />
+
+<Alert data-color="warning" className="sb-unstyled">
+  `Search` is deprecated and will be removed in the next major version. Read
+  [Search is being removed, what should you
+  do?](https://designsystemet.no/en/blog/search-is-being-removed-what-should-you-do)
+  to see how you can make your own search field.
+</Alert>
 
 <Canvas of={SearchStories.Preview} />
 
@@ -22,11 +30,17 @@ import * as SearchStories from "./Search.stories";
 
 ## Example
 
-### Variants
+### With clear button
 
-The examples below show variants that include an icon, primary button and secondary button.
+Use `Suggestion` with `Suggestion.Clear` when users need a button to clear the search field. The button is shown when the field has a value.
 
-<Canvas of={SearchStories.Variants} />
+<Canvas of={SearchStories.WithClear} />
+
+### With search button
+
+Add a search button after the field when the search should be submitted with a button. The button can be primary or secondary.
+
+<Canvas of={SearchStories.WithSearchButton} />
 
 ## Guidelines
 

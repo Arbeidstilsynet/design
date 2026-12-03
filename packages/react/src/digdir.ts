@@ -9,6 +9,7 @@ export type * from "@digdir/designsystemet-react";
 export {
   Alert,
   Avatar,
+  AvatarStack,
   Badge,
   BadgePosition,
   Breadcrumbs,
@@ -42,7 +43,6 @@ export {
   DropdownList,
   DropdownTrigger,
   DropdownTriggerContext,
-  EXPERIMENTAL_AvatarStack,
   EXPERIMENTAL_Suggestion,
   EXPERIMENTAL_SuggestionClear,
   EXPERIMENTAL_SuggestionEmpty,

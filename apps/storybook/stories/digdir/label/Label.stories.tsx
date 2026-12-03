@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/label/label.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/label/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/label/label.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/label/metadata.json
 
 import { Field, Input, Label, Textfield } from "@arbeidstilsynet/design-react";
 import preview from "../../../.storybook/preview";

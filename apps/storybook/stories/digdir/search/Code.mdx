@@ -1,4 +1,4 @@
-{/* upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/search/en/code.mdx */}
+{/* upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/search/en/code.mdx */}
 
 import {
   Canvas,
@@ -7,6 +7,7 @@ import {
   Subtitle,
   Title,
 } from "@storybook/addon-docs/blocks";
+import { Alert } from "@arbeidstilsynet/design-react";
 import css from "@arbeidstilsynet/design-css/digdir/search.css?inline";
 import { CssAttributes } from "../../../../../packages/react/src/docs-components/CssAttributes";
 import { CssVariables } from "../../../../../packages/react/src/docs-components/CssVariables";
@@ -17,11 +18,18 @@ import * as SearchStories from "./Search.stories";
 <Title />
 <Subtitle />
 
+<Alert data-color="warning" className="sb-unstyled">
+  `Search` is deprecated and will be removed in the next major version. Read
+  [Search is being removed, what should you
+  do?](https://designsystemet.no/en/blog/search-is-being-removed-what-should-you-do)
+  to see how you can make your own search field.
+</Alert>
+
 <Canvas of={SearchStories.Preview} sourceState="shown" />
 
 ## Usage
 
-Use the class name `ds-search` on a `<ds-suggestion>` around `<input>`.
+Use the class name `ds-suggestion` on a `<ds-suggestion>` around `<input>`.
 If you want a clear button, add a `<button type="reset">` after the `<input>`. It is automatically shown and hidden based on the input's value.
 
 You can change the `variant` on the button to adjust its appearance.
@@ -37,9 +45,15 @@ Sizes are controlled with [data-size](https://designsystemet.no/en/fundamentals/
 
 ## Examples
 
+### With `Input`
+
+In most cases, an `Input` with `type="search"` in a `Field` is enough.
+
+<Canvas of={SearchStories.WithInput} />
+
 ### With label
 
-If you want a label on the search field, add a label that you connect with `Search.Input`. In the example, we have used field to get a connection between label and `Search.Input`.
+If you want a label on the search field, add a label that you connect with `Suggestion.Input`. In the example, we have used `Field` to connect the label and `Suggestion.Input`.
 
 <Canvas of={SearchStories.WithLabel} />
 
@@ -49,14 +63,29 @@ If you want a label on the search field, add a label that you connect with `Sear
 
 ## React
 
-```tsx
-import { Search } from "@arbeidstilsynet/design-react";
+`Search` is deprecated and will be removed in the next major version. Use `Input` with `type="search"` in a `Field` instead, or `Suggestion` if you need a clear button.
 
-<Search>
-  <Search.Input aria-label="Search" />
-  <Search.Clear />
-  <Search.Button />
-</Search>;
+```tsx
+import {
+  Button,
+  EXPERIMENTAL_Suggestion as Suggestion,
+  Field,
+  Input,
+  Label,
+} from "@arbeidstilsynet/design-react";
+
+// Search field
+<Field>
+  <Label>Search</Label>
+  <Input type="search" />
+</Field>
+
+// With clear button and search button
+<Suggestion>
+  <Suggestion.Input type="search" aria-label="Search" />
+  <Suggestion.Clear />
+  <Button type="submit">Search</Button>
+</Suggestion>
 ```
 
 <Canvas of={SearchStories.Preview} />

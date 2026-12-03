@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/divider/divider.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/divider/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/divider/divider.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/divider/metadata.json
 
 import { Divider, Paragraph } from "@arbeidstilsynet/design-react";
 import preview from "../../../.storybook/preview";
@@ -11,7 +11,7 @@ const meta = preview.meta({
   parameters: {
     docs: {
       subtitle:
-        "Divider is used to create a visual separation between content. It is a simple horizontal line that spans the available width.",
+        "Divider is used to create a visual separation. It is a simple horizontal line that spans the available width.",
     },
     customStyles: {
       display: "flex",

@@ -1,4 +1,4 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/button/button.dodont.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/button/button.dodont.tsx
 
 import { Button } from "@arbeidstilsynet/design-react";
 import {

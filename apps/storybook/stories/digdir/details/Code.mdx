@@ -1,4 +1,4 @@
-{/* upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/details/en/code.mdx */}
+{/* upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/details/en/code.mdx */}
 
 import {
   Canvas,
@@ -22,21 +22,14 @@ import * as DetailsStories from "./Details.stories";
 ## Usage
 
 Details is a native `<details>` element.
-We polyfill a bug in Firefox when used with Android Talkback screen reader to announce state and role correctly.
+
+### With frame
+
+If you want a frame around details, you can put it in a `ds-card`.
 
 ```html
-<!-- without frame -->
-<details class="ds-details">
-  <summary>Details heading text</summary>
-  <div>Details content</div>
-</details>
-
-<!-- with frame -->
 <div class="ds-card">
-  <details class="ds-details">
-    <summary>Details heading text</summary>
-    <div>Details content</div>
-  </details>
+  <details class="ds-details">...</details>
 </div>
 ```
 
@@ -48,6 +41,10 @@ The component will inherit from the closest parent where these are set.
 <CssVariables css={css} prefix="--dsc-" />
 
 <CssAttributes css={css} />
+
+## Polyfill
+
+We use [@u-elements/u-details/polyfill](https://u-elements.github.io/u-elements/elements/u-details) to fix missing accessibility state announcement in `<summary>` in Firefox with Android TalkBack screen reader.
 
 ## React
 

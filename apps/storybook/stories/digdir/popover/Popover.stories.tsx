@@ -1,9 +1,9 @@
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/popover/popover.stories.tsx
-// upstream: digdir/designsystemet@v1.23.0 apps/www/app/content/components/popover/metadata.json
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/popover/popover.stories.tsx
+// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/popover/metadata.json
 
 import { Button, Paragraph, Popover } from "@arbeidstilsynet/design-react";
 import { TrashIcon } from "@navikt/aksel-icons";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { expect, waitFor } from "storybook/test";
 import preview from "../../../.storybook/preview";
 
@@ -38,12 +38,16 @@ export const Preview = meta.story({
     children:
       "The popover provides a quick message. You can use it to show the user information that is relevant to the context.",
   },
-  render: (args) => (
-    <Popover.TriggerContext>
-      <Popover.Trigger>Open popover</Popover.Trigger>
-      <Popover {...args} />
-    </Popover.TriggerContext>
-  ),
+  render: function Preview(args) {
+    const id = useId();
+
+    return (
+      <>
+        <Button popovertarget={id}>Open popover</Button>
+        <Popover {...args} id={id} />
+      </>
+    );
+  },
   // Gnist: open the popover, so its snapshot shows the open state.
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Open popover" }));
@@ -69,61 +73,88 @@ export const Preview = meta.story({
   },
 });
 
-export const Interactive = meta.story(() => (
-  <Popover.TriggerContext>
-    <Popover.Trigger data-color="danger" aria-label="Delete row">
-      <TrashIcon title="Delete row" />
-    </Popover.Trigger>
-    <Popover data-color="danger">
-      <Paragraph>
-        Are you sure you want to delete this row? This action cannot be undone.
-      </Paragraph>
-      <div
-        style={{
-          display: "flex",
-          gap: "var(--ds-size-2)",
-          marginTop: "var(--ds-size-2)",
-        }}
-      >
-        <Button data-size="sm">Yes, delete it</Button>
-        <Button data-size="sm" variant="tertiary">
-          Cancel
-        </Button>
-      </div>
-    </Popover>
-  </Popover.TriggerContext>
-));
+export const Interactive = meta.story({
+  render: function Interactive() {
+    const id = useId();
 
-export const DottedUnderline = meta.story(() => (
-  <Popover.TriggerContext>
-    <Paragraph>
-      We use <Popover.Trigger inline>design tokens</Popover.Trigger> to ensure a
-      consistent design.
-    </Paragraph>
-    <Popover data-color="neutral">
-      <Paragraph>
-        <strong
-          style={{
-            display: "block",
-          }}
-        >
-          Design tokens
-        </strong>
-        Design tokens are a collection of variables that define the visual style
-        within a design system.
-      </Paragraph>
-    </Popover>
-  </Popover.TriggerContext>
-));
+    return (
+      <>
+        <Button data-color="danger" aria-label="Delete row" popovertarget={id}>
+          <TrashIcon title="Delete row" />
+        </Button>
+        <Popover id={id} data-color="danger">
+          <Paragraph>
+            Are you sure you want to delete this row? This action cannot be
+            undone.
+          </Paragraph>
+          <div
+            style={{
+              display: "flex",
+              gap: "var(--ds-size-2)",
+              marginTop: "var(--ds-size-2)",
+            }}
+          >
+            <Button data-size="sm">Yes, delete it</Button>
+            <Button data-size="sm" variant="tertiary">
+              Cancel
+            </Button>
+          </div>
+        </Popover>
+      </>
+    );
+  },
+});
+
+export const DottedUnderline = meta.story({
+  render: function DottedUnderline() {
+    const id = useId();
+
+    return (
+      <>
+        <Paragraph>
+          We use{" "}
+          <button type="button" data-popover="inline" popovertarget={id}>
+            design tokens
+          </button>{" "}
+          to ensure a consistent design.
+        </Paragraph>
+        <Popover id={id} data-color="neutral">
+          <Paragraph>
+            <strong
+              style={{
+                display: "block",
+              }}
+            >
+              Design tokens
+            </strong>
+            Design tokens are a collection of variables that define the visual
+            style within a design system.
+          </Paragraph>
+        </Popover>
+      </>
+    );
+  },
+});
 
 export const Controlled = meta.story({
   render: function Controlled() {
+    const popoverRef = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState(false);
+    const id = useId();
+
+    useEffect(() => {
+      popoverRef.current?.togglePopover(open);
+    }, [open]);
 
     return (
-      <Popover.TriggerContext>
-        <Popover.Trigger onClick={() => setOpen(!open)}>Delete</Popover.Trigger>
-        <Popover open={open} onClose={() => setOpen(false)} data-color="danger">
+      <>
+        <Button popovertarget={id}>Delete</Button>
+        <Popover
+          ref={popoverRef}
+          id={id}
+          onToggle={(event) => setOpen(event.newState === "open")}
+          data-color="danger"
+        >
           <Paragraph>Are you sure you want to delete this?</Paragraph>
           <div
             style={{
@@ -147,41 +178,6 @@ export const Controlled = meta.story({
               Cancel
             </Button>
           </div>
-        </Popover>
-      </Popover.TriggerContext>
-    );
-  },
-});
-
-export const WithoutContext = meta.story({
-  render: function WithoutContext() {
-    const [open, setOpen] = useState(false);
-    const id = useId();
-
-    return (
-      <>
-        <Button
-          data-color="danger"
-          popovertarget={id}
-          onClick={() => setOpen(!open)}
-        >
-          Delete
-        </Button>
-
-        <Popover
-          id={id}
-          open={open}
-          onClose={() => setOpen(false)}
-          data-color="danger"
-        >
-          <Paragraph>Are you sure you want to delete?</Paragraph>
-          <Button
-            onClick={() => setOpen(false)}
-            data-size="sm"
-            style={{ marginTop: "var(--ds-size-2)" }}
-          >
-            Delete
-          </Button>
         </Popover>
       </>
     );
