@@ -29,7 +29,7 @@
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "workspace:*",
-    "eslint-plugin-storybook": "10.6.9",
+    "eslint-plugin-storybook": "10.6.10",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
