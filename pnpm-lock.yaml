@@ -250,8 +250,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/theme
       '@navikt/aksel-icons':
-        specifier: 8.23.2
-        version: 8.23.2
+        specifier: 8.24.0
+        version: 8.24.0
       clsx:
         specifier: 2.1.1
         version: 2.1.1
@@ -363,8 +363,8 @@ importers:
         specifier: 1.24.1
         version: 1.24.1
       '@navikt/aksel-icons':
-        specifier: ^8.23.2
-        version: 8.23.2
+        specifier: ^8.24.0
+        version: 8.24.0
       '@radix-ui/react-slot':
         specifier: ^1.5.0
         version: 1.5.0(@types/react@19.3.3)(react@19.3.1)
@@ -1078,8 +1078,8 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
 
-  '@navikt/aksel-icons@8.23.2':
-    resolution: {integrity: sha512-xeDJGv3KirGHu81ia2SCQ3unA198f0JuOUgyYVD+XYP2L9e82GsTNmC10CUjksLjK6JZgcrdJmYY7yOTJIRx2g==}
+  '@navikt/aksel-icons@8.24.0':
+    resolution: {integrity: sha512-Idx1iSyyzP1cvc0p6bNo/aAMN23gdj1CBvP3OTbUSfy/PFJNCrd9B9PMpz5V+FMDtc4Ii1oH8TGtuUuZP3psSQ==}
 
   '@neoconfetti/react@1.0.0':
     resolution: {integrity: sha512-klcSooChXXOzIm+SE5IISIAn3bYzYfPjbX7D7HoqZL84oAfgREeSg5vSIaSFH+DaGzzvImTyWe1OyrJ67vik4A==}
@@ -4877,7 +4877,7 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@navikt/aksel-icons@8.23.2': {}
+  '@navikt/aksel-icons@8.24.0': {}
 
   '@neoconfetti/react@1.0.0': {}
 
