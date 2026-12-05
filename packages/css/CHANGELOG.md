@@ -1,5 +1,15 @@
 # @arbeidstilsynet/design-css
 
+## 0.14.0
+
+Released: 2026-12-05
+
+### Minor Changes
+
+- **Button**: Remove Gnist style overrides; Button uses the Designsystemet styles. ([#1531](https://github.com/Arbeidstilsynet/design/pull/1531))
+  **Chip**: Remove Gnist style overrides; Chip uses the Designsystemet styles.
+  **Link**: Remove Gnist style overrides; Link uses the Designsystemet styles.
+
 ## 0.13.0
 
 Released: 2026-12-03
