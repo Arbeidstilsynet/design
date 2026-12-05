@@ -1,5 +1,13 @@
 # @arbeidstilsynet/design-react
 
+## 0.14.0
+
+Released: 2026-12-05
+
+### Patch Changes
+
+- Updated dependency `@navikt/aksel-icons` to `^8.24.0`. ([#1538](https://github.com/Arbeidstilsynet/design/pull/1538))
+
 ## 0.13.0
 
 Released: 2026-12-03
