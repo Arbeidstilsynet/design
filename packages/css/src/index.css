@@ -3,6 +3,7 @@
 /* Overrides of Designsystemet components go in the `at.overrides` layer,
  * imported before `at.components`. See Overrides in Storybook. */
 
+@import "./environmentbanner.css" layer(at.components);
 @import "./filepicker.css" layer(at.components);
 @import "./header.css" layer(at.components);
 @import "./lightdarkimage.css" layer(at.components);

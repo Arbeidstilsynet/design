@@ -1,0 +1,23 @@
+import {
+  Controls,
+  Description,
+  Meta,
+  Primary,
+  Stories,
+  Title,
+} from "@storybook/addon-docs/blocks";
+import * as EnvironmentBannerStories from "./environmentBanner.stories";
+
+<Meta of={EnvironmentBannerStories} />
+<Title />
+<Description />
+<Primary />
+<Controls sort="requiredFirst" />
+
+## Usage
+
+Render the banner only in non-production environments, e.g. based on an
+environment variable read at runtime. Closing the banner hides it until the
+component remounts.
+
+<Stories />
