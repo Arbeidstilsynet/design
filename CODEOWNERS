@@ -9,5 +9,5 @@ pnpm-lock.yaml
 /.changeset/
 
 # Allow pre-commit config and mise
-‎.pre-commit-config.yaml
+.pre-commit-config.yaml
 mise.toml
