@@ -1,4 +1,3 @@
-import { clsx } from "clsx/lite";
 import type { HTMLAttributes, ReactNode } from "react";
 import type { DefaultProps } from "../../types";
 
@@ -32,7 +31,7 @@ export function HeaderLogo({
   ...rest
 }: Readonly<HeaderLogoProps>) {
   return (
-    <div className={clsx("at-header__logo", className)} {...rest}>
+    <div data-header="logo" className={className} {...rest}>
       {children}
     </div>
   );

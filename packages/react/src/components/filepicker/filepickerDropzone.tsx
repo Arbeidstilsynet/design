@@ -1,5 +1,4 @@
 import { CloudUpIcon } from "@navikt/aksel-icons";
-import { clsx } from "clsx/lite";
 import { use, type HTMLAttributes } from "react";
 import { useDropzone } from "react-dropzone";
 import { Button, Spinner } from "../../digdir";
@@ -94,7 +93,8 @@ export function FilePickerDropzone({
         // Wrapper handles drag events only
         role: "group",
         "aria-disabled": isDisabled || undefined,
-        className: clsx("at-filepicker-dropzone-wrapper", className),
+        "data-filepicker": "dropzone",
+        className,
         ...rest,
       })}
     >
@@ -106,11 +106,8 @@ export function FilePickerDropzone({
         loading={
           isWaiting && <Spinner aria-label="Processing files" data-size="lg" />
         }
-        className={clsx(
-          "at-filepicker-dropzone",
-          isDragActive && "is-drag",
-          errors && errors.length > 0 && "has-error",
-        )}
+        data-dragging={isDragActive || undefined}
+        data-error={(errors && errors.length > 0) || undefined}
         onClick={() => {
           if (!isDisabled) open();
         }}

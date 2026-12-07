@@ -108,13 +108,10 @@ describe("Header", () => {
 
       const items = screen.getAllByRole("listitem");
       expect(items).toHaveLength(4);
-      expect(items[0]).toHaveClass("at-header__dropdown-item-mobile");
-      expect(items[1]).toHaveClass("at-header__dropdown-item-mobile");
-      expect(items[2]).not.toHaveClass("at-header__dropdown-item-mobile");
-      expect(items[3]).toHaveClass("at-header__dropdown-item-mobile");
-      expect(
-        screen.getByRole("button", { name: "Lukk" }).parentElement,
-      ).toHaveClass("at-header__dropdown-close-mobile");
+      expect(items[0]).toHaveAttribute("data-header", "mobile");
+      expect(items[1]).toHaveAttribute("data-header", "mobile");
+      expect(items[2]).not.toHaveAttribute("data-header");
+      expect(items[3]).toHaveAttribute("data-header", "mobile");
     });
 
     test("shows triggerContent on desktop", () => {
@@ -225,6 +222,16 @@ describe("Header", () => {
     expect(screen.getByRole("banner")).toBeInTheDocument();
     expect(screen.getByText("App Name")).toBeInTheDocument();
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
+  });
+
+  test("MenuBadge color takes precedence over data-color", () => {
+    render(
+      <Header.MenuBadge color="danger" data-color="neutral">
+        3
+      </Header.MenuBadge>,
+    );
+
+    expect(screen.getByText("3")).toHaveAttribute("data-color", "danger");
   });
 
   test("passes through HTML attributes to header", () => {

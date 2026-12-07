@@ -1,3 +1,7 @@
+/*
+ * Only the root has a class. Parts are targeted by structure where possible,
+ * and with `data-header="<part>"` where structure can't identify them.
+ */
 .at-header {
   --at-header-max-width: 108rem;
   box-sizing: border-box;
@@ -15,7 +19,11 @@
     color: var(--ds-color-neutral-text-default);
   }
 
-  & .ds-link:has(.at-header__logo) {
+  & .ds-link:not(:hover):not(:focus-visible) {
+    text-decoration-line: none;
+  }
+
+  & .ds-link:has([data-header="logo"]) {
     font-weight: var(--ds-font-weight-medium);
     text-decoration: none;
     line-height: var(--ds-line-height-sm);
@@ -25,163 +33,136 @@
       -2.5px
     ); /** Literata font med line is noticably lower than other fonts. This counteracts it somewhat, without looking dumb with other fonts */
   }
-}
 
-.at-header__container {
-  width: 100%;
-  max-width: var(--at-header-max-width);
-  display: flex;
-  flex-direction: row;
-  box-sizing: border-box;
-  align-items: center;
-}
-
-.at-header__left,
-.at-header__center,
-.at-header__right {
-  display: flex;
-  align-items: center;
-}
-
-.at-header__left {
-  justify-content: flex-start;
-  gap: var(--ds-size-3);
-}
-
-.at-header__center {
-  justify-content: flex-start;
-  gap: var(--ds-size-8);
-  flex: 1;
-}
-
-.at-header__center:not(:first-child) {
-  margin-left: var(--ds-size-26);
-}
-
-.at-header__right {
-  justify-content: flex-end;
-  margin-left: auto;
-}
-
-.at-header .ds-link:not(:hover):not(:focus-visible),
-.at-header__link:not(:hover):not(:focus-visible) {
-  text-decoration-line: none;
-}
-
-.at-header__logo {
-  display: flex;
-}
-
-.at-header__dropdown-trigger {
-  font-weight: var(--ds-font-weight-medium);
-  color: var(--ds-color-neutral-text-default);
-}
-
-.at-header__link {
-  font-weight: var(--ds-font-weight-medium);
-
-  &[aria-current="page"] {
-    font-weight: var(--ds-font-weight-semibold);
+  /* Container */
+  & > div {
+    width: 100%;
+    max-width: var(--at-header-max-width);
+    display: flex;
+    flex-direction: row;
+    box-sizing: border-box;
+    align-items: center;
   }
-}
 
-.at-header .ds-dropdown.at-header__dropdown-content {
-  padding: var(--ds-size-3) var(--ds-size-2);
+  & [data-header="title"],
+  & [data-header="navbar"],
+  & [data-header="menu"],
+  & [data-header="illustration"] {
+    display: flex;
+    align-items: center;
+  }
 
-  & .ds-field:has(input[role="switch"]) {
+  & [data-header="title"] {
+    justify-content: flex-start;
+    gap: var(--ds-size-3);
+  }
+
+  & [data-header="navbar"] {
+    justify-content: flex-start;
+    gap: var(--ds-size-8);
+    flex: 1;
+
+    &:not(:first-child) {
+      margin-left: var(--ds-size-26);
+    }
+  }
+
+  & [data-header="menu"] {
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+
+  & [data-header="logo"] {
+    display: flex;
+  }
+
+  /* Navigation links, in the navbar and the mobile menu */
+  & [data-header="navbar"] > .ds-link,
+  & [data-header="mobile"] > div > .ds-link {
+    font-weight: var(--ds-font-weight-medium);
+
+    &[aria-current="page"] {
+      font-weight: var(--ds-font-weight-semibold);
+    }
+  }
+
+  /* Menu trigger */
+  & [data-header="menu"] > button {
+    font-weight: var(--ds-font-weight-medium);
     color: var(--ds-color-neutral-text-default);
+  }
+
+  & [data-header="menu"] > .ds-dropdown {
+    padding: var(--ds-size-3) var(--ds-size-2);
+
+    & .ds-field:has(input[role="switch"]) {
+      color: var(--ds-color-neutral-text-default);
+      padding: var(--ds-size-2) var(--ds-size-4);
+    }
+  }
+
+  /* Mobile-only menu items and backdrop */
+  & [data-header="mobile"],
+  & [data-header="menu"] > [aria-hidden="true"] {
+    display: none;
+  }
+
+  & [data-header="menu-row"] {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--ds-size-2);
+    height: var(--ds-size-10);
+    justify-content: flex-start;
+    min-height: unset;
     padding: var(--ds-size-2) var(--ds-size-4);
-  }
-}
-
-.at-header__dropdown-item-mobile {
-  display: none;
-}
-
-.at-header__dropdown-close-mobile {
-  display: none;
-}
-
-.at-header__dropdown-backdrop {
-  display: none;
-}
-
-.at-header__menu-row {
-  align-items: center;
-  box-sizing: border-box;
-  display: flex;
-  gap: var(--ds-size-2);
-  height: var(--ds-size-10);
-  justify-content: flex-start;
-  min-height: unset;
-  padding: var(--ds-size-2) var(--ds-size-4);
-  text-decoration: none;
-  width: 100%;
-  color: var(--ds-color-neutral-text-default);
-  background: unset;
-
-  &:hover {
+    text-decoration: none;
+    width: 100%;
     color: var(--ds-color-neutral-text-default);
-    background: var(--ds-color-surface-tinted);
+    background: unset;
+
+    &:hover {
+      color: var(--ds-color-neutral-text-default);
+      background: var(--ds-color-surface-tinted);
+    }
+
+    &[data-padded] {
+      padding-left: var(--ds-size-11); /** row padding + icon size + gap */
+    }
   }
 
-  &.padded {
-    padding-left: var(--ds-size-11); /** row padding + icon size + gap */
+  & [data-header="menu-icon"] {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    height: fit-content;
+
+    > svg {
+      height: var(--ds-size-5);
+      width: var(--ds-size-5);
+    }
   }
-}
 
-.at-header__menu-icon {
-  align-items: center;
-  display: flex;
-  flex-shrink: 0;
-  height: fit-content;
-
-  > svg {
-    height: var(--ds-size-5);
-    width: var(--ds-size-5);
+  /* Colors come from `data-color` on the badge */
+  & [data-header="menu-badge"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ds-size-7);
+    height: var(--ds-size-7);
+    border-radius: 50%;
+    font-size: var(--ds-font-size-4);
+    font-weight: var(--ds-font-weight-regular);
+    margin-left: auto;
+    padding: var(--ds-size-1);
+    color: var(--ds-color-text-default);
+    background-color: var(--ds-color-surface-tinted);
   }
-}
-
-.at-header__menu-badge-info,
-.at-header__menu-badge-warning,
-.at-header__menu-badge-success,
-.at-header__menu-badge-danger {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--ds-size-7);
-  height: var(--ds-size-7);
-  border-radius: 50%;
-  font-size: var(--ds-font-size-4);
-  font-weight: var(--ds-font-weight-regular);
-  margin-left: auto;
-  padding: var(--ds-size-1);
-}
-
-.at-header__menu-badge-info {
-  color: var(--ds-color-info-text-default);
-  background-color: var(--ds-color-info-surface-tinted);
-}
-.at-header__menu-badge-warning {
-  color: var(--ds-color-warning-text-default);
-  background-color: var(--ds-color-warning-surface-tinted);
-}
-.at-header__menu-badge-success {
-  color: var(--ds-color-success-text-default);
-  background-color: var(--ds-color-success-surface-tinted);
-}
-.at-header__menu-badge-danger {
-  color: var(--ds-color-danger-text-default);
-  background-color: var(--ds-color-danger-surface-tinted);
-}
-.at-header__illustration {
-  display: flex;
-  align-items: center;
 }
 
 /* Responsive adjustments */
 @media (min-width: 48rem) {
-  .at-header__dropdown-trigger {
+  .at-header [data-header="menu"] > button {
     background: unset;
 
     &:hover {
@@ -194,87 +175,87 @@
   .at-header {
     margin: 0;
     padding: var(--ds-size-2) var(--ds-size-4);
-  }
-  .at-header__container {
-    justify-content: space-between;
-  }
 
-  .ds-link:has(.at-header__left) {
-    height: 100%;
-    align-self: flex-end;
-  }
-
-  .at-header__center {
-    display: none;
-  }
-
-  .at-header__right {
-    margin-left: 0;
-  }
-
-  /* Hide illustration on mobile, keep logo visible */
-  .at-header__illustration {
-    display: none;
-  }
-
-  .at-header__dropdown-item-mobile {
-    display: block;
-  }
-
-  .at-header .ds-dropdown.at-header__dropdown-content {
-    /* Full-width dropdown overlay for mobile */
-    width: 100%;
-    max-width: 100%;
-    padding: 0 0 var(--ds-size-3) 0;
-
-    /* Hide box-shadow to avoid line between dropdown menu and header on mobile */
-    box-shadow: none;
-    border-top: 0;
-    border-left: 0;
-    border-right: 0;
-    border-top-left-radius: 0%;
-    border-top-right-radius: 0%;
-
-    /* Override translate, which was set to '10px 50px' on mobile, causing the dropdown to be misaligned.
-     * The actual translation is handled in headerMenu.tsx, which provides support for arbitrary header positions. */
-    translate: 0 0 !important;
-  }
-
-  .at-header__dropdown-trigger {
-    font-weight: var(--ds-font-weight-regular);
-    color: var(--ds-color-base-contrast-default);
-  }
-
-  .at-header__link {
-    color: var(--ds-color-neutral-text-default);
-    font-weight: var(--ds-font-weight-regular);
-    width: 100%;
-    height: var(--ds-size-10);
-    min-height: unset;
-    display: block;
-    padding: var(--ds-size-2) var(--ds-size-4);
-    margin: 0;
-    box-sizing: border-box;
-  }
-
-  .at-header__dropdown-close-mobile {
-    display: block;
-    margin: var(--ds-size-4);
-    margin-bottom: var(--ds-size-2);
-
-    & .ds-button {
-      justify-content: center;
+    & > div {
+      justify-content: space-between;
     }
-  }
 
-  .at-header__dropdown-backdrop {
-    display: block;
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    background-color: rgb(0 0 0 / calc(100% - var(--ds-opacity-disabled)));
-    pointer-events: none;
+    & .ds-link:has([data-header="title"]) {
+      height: 100%;
+      align-self: flex-end;
+    }
+
+    & [data-header="navbar"] {
+      display: none;
+    }
+
+    & [data-header="menu"] {
+      margin-left: 0;
+    }
+
+    /* Hide illustration on mobile, keep logo visible */
+    & [data-header="illustration"] {
+      display: none;
+    }
+
+    & [data-header="mobile"] {
+      display: block;
+    }
+
+    & [data-header="menu"] > .ds-dropdown {
+      /* Full-width dropdown overlay for mobile */
+      width: 100%;
+      max-width: 100%;
+      padding: 0 0 var(--ds-size-3) 0;
+
+      /* Hide box-shadow to avoid line between dropdown menu and header on mobile */
+      box-shadow: none;
+      border-top: 0;
+      border-left: 0;
+      border-right: 0;
+      border-top-left-radius: 0%;
+      border-top-right-radius: 0%;
+
+      /* Override translate, which was set to '10px 50px' on mobile, causing the dropdown to be misaligned.
+       * The actual translation is handled in headerMenu.tsx, which provides support for arbitrary header positions. */
+      translate: 0 0 !important;
+    }
+
+    & [data-header="menu"] > button {
+      font-weight: var(--ds-font-weight-regular);
+      color: var(--ds-color-base-contrast-default);
+    }
+
+    & [data-header="mobile"] > div > .ds-link {
+      color: var(--ds-color-neutral-text-default);
+      font-weight: var(--ds-font-weight-regular);
+      width: 100%;
+      height: var(--ds-size-10);
+      min-height: unset;
+      display: block;
+      padding: var(--ds-size-2) var(--ds-size-4);
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    & [data-header="mobile"]:last-child > div {
+      margin: var(--ds-size-4);
+      margin-bottom: var(--ds-size-2);
+
+      & .ds-button {
+        justify-content: center;
+      }
+    }
+
+    & [data-header="menu"] > [aria-hidden="true"] {
+      display: block;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-color: rgb(0 0 0 / calc(100% - var(--ds-opacity-disabled)));
+      pointer-events: none;
+    }
   }
 }

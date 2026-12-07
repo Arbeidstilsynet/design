@@ -1,4 +1,3 @@
-import { clsx } from "clsx";
 import type { HTMLAttributes } from "react";
 import type { DefaultProps } from "../../types";
 
@@ -9,5 +8,5 @@ export function StepsStepDetails({
   className,
   ...rest
 }: Readonly<StepsStepDetailsProps>) {
-  return <small className={clsx("at-steps__details", className)} {...rest} />;
+  return <small data-steps="details" className={className} {...rest} />;
 }

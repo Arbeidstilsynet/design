@@ -1,5 +1,4 @@
 import { Slot } from "@radix-ui/react-slot";
-import { clsx } from "clsx/lite";
 import { isValidElement, use, type HTMLAttributes } from "react";
 import type { DefaultProps } from "../../types";
 import { HeaderContext } from "./headerContext";
@@ -30,14 +29,11 @@ export function HeaderNavbar({
   const { links } = use(HeaderContext);
 
   return (
-    <nav className={clsx("at-header__center", className)} {...rest}>
+    <nav data-header="navbar" className={className} {...rest}>
       {links?.map((link, idx) => {
         if (isValidElement(link)) {
           return (
-            <Slot
-              key={link.key ?? idx}
-              className={clsx("at-header__link", "ds-link")}
-            >
+            <Slot key={link.key ?? idx} className="ds-link">
               {link}
             </Slot>
           );

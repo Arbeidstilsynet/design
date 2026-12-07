@@ -1,4 +1,3 @@
-import { clsx } from "clsx/lite";
 import type { HTMLAttributes, ReactNode } from "react";
 import type { DefaultProps } from "../../types";
 
@@ -31,7 +30,7 @@ export function HeaderIllustration({
   ...rest
 }: Readonly<HeaderIllustrationProps>) {
   return (
-    <div className={clsx("at-header__illustration", className)} {...rest}>
+    <div data-header="illustration" className={className} {...rest}>
       {children}
     </div>
   );

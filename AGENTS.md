@@ -72,6 +72,13 @@ Custom components extend `DefaultProps<TRef>` which provides `ref`, `data-size`,
 - Class names are prefixed with `at-` (e.g., `.at-header`, `.at-filepicker`)
 - Don't use CSS modules for component styling; see
   `docs/adr/adr-0007-ikke-css-modules.md`
+- Like Designsystemet, only a component's root element gets a class. Nest all
+  styles under it. Target parts by structure, element or ARIA first (e.g.
+  `& > li`, `& > div`, `[aria-current]`). Only when structure can't
+  identify a part, such as content placed in consumer elements, mark it with
+  `data-<component>="<part>"` (e.g. `[data-header="logo"]`, like Digdir's
+  `data-field="description"`). Express state with `data-*` or ARIA
+  attributes, not modifier classes.
 - Use Designsystemet CSS custom properties (`--ds-*`) for tokens
 - Add container queries for responsive behavior
 - **Overrides**: Before adding or changing a Digdir CSS or React override, read

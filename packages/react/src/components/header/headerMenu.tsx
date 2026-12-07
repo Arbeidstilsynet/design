@@ -5,7 +5,6 @@ import {
   XMarkIcon,
 } from "@navikt/aksel-icons";
 import { Slot } from "@radix-ui/react-slot";
-import { clsx } from "clsx/lite";
 import {
   isValidElement,
   use,
@@ -164,13 +163,10 @@ export function HeaderMenu({
   }, [open, headerRef]);
 
   return (
-    <div className={clsx("at-header__right", className)} {...rest}>
+    <div data-header="menu" className={className} {...rest}>
       <Dropdown.TriggerContext>
         {/* Have to use a shared Dropdown.Trigger for desktop/mobile or the positioning in Popover becomes wrong */}
-        <Dropdown.Trigger
-          variant={isMobile ? "primary" : "tertiary"}
-          className="at-header__dropdown-trigger"
-        >
+        <Dropdown.Trigger variant={isMobile ? "primary" : "tertiary"}>
           {isMobile ? (
             <>
               {open ? (
@@ -197,7 +193,6 @@ export function HeaderMenu({
           onOpen={() => setOpen(true)}
           onClose={() => setOpen(false)}
           placement="bottom"
-          className="at-header__dropdown-content"
           /* Override translate, which was set to '10px 50px' on mobile, causing the dropdown to be misaligned */
           style={{
             top: isMobile ? `${headerBottom - 1}px` : undefined,
@@ -209,13 +204,11 @@ export function HeaderMenu({
               <Dropdown.Item
                 // oxlint-disable-next-line react/no-array-index-key
                 key={"nav-" + index}
-                className="at-header__dropdown-item-mobile"
+                data-header="mobile"
               >
-                <div className="at-header__dropdown-controls">
+                <div>
                   {isValidElement(link) ? (
-                    <Slot className={clsx("at-header__link", "ds-link")}>
-                      {link}
-                    </Slot>
+                    <Slot className="ds-link">{link}</Slot>
                   ) : (
                     link
                   )}
@@ -224,8 +217,8 @@ export function HeaderMenu({
             ))}
 
             {links && links.length > 0 && (
-              <Dropdown.Item className="at-header__dropdown-item-mobile">
-                <div className="at-header__dropdown-controls">
+              <Dropdown.Item data-header="mobile">
+                <div>
                   <Divider />
                 </div>
               </Dropdown.Item>
@@ -234,13 +227,13 @@ export function HeaderMenu({
             {/* Misc menu controls that are always shown */}
             {children && (
               <Dropdown.Item>
-                <div className="at-header__dropdown-controls">{children}</div>
+                <div>{children}</div>
               </Dropdown.Item>
             )}
 
             {/* Mobile-only close button */}
-            <Dropdown.Item className="at-header__dropdown-item-mobile">
-              <div className="at-header__dropdown-close-mobile">
+            <Dropdown.Item data-header="mobile">
+              <div>
                 <Button
                   type="button"
                   variant="secondary"
@@ -256,13 +249,7 @@ export function HeaderMenu({
       </Dropdown.TriggerContext>
 
       {/* overlay */}
-      {open ? (
-        <div
-          aria-hidden
-          className="at-header__dropdown-backdrop"
-          style={{ top: headerBottom }}
-        />
-      ) : null}
+      {open ? <div aria-hidden style={{ top: headerBottom }} /> : null}
     </div>
   );
 }

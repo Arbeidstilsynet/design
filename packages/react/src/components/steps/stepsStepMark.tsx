@@ -1,4 +1,3 @@
-import clsx from "clsx";
 import type { HTMLAttributes } from "react";
 import type { DefaultProps } from "../../types";
 
@@ -30,5 +29,5 @@ export function StepsStepMark({
   className,
   ...rest
 }: Readonly<StepsStepMarkProps>) {
-  return <mark className={clsx("at-steps__step-mark", className)} {...rest} />;
+  return <mark data-steps="mark" className={className} {...rest} />;
 }

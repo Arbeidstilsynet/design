@@ -52,7 +52,7 @@ export function Header({
         className={clsx("at-header", className)}
         {...rest}
       >
-        <div className="at-header__container">{children}</div>
+        <div>{children}</div>
       </header>
     </HeaderContext>
   );

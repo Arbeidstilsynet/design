@@ -31,7 +31,7 @@
   gap: var(--at-steps-gap);
 }
 
-.at-steps__step {
+.at-steps > li {
   --dot-after: var(--at-steps-line-faint);
   --dot-before: var(--at-steps-line-faint);
   --dot-text: initial;
@@ -50,8 +50,8 @@
 /*
  * Line
  */
-.at-steps__step::before,
-.at-steps__step::after {
+.at-steps > li::before,
+.at-steps > li::after {
   content: "";
   height: var(--at-steps-stroke-size);
   inset: var(--at-steps-padding) 50% auto -50%;
@@ -59,25 +59,25 @@
   position: absolute;
   translate: 0 -50%;
 }
-.at-steps__step::before {
+.at-steps > li::before {
   background: linear-gradient(to right, transparent, var(--dot-before));
 }
-.at-steps__step::after {
+.at-steps > li::after {
   background: linear-gradient(to right, var(--dot-after), transparent);
   inset-inline: 50% -50%;
 }
 
-.at-steps__step:first-child::before {
+.at-steps > li:first-child::before {
   left: 0;
 }
-.at-steps__step:last-child::after {
+.at-steps > li:last-child::after {
   right: 0;
 }
 
 /*
  * Dot
  */
-.at-steps__step-mark {
+.at-steps [data-steps="mark"] {
   background: var(--dot-fill);
   border-radius: var(--ds-border-radius-full);
   border: var(--at-steps-stroke-size) solid
@@ -92,11 +92,11 @@
   width: var(--at-steps-dot-size);
   z-index: 2; /* Place above line */
 }
-.at-steps__step-mark:not([hidden]) {
+.at-steps [data-steps="mark"]:not([hidden]) {
   display: grid;
 }
-.at-steps__step-mark > svg,
-.at-steps__step-mark:empty::before {
+.at-steps [data-steps="mark"] > svg,
+.at-steps [data-steps="mark"]:empty::before {
   display: block;
   fill: currentColor;
   /*
@@ -108,7 +108,7 @@
   width: calc(var(--at-steps-dot-size) * 18 / 28);
   height: calc(var(--at-steps-dot-size) * 18 / 28);
 }
-.at-steps__step-mark:empty::before {
+.at-steps [data-steps="mark"]:empty::before {
   background: currentColor;
   content: "";
   mask: var(--dot-icon) center / contain no-repeat;
@@ -117,7 +117,7 @@
 /*
  * Interaction
  */
-.at-steps__step > :is(a, button):not([hidden]):only-child {
+.at-steps > li > :is(a, button):not([hidden]):only-child {
   background: none;
   border-radius: inherit;
   border: 0;
@@ -132,40 +132,37 @@
   text-decoration: none;
   width: 100%;
 }
-.at-steps__step > :is(a, button):only-child:focus-visible {
+.at-steps > li > :is(a, button):only-child:focus-visible {
   background: var(--ds-color-surface-tinted);
   box-shadow: var(--dsc-focus-boxShadow);
   outline: var(--dsc-focus-outline);
   outline-offset: var(--ds-border-width-focus);
 }
-.at-steps__step
+.at-steps
+  > li
   > :is(a, button):only-child:hover:not(:active)
-  .at-steps__step-mark {
+  [data-steps="mark"] {
   scale: 1.175;
 }
 
 /*
  * States
  */
-.at-steps:not([data-direction="up"]) > .at-steps__step[aria-current="step"] {
+.at-steps:not([data-direction="up"]) > li[aria-current="step"] {
   z-index: 1; /* Let lines from other steps enter the current one */
 }
-.at-steps:not([data-direction="up"]) > .at-steps__step[aria-current="step"],
-.at-steps:not([data-direction="up"])
-  > .at-steps__step:has(~ .at-steps__step[aria-current="step"]),
-.at-steps[data-direction="up"] > [aria-current="step"] ~ .at-steps__step,
-.at-steps__step[data-state="complete"],
-.at-steps[data-state="complete"] > .at-steps__step {
+.at-steps:not([data-direction="up"]) > li[aria-current="step"],
+.at-steps:not([data-direction="up"]) > li:has(~ li[aria-current="step"]),
+.at-steps[data-direction="up"] > [aria-current="step"] ~ li,
+.at-steps > li[data-state="complete"],
+.at-steps[data-state="complete"] > li {
   --dot-before: var(--at-steps-line-active);
 }
-.at-steps:not([data-direction="up"])
-  > .at-steps__step:has(~ .at-steps__step[aria-current="step"]),
-.at-steps[data-direction="up"]
-  > .at-steps__step[aria-current="step"]
-  ~ .at-steps__step,
-.at-steps[data-direction="up"] > .at-steps__step[aria-current="step"],
-.at-steps__step[data-state="complete"],
-.at-steps[data-state="complete"] > .at-steps__step {
+.at-steps:not([data-direction="up"]) > li:has(~ li[aria-current="step"]),
+.at-steps[data-direction="up"] > li[aria-current="step"] ~ li,
+.at-steps[data-direction="up"] > li[aria-current="step"],
+.at-steps > li[data-state="complete"],
+.at-steps[data-state="complete"] > li {
   --dot-after: var(--at-steps-line-active);
 }
 /*
@@ -175,7 +172,7 @@
  * background shows through (unlike a box-shadow gap, which can only fake it
  * with a solid color).
  */
-.at-steps__step[aria-current="step"] .at-steps__step-mark {
+.at-steps > li[aria-current="step"] [data-steps="mark"] {
   outline: var(--at-steps-stroke-size) solid var(--dot-fill);
   outline-offset: var(--at-steps-stroke-size);
 }
@@ -185,56 +182,50 @@
  * outer edge of the ring instead of letting them run under the transparent gap
  * to the dot. Horizontal layouts — vertical is handled in the direction section.
  */
-.at-steps:not([data-direction]) > .at-steps__step[aria-current="step"]::before,
-.at-steps[data-direction="right"]
-  > .at-steps__step[aria-current="step"]::before {
+.at-steps:not([data-direction]) > li[aria-current="step"]::before,
+.at-steps[data-direction="right"] > li[aria-current="step"]::before {
   margin-right: calc(
     var(--at-steps-dot-size) / 2 + var(--at-steps-stroke-size) * 2
   );
 }
-.at-steps:not([data-direction]) > .at-steps__step[aria-current="step"]::after,
-.at-steps[data-direction="right"]
-  > .at-steps__step[aria-current="step"]::after {
+.at-steps:not([data-direction]) > li[aria-current="step"]::after,
+.at-steps[data-direction="right"] > li[aria-current="step"]::after {
   margin-left: calc(
     var(--at-steps-dot-size) / 2 + var(--at-steps-stroke-size) * 2
   );
 }
 
-.at-steps__step[data-state="complete"],
-.at-steps[data-state="complete"] > .at-steps__step,
+.at-steps > li[data-state="complete"],
+.at-steps[data-state="complete"] > li,
 .at-steps:not([data-direction="up"])
-  > .at-steps__step:where(:has(~ .at-steps__step[aria-current="step"])),
-.at-steps[data-direction="up"]
-  > .at-steps__step:where([aria-current="step"] ~ .at-steps__step) {
+  > li:where(:has(~ li[aria-current="step"])),
+.at-steps[data-direction="up"] > li:where([aria-current="step"] ~ li) {
   --dot-icon: var(--at-steps-icon-check);
 }
 
-.at-steps__step[data-state="complete"],
-.at-steps[data-state="complete"] > .at-steps__step,
-.at-steps[data-direction="up"]
-  > .at-steps__step[aria-current="step"]
-  ~ .at-steps__step,
-.at-steps:not([data-direction="up"])
-  > .at-steps__step:has(~ .at-steps__step[aria-current="step"]),
-.at-steps__step[aria-current="step"],
-.at-steps__step-mark[data-color] {
+.at-steps > li[data-state="complete"],
+.at-steps[data-state="complete"] > li,
+.at-steps[data-direction="up"] > li[aria-current="step"] ~ li,
+.at-steps:not([data-direction="up"]) > li:has(~ li[aria-current="step"]),
+.at-steps > li[aria-current="step"],
+.at-steps [data-steps="mark"][data-color] {
   --dot-text: var(--ds-color-base-contrast-default);
   --dot-fill: var(--ds-color-base-default);
 }
-.at-steps__step-mark[data-color="danger"],
-.at-steps__step-mark[data-color="warning"] {
+.at-steps [data-steps="mark"][data-color="danger"],
+.at-steps [data-steps="mark"][data-color="warning"] {
   --dot-icon: var(--at-steps-icon-close);
 }
-.at-steps__step-mark[data-color="info"] {
+.at-steps [data-steps="mark"][data-color="info"] {
   --dot-icon: var(--at-steps-icon-info);
 }
 
 /*
  * Overrides default step state, to force a step to appear unchecked.
- * The four [data-state] attribute selectors give (0,5,0), matching the
- * :has()-based auto-complete rule; placement after it wins by cascade order.
+ * The repeated [data-state] attribute selectors give (0,4,1), beating the
+ * (0,3,2) :has()-based auto-complete rule.
  */
-.at-steps__step[data-state][data-state][data-state][data-state="incomplete"] {
+.at-steps > li[data-state][data-state][data-state="incomplete"] {
   --dot-before: var(--at-steps-line-faint);
   --dot-after: var(--at-steps-line-faint);
   --dot-icon: linear-gradient(transparent);
@@ -251,7 +242,7 @@
     [data-fade="end"]:not([data-direction="up"]),
     [data-fade="start"][data-direction="up"]
   )
-  > .at-steps__step:first-child::before {
+  > li:first-child::before {
   display: none;
 }
 .at-steps:is(
@@ -260,7 +251,7 @@
     [data-fade="start"]:not([data-direction="up"]),
     [data-fade="end"][data-direction="up"]
   )
-  > .at-steps__step:last-child::after {
+  > li:last-child::after {
   display: none;
 }
 
@@ -274,7 +265,7 @@
   --at-steps-gap: var(--ds-size-5);
   gap: var(--at-steps-gap);
 }
-.at-steps[data-direction]:not([data-direction="right"]) > .at-steps__step {
+.at-steps[data-direction]:not([data-direction="right"]) > li {
   flex: 1 0 100%;
   min-height: calc(var(--at-steps-dot-size) * 2);
   padding-block: var(--at-steps-padding);
@@ -284,16 +275,14 @@
     var(--at-steps-padding);
 }
 .at-steps[data-direction]:not([data-direction="right"])
-  > .at-steps__step
-  .at-steps__step-mark {
+  > li
+  [data-steps="mark"] {
   inset: var(--at-steps-padding);
   margin: 0;
   position: absolute;
 }
-.at-steps[data-direction]:not([data-direction="right"])
-  > .at-steps__step::before,
-.at-steps[data-direction]:not([data-direction="right"])
-  > .at-steps__step::after {
+.at-steps[data-direction]:not([data-direction="right"]) > li::before,
+.at-steps[data-direction]:not([data-direction="right"]) > li::after {
   background: linear-gradient(transparent, var(--dot-before));
   height: auto;
   margin-block: 0;
@@ -301,8 +290,7 @@
   inset: calc(var(--at-steps-dot-size) * -1) var(--at-steps-padding) 100%;
   translate: -50% var(--at-steps-padding);
 }
-.at-steps[data-direction]:not([data-direction="right"])
-  > .at-steps__step::after {
+.at-steps[data-direction]:not([data-direction="right"]) > li::after {
   inset-block: var(--at-steps-dot-size) calc(var(--at-steps-gap) * -1);
 
   background: linear-gradient(
@@ -310,8 +298,7 @@
     transparent
   );
 }
-.at-steps[data-direction]:not([data-direction="right"])
-  > .at-steps__step:last-child::after {
+.at-steps[data-direction]:not([data-direction="right"]) > li:last-child::after {
   background: linear-gradient(var(--dot-after), transparent);
   inset-block-end: 0;
 }
@@ -322,29 +309,29 @@
  * stays clean above and below the dot.
  */
 .at-steps[data-direction]:not([data-direction="right"])
-  > .at-steps__step[aria-current="step"]::before {
+  > li[aria-current="step"]::before {
   inset-block-end: calc(100% + var(--at-steps-stroke-size) * 2);
 }
 .at-steps[data-direction]:not([data-direction="right"])
-  > .at-steps__step[aria-current="step"]::after {
+  > li[aria-current="step"]::after {
   inset-block-start: calc(
     var(--at-steps-dot-size) + var(--at-steps-stroke-size) * 2
   );
 }
 
-.at-steps__title {
+.at-steps [data-steps="title"] {
   color: var(--ds-color-text-default);
   font-size: var(--ds-font-size-4);
   font-weight: var(--ds-font-weight-semibold);
 }
 
-.at-steps__description {
+.at-steps [data-steps="description"] {
   display: block;
   color: var(--ds-color-text-default);
   font-size: var(--ds-font-size-3);
 }
 
-.at-steps__details {
+.at-steps [data-steps="details"] {
   display: block;
   color: var(--ds-color-text-subtle);
   font-size: var(--ds-font-size-2);
@@ -353,12 +340,12 @@
 /*
  * Disabled
  */
-.at-steps__step:has(> button:disabled:only-child, > a[disabled]:only-child) {
+.at-steps > li:has(> button:disabled:only-child, > a[disabled]:only-child) {
   opacity: 0.4;
 }
 
-.at-steps__step > button:disabled:only-child,
-.at-steps__step > a[disabled]:only-child {
+.at-steps > li > button:disabled:only-child,
+.at-steps > li > a[disabled]:only-child {
   pointer-events: none;
   cursor: default;
 }
