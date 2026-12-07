@@ -51,8 +51,8 @@ export default defineMain({
     // Combined snapshot stories are for Chromatic, not for readers: visible
     // in development, hidden from the published sidebar.
     chromatic: {
-      excludeFromDocsStories: true,
-      excludeFromSidebar: options.configType === "PRODUCTION",
+      hideFromAutodocs: true,
+      hideFromSidebar: options.configType === "PRODUCTION",
       ...tagOptions?.chromatic,
     },
   }),
