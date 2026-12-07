@@ -26,7 +26,7 @@
   },
   "scripts": {
     "dev": "postcss ./src/*.css --base . --dir ./dist --watch",
-    "build": "del-cli ./dist && postcss ./src/*.css --base . --dir ./dist && tsx ./scripts/copy-digdir-css.ts"
+    "build": "del-cli ./dist && postcss ./src/*.css --env production --base . --dir ./dist && tsx ./scripts/copy-digdir-css.ts"
   },
   "dependencies": {
     "@digdir/designsystemet-css": "1.24.1"
@@ -34,7 +34,7 @@
   "devDependencies": {
     "@types/node": "26.6.11",
     "autoprefixer": "10.7.1",
-    "cssnano": "9.9.0",
+    "cssnano": "10.0.1",
     "del-cli": "8.0.1",
     "postcss": "8.5.34",
     "postcss-cli": "12.0.0",
