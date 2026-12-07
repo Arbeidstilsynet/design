@@ -5,7 +5,7 @@
 - [x] Foreslått (dato: 2026-06-25)
 - [x] Akseptert (dato: 2026-06-25)
 - [ ] Avvist (dato: ÅÅÅÅ-MM-DD)
-- [ ] Erstattet (dato: ÅÅÅÅ-MM-DD) _lenke til ADR som erstatter denne_
+- [x] Erstattet (dato: 2026-12-07) _[ADR-0006](./adr-0006-storybook-server-docgen.md)_
 
 ## Kontekst
 

@@ -113,8 +113,7 @@ worked examples and report it as a skill gap.
    cd packages/react && node --input-type=module -e 'const m=await import("@digdir/designsystemet-react");const s=(await import("node:fs")).readFileSync("src/digdir.ts","utf8");console.log(Object.keys(m).filter(k=>!new RegExp(`\\b${k}\\b`).test(s)))'
    ```
 
-   Report them; adding an export is a human decision. When `digdir.ts`
-   changes, run `pnpm --filter @arbeidstilsynet/storybook gen:docgen-wrappers`.
+   Report them; adding an export is a human decision.
 
 8. **Verify.** All green:
 

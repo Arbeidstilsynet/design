@@ -5,7 +5,6 @@
     "pnpm-*.yaml",
     ".changeset",
     "design-tokens",
-    "packages/theme/brand",
-    "apps/storybook/docgen-wrappers/index.tsx"
+    "packages/theme/brand"
   ]
 }
