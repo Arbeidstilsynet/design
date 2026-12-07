@@ -6,6 +6,7 @@ import {
   Description,
   Title,
 } from "@storybook/addon-docs/blocks";
+import { CssAttributes } from "../../docs-components/CssAttributes";
 import { CssVariables } from "../../docs-components/CssVariables";
 import { Header } from "./header";
 import * as HeaderStories from "./header.stories";
@@ -26,5 +27,9 @@ accessible name includes the visible text `Fagsystem`.
 ## CSS variables
 
 <CssVariables css={css} caption={false} />
+
+## Data attributes
+
+<CssAttributes css={css} caption={false} />
 
 <Stories />

@@ -6,6 +6,7 @@ import {
   Description,
   Title,
 } from "@storybook/addon-docs/blocks";
+import { CssAttributes } from "../../docs-components/CssAttributes";
 import { CssVariables } from "../../docs-components/CssVariables";
 import { FilePicker } from "./filepicker";
 import * as FilePickerStories from "./filepicker.stories";
@@ -26,5 +27,9 @@ For example, the default name for `document.pdf` is `Fjern document.pdf`.
 ## CSS variables
 
 <CssVariables css={css} caption={false} />
+
+## Data attributes
+
+<CssAttributes css={css} exclude={["error"]} caption={false} />
 
 <Stories />

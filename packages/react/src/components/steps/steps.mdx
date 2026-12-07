@@ -7,6 +7,7 @@ import {
   Stories,
   Title,
 } from "@storybook/addon-docs/blocks";
+import { CssAttributes } from "../../docs-components/CssAttributes";
 import { CssVariables } from "../../docs-components/CssVariables";
 import { Steps } from "./steps";
 import * as StepsStories from "./steps.stories";
@@ -20,5 +21,13 @@ import * as StepsStories from "./steps.stories";
 ## CSS variables
 
 <CssVariables css={css} caption={false} />
+
+## Data attributes
+
+<CssAttributes
+  css={css}
+  values={{ direction: ["down"], fade: ["both"] }}
+  caption={false}
+/>
 
 <Stories />
