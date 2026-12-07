@@ -3,4 +3,4 @@
 "@arbeidstilsynet/design-css": minor
 ---
 
-**EnvironmentBanner**: Add banner for showing the current environment, e.g. "Testmiljø", above `Header`.
+**EnvironmentBanner**: New component 🎉 Shows the current environment, e.g. "Testmiljø", in a banner above `Header`.
