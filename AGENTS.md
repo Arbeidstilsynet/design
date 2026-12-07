@@ -60,8 +60,6 @@ New components must be:
 
 Components from `@digdir/designsystemet-react` are re-exported with **named exports** (not `export *`) to support React Server Components. When adding a new Digdir component, add a named export here.
 
-Storybook generates a docgen wrapper per component in this list so autodocs show real prop types (see `docs/adr/adr-0004-storybook-docgen-wrappers.md`). After adding a component here, run `pnpm --filter @arbeidstilsynet/storybook gen:docgen-wrappers`; a vitest test fails if the wrappers are stale.
-
 Their Storybook docs and stories are adapted copies of designsystemet.no; change them with the `sync-designsystemet` skill (`.agents/skills/sync-designsystemet/SKILL.md`).
 
 ### Props pattern

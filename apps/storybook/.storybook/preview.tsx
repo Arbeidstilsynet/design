@@ -80,66 +80,6 @@ export default definePreview({
         ...atViewPorts,
       },
     },
-    options: {
-      // Must be self-contained plain JS: Storybook serializes this function.
-      storySort: (a, b) => {
-        const rootOrder = [
-          "Overview",
-          "Usage",
-          "Colors",
-          "Icons",
-          "Composition",
-          "Overrides",
-          "Showcase",
-          "Changelog",
-          "Arbeidstilsynet",
-          "designsystemet.no",
-          "designsystemet.no utilities",
-        ];
-        const docsOrder = ["Overview", "Code", "Accessibility"];
-
-        if (a.title === b.title) {
-          const rankA =
-            a.type === "docs" && docsOrder.includes(a.name)
-              ? docsOrder.indexOf(a.name)
-              : docsOrder.length;
-          const rankB =
-            b.type === "docs" && docsOrder.includes(b.name)
-              ? docsOrder.indexOf(b.name)
-              : docsOrder.length;
-          return rankA - rankB;
-        }
-
-        const partsA = a.title.split("/").map((part) => part.trim());
-        const partsB = b.title.split("/").map((part) => part.trim());
-        for (
-          let depth = 0;
-          depth < Math.max(partsA.length, partsB.length);
-          depth++
-        ) {
-          const nameA = partsA[depth];
-          const nameB = partsB[depth];
-          if (nameA === undefined) return -1;
-          if (nameB === undefined) return 1;
-          if (nameA === nameB) continue;
-          if (depth === 0) {
-            const indexA = rootOrder.indexOf(nameA);
-            const indexB = rootOrder.indexOf(nameB);
-            if (indexA !== -1 || indexB !== -1) {
-              return (
-                (indexA === -1 ? rootOrder.length : indexA) -
-                (indexB === -1 ? rootOrder.length : indexB)
-              );
-            }
-          }
-          return nameA.localeCompare(nameB, undefined, {
-            numeric: true,
-            sensitivity: "accent",
-          });
-        }
-        return 0;
-      },
-    },
     docs: {
       container: ThemedDocsContainer,
       codePanel: true,

@@ -12,17 +12,6 @@ const dirname =
 
 export const colorSchemes = ["light", "dark"] as const;
 
-// Node-side tooling tests (e.g. docgen-wrapper coverage). These need fs and
-// module resolution, so they run in node rather than the browser project.
-const nodeProject: TestProjectConfiguration = {
-  extends: true,
-  test: {
-    name: "node",
-    environment: "node",
-    include: ["utils/**/*.test.ts"],
-  },
-};
-
 export function browserProject({
   name,
   colorScheme,
@@ -45,8 +34,6 @@ export function browserProject({
       // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
       storybookTest({
         configDir: path.join(dirname, ".storybook"),
-        // Applies to CSF Next stories too, which ignore globals passed to
-        // setProjectAnnotations in vitest.setup.ts.
         initialGlobals: { colorScheme },
       }),
     ],
@@ -66,7 +53,6 @@ export function browserProject({
           },
         ],
       },
-      setupFiles: [".storybook/vitest.setup.ts"],
       exclude: ["./utils/**", ...exclude],
     },
   };
@@ -88,6 +74,6 @@ const browserProjects = colorSchemes.map((colorScheme) =>
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
   test: {
-    projects: [nodeProject, ...browserProjects],
+    projects: browserProjects,
   },
 });

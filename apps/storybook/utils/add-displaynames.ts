@@ -1,13 +1,7 @@
 // Make sure all React components have a displayName for better debugging in Storybook
 
 import * as akselIcons from "@navikt/aksel-icons";
-// Read from the package source, not `@arbeidstilsynet/design-react`: that is
-// aliased to the docgen wrappers, which hide the real forwardRef instances.
 import * as designsystemet from "../../../packages/react/src";
-// The docgen-wrapper barrel: digdir compounds are wrapper functions here, and
-// `export *` re-exports our custom components, so walking it covers every
-// compound sub a story can render.
-import * as wrappers from "../docgen-wrappers";
 
 const addDisplaynames = (pkg: Record<string, unknown>): void => {
   Object.keys(pkg).forEach((key) => {
@@ -56,4 +50,4 @@ const addCompoundDisplaynames = (pkg: Record<string, unknown>): void => {
 
 addDisplaynames(designsystemet);
 addDisplaynames(akselIcons);
-addCompoundDisplaynames(wrappers);
+addCompoundDisplaynames(designsystemet);

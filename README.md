@@ -103,10 +103,7 @@ You need to manually add the new component to the index.ts file as an export. An
 ### Adding an upstream Digdir component
 
 To expose another component from `@digdir/designsystemet-react`, add a named
-export to [packages/react/src/digdir.ts](./packages/react/src/digdir.ts), then
-regenerate the Storybook docgen wrappers so autodocs show its real prop types:
-
-`pnpm --filter @arbeidstilsynet/storybook gen:docgen-wrappers`
+export to [packages/react/src/digdir.ts](./packages/react/src/digdir.ts).
 
 ### Design tokens
 

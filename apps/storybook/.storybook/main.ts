@@ -58,31 +58,78 @@ export default defineMain({
   }),
   typescript: {
     check: true,
-    reactDocgen: "react-docgen-typescript",
-    reactDocgenTypescriptOptions: {
-      shouldExtractLiteralValuesFromEnum: true,
-      shouldRemoveUndefinedFromOptional: true,
-      EXPERIMENTAL_useWatchProgram: true,
-      include: ["**/*.tsx", "../../packages/react/src/**/*.tsx"],
-      // Don't append `Component.displayName`: it would clobber the dotted
-      // displayNames set in utils/add-displaynames.ts that "Show code" reads
-      // first. `__docgenInfo.displayName` still names components without one.
-      setDisplayName: false,
-    },
   },
   async viteFinal(viteConfig) {
-    // Alias @arbeidstilsynet/design-react to the Storybook-only wrapper barrel
-    // (for HMR and so upstream Digdir components get docgen via local wrappers).
+    // Alias @arbeidstilsynet/design-react to its source for HMR.
     viteConfig.resolve = viteConfig.resolve || {};
     viteConfig.resolve.alias = {
       // oxlint-disable-next-line typescript/no-misused-spread
       ...viteConfig.resolve.alias,
       "@arbeidstilsynet/design-react": resolve(
         storybookConfigDir,
-        "../docgen-wrappers/index.tsx",
+        "../../../packages/react/src/index.ts",
       ),
     };
 
     return viteConfig;
   },
+  storySorts: [
+    (a, b) => {
+      const rootOrder = [
+        "Overview",
+        "Usage",
+        "Colors",
+        "Icons",
+        "Composition",
+        "Overrides",
+        "Showcase",
+        "Changelog",
+        "Arbeidstilsynet",
+        "designsystemet.no",
+        "designsystemet.no utilities",
+      ];
+      const docsOrder = ["Overview", "Code", "Accessibility"];
+
+      if (a.title === b.title) {
+        const rankA =
+          a.type === "docs" && docsOrder.includes(a.name)
+            ? docsOrder.indexOf(a.name)
+            : docsOrder.length;
+        const rankB =
+          b.type === "docs" && docsOrder.includes(b.name)
+            ? docsOrder.indexOf(b.name)
+            : docsOrder.length;
+        return rankA - rankB;
+      }
+
+      const partsA = a.title.split("/").map((part) => part.trim());
+      const partsB = b.title.split("/").map((part) => part.trim());
+      for (
+        let depth = 0;
+        depth < Math.max(partsA.length, partsB.length);
+        depth++
+      ) {
+        const nameA = partsA[depth];
+        const nameB = partsB[depth];
+        if (nameA === undefined) return -1;
+        if (nameB === undefined) return 1;
+        if (nameA === nameB) continue;
+        if (depth === 0) {
+          const indexA = rootOrder.indexOf(nameA);
+          const indexB = rootOrder.indexOf(nameB);
+          if (indexA !== -1 || indexB !== -1) {
+            return (
+              (indexA === -1 ? rootOrder.length : indexA) -
+              (indexB === -1 ? rootOrder.length : indexB)
+            );
+          }
+        }
+        return nameA.localeCompare(nameB, undefined, {
+          numeric: true,
+          sensitivity: "accent",
+        });
+      }
+      return 0;
+    },
+  ],
 });
