@@ -25,8 +25,10 @@ ikke med CSS modules:
 ## Beslutning
 
 Komponentstyling skrives som vanlig, global CSS i `packages/css`, med
-`at-`-prefiks på klassenavn og plassert i CSS-lagene `at.overrides` og
-`at.components`. Dette følger samme modell som Digdir: én CSS-pakke som
+`at-`-prefiks på klassenavn. Egne komponenter importeres i CSS-laget
+`at.components` i `index.css`. Fremtidige overstyringer av Digdir-komponenter
+skal i laget `at.overrides`, importert før `at.components` (se Overrides i
+Storybook). Dette følger samme modell som Digdir: én CSS-pakke som
 konsumenten importerer én gang, ved siden av React-pakken.
 
 CSS modules er greit for intern kode som ikke publiseres som styling, for
