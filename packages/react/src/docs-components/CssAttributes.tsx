@@ -8,15 +8,23 @@ type CssAttributesProps = {
   css: string;
   /** Attribute names (without `data-`) to leave out of the table. */
   exclude?: string[];
+  /**
+   * Extra values per attribute name (without `data-`), for values the CSS
+   * handles as a fallback and therefore never names in a selector.
+   */
+  values?: Record<string, string[]>;
+  caption?: string | false;
 } & React.HTMLAttributes<HTMLTableElement>;
 
 export function CssAttributes({
   css,
   exclude = noExclusions,
+  values,
+  caption = "Data attributes",
   className,
   ...rest
 }: CssAttributesProps) {
-  const attributes = Object.entries(getAttributes(css))
+  const attributes = Object.entries(getAttributes(css, values))
     .filter(([name]) => !exclude.includes(name))
     .toSorted(([a], [b]) => a.localeCompare(b));
 
@@ -38,9 +46,11 @@ export function CssAttributes({
       style={{ tableLayout: "fixed", marginBlockEnd: "var(--ds-size-8)" }}
       {...rest}
     >
-      <caption style={{ marginBottom: "var(--ds-size-4)" }}>
-        Data attributes
-      </caption>
+      {caption && (
+        <caption style={{ marginBottom: "var(--ds-size-4)" }}>
+          {caption}
+        </caption>
+      )}
       <Table.Head>
         <Table.Row>
           <Table.HeaderCell>Name</Table.HeaderCell>
@@ -73,7 +83,7 @@ const globalAttributes = new Set([
 ]);
 
 /* returns data-attributes and their possible values as key value pairs */
-function getAttributes(css: string) {
+function getAttributes(css: string, extraValues?: Record<string, string[]>) {
   const res: Record<string, Set<string>> = {};
 
   for (const [, name, , value] of css.matchAll(
@@ -81,7 +91,12 @@ function getAttributes(css: string) {
   )) {
     if (!name || globalAttributes.has(name)) continue;
     res[name] ??= new Set();
-    if (value) res[name].add(value);
+    if (value) res[name].add(value.replace(/^(["'])(.*)\1$/, "$2"));
+  }
+
+  for (const [name, values] of Object.entries(extraValues ?? {})) {
+    res[name] ??= new Set();
+    for (const value of values) res[name].add(value);
   }
 
   return Object.fromEntries(
