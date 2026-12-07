@@ -3,7 +3,7 @@
 ## Status
 
 - [x] Foreslått (dato: 2026-12-07)
-- [ ] Akseptert (dato: ÅÅÅÅ-MM-DD)
+- [x] Akseptert (dato: 2026-12-07)
 - [ ] Avvist (dato: ÅÅÅÅ-MM-DD)
 - [ ] Erstattet (dato: ÅÅÅÅ-MM-DD) _lenke til ADR som erstatter denne_
 
