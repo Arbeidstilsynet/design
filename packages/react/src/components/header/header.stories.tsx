@@ -6,6 +6,7 @@ import {
   PersonCircleIcon,
   TasklistIcon,
 } from "@navikt/aksel-icons";
+import { allModes } from "../../../../../apps/storybook/.storybook/modes";
 import preview from "../../../../../apps/storybook/.storybook/preview";
 import { expect, waitFor } from "storybook/test";
 import { EnvironmentBanner, Header } from "..";
@@ -18,6 +19,8 @@ const meta = preview.meta({
   component: Header,
   parameters: {
     layout: "fullscreen",
+    // Header's mobile layout differs a lot, so it also snapshots mobile modes
+    chromatic: { modes: allModes },
     customStyles: {
       padding: "0",
       paddingBottom: "var(--ds-size-4)",
@@ -395,7 +398,10 @@ export const DifferentMenuRows = meta.story({
     );
   },
   play: async ({ canvas, userEvent }) => {
-    const menuButton = canvas.getByRole("button", { name: "Ola Nordmann" });
+    const isMobile = window.matchMedia("(max-width: 48rem)").matches;
+    const menuButton = canvas.getByRole("button", {
+      name: isMobile ? "Meny" : "Ola Nordmann",
+    });
     await userEvent.click(menuButton);
 
     const menuRow = canvas.getByRole("link", { name: /Badge \(info\)/ });

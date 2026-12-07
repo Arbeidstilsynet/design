@@ -35,7 +35,8 @@ snapshots, and selected stories override `chromatic.disableSnapshot` to
 The active modes are `light desktop` and `dark desktop`. All four light/dark
 and mobile/desktop combinations are defined in `.storybook/modes.ts` so mobile
 coverage can be enabled deliberately later without renaming existing
-baselines.
+baselines. Header is the exception: its stories also use the mobile modes,
+because its mobile layout is different.
 
 The initial operating budget is at most 200 snapshots for a full build. This
 is a documented budget, not a CI assertion. Review Chromatic usage before
