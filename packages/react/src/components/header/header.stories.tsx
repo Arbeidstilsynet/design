@@ -8,7 +8,7 @@ import {
 } from "@navikt/aksel-icons";
 import preview from "../../../../../apps/storybook/.storybook/preview";
 import { expect, waitFor } from "storybook/test";
-import { Header } from "..";
+import { EnvironmentBanner, Header } from "..";
 import { Button, Divider, Link, Switch } from "../..";
 import { HeaderStoriesIllustration } from "./stories-helpers/headerStoriesIllustration";
 import { HeaderStoriesTitle } from "./stories-helpers/headerStoriesTitle";
@@ -418,14 +418,7 @@ export const ContentAboveHeader = meta.story({
   render: (args) => {
     return (
       <>
-        <div
-          style={{
-            backgroundColor: "var(--ds-color-background-tinted)",
-            textAlign: "center",
-          }}
-        >
-          TEST
-        </div>
+        <EnvironmentBanner>Testmiljø</EnvironmentBanner>
         <Header {...args}>
           <Link href="/" aria-label="Fagsystem - hjem">
             <Header.Title>

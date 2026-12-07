@@ -1,0 +1,36 @@
+.at-environment-banner {
+  /* Equal side columns keep the text centred whether or not the close button is shown. */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--ds-size-2);
+  padding: var(--ds-size-2) var(--ds-size-6);
+  background: var(--ds-color-base-default);
+  color: var(--ds-color-base-contrast-default);
+  border-bottom: 3px solid var(--ds-color-border-default);
+  font-size: var(--ds-font-size-3);
+  font-weight: var(--ds-font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  & > span {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--ds-size-2);
+  }
+
+  & > span > svg {
+    flex-shrink: 0;
+    font-size: var(--ds-font-size-5);
+  }
+
+  & > button {
+    --dsc-button-size: var(--ds-size-9);
+
+    grid-column: 3;
+    justify-self: end;
+    /* Overlap the padding so the button doesn't make the banner taller. */
+    margin-block: calc(-1 * var(--ds-size-2));
+  }
+}
