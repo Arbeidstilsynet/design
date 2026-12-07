@@ -8,7 +8,7 @@ import { Button } from "../../digdir";
 import type { DefaultProps } from "../../types";
 
 export interface EnvironmentBannerProps
-  extends DefaultProps<HTMLElement>, HTMLAttributes<HTMLElement> {
+  extends DefaultProps<HTMLDivElement>, HTMLAttributes<HTMLDivElement> {
   /**
    * Text identifying the environment, e.g. `"Testmiljø"` or `"Verifikasjon"`.
    */
@@ -30,12 +30,6 @@ export interface EnvironmentBannerProps
    * Called when the close button is clicked. The banner hides itself.
    */
   onClose?: () => void;
-
-  /**
-   * Accessible name of the landmark.
-   * @default "Miljøindikator"
-   */
-  "aria-label"?: string;
 }
 
 const defaultIcon = <ExclamationmarkTriangleFillIcon aria-hidden />;
@@ -57,7 +51,6 @@ export function EnvironmentBanner({
   icon = defaultIcon,
   closeButton = "Lukk",
   onClose,
-  "aria-label": ariaLabel = "Miljøindikator",
   "data-color": dataColor = "warning",
   ...rest
 }: Readonly<EnvironmentBannerProps>) {
@@ -68,9 +61,8 @@ export function EnvironmentBanner({
   }
 
   return (
-    <aside
+    <div
       className={clsx("at-environment-banner", className)}
-      aria-label={ariaLabel}
       data-color={dataColor}
       {...rest}
     >
@@ -92,6 +84,6 @@ export function EnvironmentBanner({
           <XMarkIcon aria-hidden />
         </Button>
       )}
-    </aside>
+    </div>
   );
 }

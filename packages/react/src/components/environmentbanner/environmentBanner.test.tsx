@@ -6,16 +6,15 @@ import { EnvironmentBanner } from ".";
 describe("EnvironmentBanner", () => {
   afterEach(cleanup);
 
-  test("renders a labelled landmark with text and default icon", () => {
+  test("renders text, warning color and default icon", () => {
     const { container } = render(
       <EnvironmentBanner>Testmiljø</EnvironmentBanner>,
     );
 
-    const banner = screen.getByRole("complementary", {
-      name: "Miljøindikator",
-    });
-    expect(banner).toHaveTextContent("Testmiljø");
-    expect(banner).toHaveAttribute("data-color", "warning");
+    expect(screen.getByText("Testmiljø").parentElement).toHaveAttribute(
+      "data-color",
+      "warning",
+    );
     expect(container.querySelector("svg")).not.toBeNull();
   });
 
@@ -30,7 +29,7 @@ describe("EnvironmentBanner", () => {
     await userEvent.click(screen.getByRole("button", { name: "Skjul" }));
 
     expect(onClose).toHaveBeenCalledOnce();
-    expect(screen.queryByRole("complementary")).not.toBeInTheDocument();
+    expect(screen.queryByText("Verifikasjon")).not.toBeInTheDocument();
   });
 
   test("omits close button and icon when disabled", () => {

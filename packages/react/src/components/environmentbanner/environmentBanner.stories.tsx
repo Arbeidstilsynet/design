@@ -43,20 +43,12 @@ export const WithHeader = meta.story({
 export const Variants = meta.story({
   render: () => (
     <div style={{ display: "grid", gap: "var(--ds-size-4)" }}>
-      <EnvironmentBanner aria-label="Standard">Testmiljø</EnvironmentBanner>
-      <EnvironmentBanner aria-label="Uten lukkeknapp" closeButton={false}>
-        Verifikasjon
-      </EnvironmentBanner>
-      <EnvironmentBanner
-        aria-label="Egendefinert ikon og farge"
-        icon={<BugIcon aria-hidden />}
-        data-color="info"
-      >
+      <EnvironmentBanner>Testmiljø</EnvironmentBanner>
+      <EnvironmentBanner closeButton={false}>Verifikasjon</EnvironmentBanner>
+      <EnvironmentBanner icon={<BugIcon aria-hidden />} data-color="info">
         Utvikling
       </EnvironmentBanner>
-      <EnvironmentBanner aria-label="Uten ikon" icon={null}>
-        Uten ikon
-      </EnvironmentBanner>
+      <EnvironmentBanner icon={null}>Uten ikon</EnvironmentBanner>
     </div>
   ),
   parameters: {
@@ -88,11 +80,11 @@ export const Closable = meta.story({
   render: (args) => <ClosableDemo {...args} />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Lukk" }));
-    await expect(canvas.queryByRole("complementary")).not.toBeInTheDocument();
+    await expect(canvas.queryByText("Testmiljø")).not.toBeInTheDocument();
 
     await userEvent.click(
       canvas.getByRole("button", { name: "Vis banneret igjen" }),
     );
-    await expect(canvas.getByRole("complementary")).toBeInTheDocument();
+    await expect(canvas.getByText("Testmiljø")).toBeInTheDocument();
   },
 });
