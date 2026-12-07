@@ -48,8 +48,9 @@ Storybook-sider.
 
 ### Negative konsekvenser
 
-- Ingen automatisk scoping. Kollisjoner unngås med `at-`-prefikset og
-  BEM-lignende navn (`at-header__logo`).
+- Ingen automatisk scoping. Kollisjoner unngås ved at hver komponent har en
+  rotklasse med `at-`-prefiks (`at-header`), og at resten av stylingen nøstes
+  under den.
 - Konsumenten må importere CSS-pakken selv i tillegg til React-pakken.
 
 ## Alternativer vurdert
