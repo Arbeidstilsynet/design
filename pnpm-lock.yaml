@@ -319,13 +319,13 @@ importers:
 
   packages/css:
     dependencies:
-      '@digdir/designsystemet-css':
-        specifier: 1.24.1
-        version: 1.24.1
       '@digdir/designsystemet-types':
         specifier: 1.24.1
         version: 1.24.1
     devDependencies:
+      '@digdir/designsystemet-css':
+        specifier: 1.24.1
+        version: 1.24.1
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
