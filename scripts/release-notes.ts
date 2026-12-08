@@ -6,11 +6,11 @@
  *   pr-body  replaces the changes per package in the release PR body. changesets/action rewrites
  *            the body each time and leaves the workspace on the release branch, with the new
  *            version. Needs PR_NUMBER.
- *   release  creates the GitHub release vX.Y.Z when the commit changes the version, unless it
- *            exists, so a rerun after a failure creates it. Releases are immutable, so it fails
- *            rather than create one with missing or wrong notes, or on a tag at another commit.
- *            Needs GITHUB_SHA and PREVIOUS_VERSION, the version before the commit. Writes
- *            `released=true` to GITHUB_OUTPUT when the commit changes the version.
+ *   release  creates the GitHub release vX.Y.Z when changesets published the version or the
+ *            commit changes it, unless it exists, so a rerun after a failure creates it. Releases
+ *            are immutable, so it fails rather than create one with missing or wrong notes, or on
+ *            a tag at another commit. Needs GITHUB_SHA, PREVIOUS_VERSION, the version before the
+ *            commit, and PUBLISHED. Writes `released=true` to GITHUB_OUTPUT when it releases.
  *
  * Both need GH_TOKEN and GITHUB_REPOSITORY, and fail when the version isn't in changelog.json.
  */
@@ -84,6 +84,16 @@ export async function createRelease(
   return "created";
 }
 
+/**
+ * Whether the run releases the version: changesets published it, e.g. after a fix to a failed
+ * publish, or the commit changes it, e.g. on a rerun after the release failed
+ */
+export const releasesVersion = (
+  version: string,
+  previousVersion: string,
+  published: boolean,
+) => published || previousVersion !== version;
+
 function env(name: string): string {
   const value = process.env[name];
   if (!value) throw new Error(`${name} is not set`);
@@ -123,7 +133,14 @@ async function main() {
       fs.readFileSync(file, "utf8"),
     ),
   );
-  if (command === "release" && env("PREVIOUS_VERSION") === version) {
+  if (
+    command === "release" &&
+    !releasesVersion(
+      version,
+      env("PREVIOUS_VERSION"),
+      process.env.PUBLISHED === "true",
+    )
+  ) {
     console.log(`v${version} was released before this commit`);
     return;
   }

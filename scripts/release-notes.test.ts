@@ -3,6 +3,7 @@ import {
   createRelease,
   type GitHubApi,
   releasePrBody,
+  releasesVersion,
   releaseVersion,
 } from "./release-notes";
 
@@ -106,5 +107,19 @@ describe("createRelease", () => {
       "The tag v1.2.3 is at def, not at abc",
     );
     expect(requests.map(([method]) => method)).not.toContain("POST");
+  });
+});
+
+describe("releasesVersion", () => {
+  it("releases a version the commit changes, e.g. on a rerun", () => {
+    expect(releasesVersion("1.1.0", "1.0.0", false)).toBe(true);
+  });
+
+  it("releases a version published after the commit that changed it", () => {
+    expect(releasesVersion("1.1.0", "1.1.0", true)).toBe(true);
+  });
+
+  it("doesn't release on later commits", () => {
+    expect(releasesVersion("1.1.0", "1.1.0", false)).toBe(false);
   });
 });
