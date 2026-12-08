@@ -1,4 +1,10 @@
 .changelog {
+  /* Line breaks as GitHub shows them in the release, e.g. one line per
+     updated dependency. Code blocks keep white-space: pre. */
+  & li {
+    white-space: pre-line;
+  }
+
   & li:not(:last-child) {
     margin-block-end: var(--ds-size-6);
   }

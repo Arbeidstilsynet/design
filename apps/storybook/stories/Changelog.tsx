@@ -24,25 +24,6 @@ const PACKAGES = new Map(
 
 const CHANGE_TYPES = Object.keys(CHANGE_HEADINGS) as ChangeType[];
 
-/**
- * Line breaks as GitHub shows them in the release, e.g. one line per updated dependency, except in
- * fenced code, which is shown as it is
- */
-function hardBreaks(markdown: string) {
-  let fence: string | undefined;
-  const lines = markdown.split("\n");
-  return lines
-    .map((line, i) => {
-      const marker = /^ *(`{3,}|~{3,})/.exec(line)?.[1];
-      if (marker && (!fence || marker.startsWith(fence))) {
-        fence = fence ? undefined : marker;
-        return line;
-      }
-      return fence || i === lines.length - 1 ? line : `${line}  `;
-    })
-    .join("\n");
-}
-
 function PackageTags({ packages }: { packages: string[] }) {
   return (
     <span data-tags>
@@ -63,7 +44,7 @@ function ChangeList({ changes }: { changes: Change[] }) {
     <ul>
       {changes.map((change) => (
         <li key={change.markdown}>
-          <Markdown>{hardBreaks(change.markdown)}</Markdown>
+          <Markdown>{change.markdown}</Markdown>
           <PackageTags packages={change.packages} />
         </li>
       ))}
