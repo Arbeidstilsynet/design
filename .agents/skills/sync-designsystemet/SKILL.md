@@ -249,6 +249,7 @@ and `<Subtitle />`. Drop the frontmatter.
 | a skipped utility page                       | `https://designsystemet.no/en/components/utilities/<name>`    |
 | `/en/fundamentals/code/composition`          | `?path=/docs/composition--docs#slots`, "composition in Gnist" |
 | anything else on the site                    | `https://designsystemet.no/en/…`                              |
+| `https://www.npmjs.com/…`, "(npmjs.com)"     | `https://npmx.dev/…`, "(npmx.dev)"                            |
 
 `<id>` derives from the target's Storybook title: lowercase, every run of
 non-alphanumerics becomes `-` (`designsystemet.no/Button` →

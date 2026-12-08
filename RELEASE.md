@@ -16,7 +16,7 @@ We currently use [Changesets](https://github.com/changesets/changesets) and [Cha
 
 - Approve and merge the changesets versioning PR.
 
-- [Changeset Release Action](https://github.com/changesets/action) will now publish the new package version to [NPM](https://www.npmjs.com/org/arbeidstilsynet). The workflow then creates one [GitHub release](https://github.com/Arbeidstilsynet/design/releases) `vX.Y.Z` with its tag for both packages, with the notes from the unified changelog. A rerun doesn't
+- [Changeset Release Action](https://github.com/changesets/action) will now publish the new package version to [NPM](https://npmx.dev/org/arbeidstilsynet). The workflow then creates one [GitHub release](https://github.com/Arbeidstilsynet/design/releases) `vX.Y.Z` with its tag for both packages, with the notes from the unified changelog. A rerun doesn't
   create it, since the packages are already published. If it fails, create the
   release by hand at the release commit, with the tag `vX.Y.Z` and the notes
   from `pnpm exec tsx scripts/group-changelogs.ts --release X.Y.Z`. The Slack
@@ -37,7 +37,7 @@ We currently use [Changesets](https://github.com/changesets/changesets) and [Cha
   [gnist-demo.dev.arbeidstilsynet.no](https://gnist-demo.dev.arbeidstilsynet.no)
   with a 24-hour TTL, and fails if run from `main`.
 
-- Verify that new version is available in [NPM](https://www.npmjs.com/org/arbeidstilsynet) and on [GitHub releases](https://github.com/Arbeidstilsynet/design/releases)
+- Verify that new version is available in [NPM](https://npmx.dev/org/arbeidstilsynet) and on [GitHub releases](https://github.com/Arbeidstilsynet/design/releases)
 
 ## Unified changelog
 
