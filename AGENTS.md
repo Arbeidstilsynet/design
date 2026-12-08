@@ -105,8 +105,7 @@ Note: Figma designs may refer to colors as "main" — this corresponds to the "a
 - `tests/consumer` is an app outside the workspace that installs the packed
   packages with npm, like a consumer. Its typecheck runs separate TypeScript
   programs, because Vite's client types declare every `*.css` import and theme
-  types apply to the whole program. CI runs it with `pnpm test:consumer` when
-  `packages/**` changes.
+  types apply to the whole program. CI runs it with `pnpm test:consumer`.
 
 ### Chromatic visual tests
 
