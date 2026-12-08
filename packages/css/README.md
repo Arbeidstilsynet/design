@@ -1,6 +1,6 @@
 # @arbeidstilsynet/design-css
 
-This package wraps [@digdir/designsystemet-css](https://www.npmjs.com/package/@digdir/designsystemet-css) and adds CSS for additional components based on [designsystemet.no](https://www.designsystemet.no).
+This package wraps [@digdir/designsystemet-css](https://npmx.dev/package/@digdir/designsystemet-css) and adds CSS for additional components based on [designsystemet.no](https://www.designsystemet.no).
 
 It also includes Arbeidstilsynet's theme, generated from our [design tokens](../../docs/TOKENS.md).
 
