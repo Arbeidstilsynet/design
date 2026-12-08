@@ -202,8 +202,8 @@ importers:
         specifier: 1.24.1
         version: 1.24.1(@types/node@26.6.11)
       '@scaleway/changesets-renovate':
-        specifier: 4.0.7
-        version: 4.0.7(@changesets/cli@3.1.0)(supports-color@11.0.0)
+        specifier: 4.0.8
+        version: 4.0.8(@changesets/cli@3.1.0)(supports-color@11.0.0)
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
@@ -505,10 +505,6 @@ packages:
     resolution: {integrity: sha512-5kiOk7//PkF2M0kdSR/cAlGVSCRH7BGTLjoR3KL/AVUw5/mnT0xFsCh1atajczKbup8tKDnG4UIW2ZpFHn62fw==}
     engines: {node: ^22.11 || ^24 || >=26, npm: '>=10.9.0', pnpm: '>=10.0.0', yarn: '>=4.5.2'}
     hasBin: true
-
-  '@changesets/config@4.0.1':
-    resolution: {integrity: sha512-PxpxSQLQSLDjceAgRq+4FWlU+HflDIw03mmPVipxoQx9xrXFUjmqTy3SE+n/2t+DqPdpPiLWVr5NRiLZvjyLwg==}
-    engines: {node: ^22.11 || ^24 || >=26}
 
   '@changesets/config@4.1.0':
     resolution: {integrity: sha512-uS45o0lR2ZcfTIIzFkYJbcYnftXgBuGMcqAf7oQhw+6MUvKh2BkP/Ohqjm01ewmxuCPAtaPjO1w8blyGqVPeEw==}
@@ -1675,8 +1671,8 @@ packages:
       rollup:
         optional: true
 
-  '@scaleway/changesets-renovate@4.0.7':
-    resolution: {integrity: sha512-Kqx3hn39xq+ouSQOD71+f7kSuoIj1iovqY4mruguSWpj7Hh8XwnYxBZSfP90tD97a6dXl0qtuDY7A4TVfxbDLA==}
+  '@scaleway/changesets-renovate@4.0.8':
+    resolution: {integrity: sha512-q9FQemCFiORapL9xs7jI6F5uDnf5vZyJ/sKh/8b395joKx/4cbZk1PL8VxjtDMNQXoFjm/2fwlcWuw89ov7Guw==}
     engines: {node: 24.x || 25.x || 26.x}
     hasBin: true
     peerDependencies:
@@ -3991,14 +3987,6 @@ snapshots:
       semver: 7.8.6
       tinyexec: 1.4.0
 
-  '@changesets/config@4.0.1':
-    dependencies:
-      '@changesets/get-dependents-graph': 3.0.1
-      '@changesets/should-skip-package': 1.0.1
-      '@changesets/types': 7.1.0
-      '@manypkg/get-packages': 3.1.0
-      picomatch: 4.0.7
-
   '@changesets/config@4.1.0':
     dependencies:
       '@changesets/get-dependents-graph': 3.0.1
@@ -4834,10 +4822,10 @@ snapshots:
       estree-walker: 2.0.2
       picomatch: 4.0.7
 
-  '@scaleway/changesets-renovate@4.0.7(@changesets/cli@3.1.0)(supports-color@11.0.0)':
+  '@scaleway/changesets-renovate@4.0.8(@changesets/cli@3.1.0)(supports-color@11.0.0)':
     dependencies:
       '@changesets/cli': 3.1.0
-      '@changesets/config': 4.0.1
+      '@changesets/config': 4.1.0
       simple-git: 4.1.0(supports-color@11.0.0)
       yaml: 2.9.1
     transitivePeerDependencies:
