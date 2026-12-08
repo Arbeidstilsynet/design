@@ -68,7 +68,7 @@ import { HeaderTitle } from "./headerTitle";
  *           <InboxIcon aria-label="Innboks ikon" />
  *         </Header.MenuIcon>
  *         <span>Innboks</span>
- *         <Header.MenuBadge color="warning">19</Header.MenuBadge>
+ *         <Header.MenuBadge data-color="warning">19</Header.MenuBadge>
  *       </Link>
  *     </Header.MenuRow>
  *     <Header.MenuRow>
@@ -77,7 +77,7 @@ import { HeaderTitle } from "./headerTitle";
  *           <TasklistIcon aria-label="Gjøremål ikon" />
  *         </Header.MenuIcon>
  *         <span>Gjøremål</span>
- *         <Header.MenuBadge color="info">19</Header.MenuBadge>
+ *         <Header.MenuBadge data-color="info">19</Header.MenuBadge>
  *       </Link>
  *     </Header.MenuRow>
  *     <Divider />

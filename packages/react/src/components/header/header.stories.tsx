@@ -6,6 +6,7 @@ import {
   PersonCircleIcon,
   TasklistIcon,
 } from "@navikt/aksel-icons";
+import { allModes } from "../../../../../apps/storybook/.storybook/modes";
 import preview from "../../../../../apps/storybook/.storybook/preview";
 import { expect, waitFor } from "storybook/test";
 import { EnvironmentBanner, Header } from "..";
@@ -18,6 +19,8 @@ const meta = preview.meta({
   component: Header,
   parameters: {
     layout: "fullscreen",
+    // Header's mobile layout differs a lot, so it also snapshots mobile modes
+    chromatic: { modes: allModes },
     customStyles: {
       padding: "0",
       paddingBottom: "var(--ds-size-4)",
@@ -81,7 +84,7 @@ export const Preview = meta.story({
                 <InboxIcon aria-label="Innboks ikon" />
               </Header.MenuIcon>
               <span>Innboks</span>
-              <Header.MenuBadge color="warning">19</Header.MenuBadge>
+              <Header.MenuBadge data-color="warning">19</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Header.MenuRow>
@@ -90,7 +93,7 @@ export const Preview = meta.story({
                 <TasklistIcon aria-label="Gjøremål ikon" />
               </Header.MenuIcon>
               <span>Gjøremål</span>
-              <Header.MenuBadge color="info">19</Header.MenuBadge>
+              <Header.MenuBadge data-color="info">19</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Divider />
@@ -206,7 +209,7 @@ export const CustomMaxWidth = meta.story({
                 <InboxIcon aria-label="Innboks ikon" />
               </Header.MenuIcon>
               <span>Innboks</span>
-              <Header.MenuBadge color="warning">19</Header.MenuBadge>
+              <Header.MenuBadge data-color="warning">19</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Header.MenuRow>
@@ -215,7 +218,7 @@ export const CustomMaxWidth = meta.story({
                 <TasklistIcon aria-label="Gjøremål ikon" />
               </Header.MenuIcon>
               <span>Gjøremål</span>
-              <Header.MenuBadge color="info">19</Header.MenuBadge>
+              <Header.MenuBadge data-color="info">19</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Divider />
@@ -267,7 +270,7 @@ export const SVGLogo = meta.story({
                 <InboxIcon aria-label="Innboks ikon" />
               </Header.MenuIcon>
               <span>Innboks</span>
-              <Header.MenuBadge color="warning">19</Header.MenuBadge>
+              <Header.MenuBadge data-color="warning">19</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Header.MenuRow>
@@ -276,7 +279,7 @@ export const SVGLogo = meta.story({
                 <TasklistIcon aria-label="Gjøremål ikon" />
               </Header.MenuIcon>
               <span>Gjøremål</span>
-              <Header.MenuBadge color="info">19</Header.MenuBadge>
+              <Header.MenuBadge data-color="info">19</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Divider />
@@ -346,7 +349,7 @@ export const DifferentMenuRows = meta.story({
                 <CircleIcon aria-label="Circle icon" />
               </Header.MenuIcon>
               <span>Badge (info)</span>
-              <Header.MenuBadge color="info">1</Header.MenuBadge>
+              <Header.MenuBadge data-color="info">1</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Header.MenuRow>
@@ -355,7 +358,7 @@ export const DifferentMenuRows = meta.story({
                 <CircleIcon aria-label="Circle icon" />
               </Header.MenuIcon>
               <span>Badge (warning)</span>
-              <Header.MenuBadge color="warning">2</Header.MenuBadge>
+              <Header.MenuBadge data-color="warning">2</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Header.MenuRow>
@@ -364,7 +367,7 @@ export const DifferentMenuRows = meta.story({
                 <CircleIcon aria-label="Circle icon" />
               </Header.MenuIcon>
               <span>Badge (success)</span>
-              <Header.MenuBadge color="success">3</Header.MenuBadge>
+              <Header.MenuBadge data-color="success">3</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Header.MenuRow>
@@ -373,7 +376,7 @@ export const DifferentMenuRows = meta.story({
                 <CircleIcon aria-label="Circle icon" />
               </Header.MenuIcon>
               <span>Badge (danger)</span>
-              <Header.MenuBadge color="danger">4</Header.MenuBadge>
+              <Header.MenuBadge data-color="danger">4</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Header.MenuRow>
@@ -395,7 +398,10 @@ export const DifferentMenuRows = meta.story({
     );
   },
   play: async ({ canvas, userEvent }) => {
-    const menuButton = canvas.getByRole("button", { name: "Ola Nordmann" });
+    const isMobile = window.matchMedia("(max-width: 48rem)").matches;
+    const menuButton = canvas.getByRole("button", {
+      name: isMobile ? "Meny" : "Ola Nordmann",
+    });
     await userEvent.click(menuButton);
 
     const menuRow = canvas.getByRole("link", { name: /Badge \(info\)/ });
@@ -446,7 +452,7 @@ export const ContentAboveHeader = meta.story({
                   <InboxIcon aria-label="Innboks ikon" />
                 </Header.MenuIcon>
                 <span>Innboks</span>
-                <Header.MenuBadge color="warning">19</Header.MenuBadge>
+                <Header.MenuBadge data-color="warning">19</Header.MenuBadge>
               </Link>
             </Header.MenuRow>
             <Header.MenuRow>
@@ -455,7 +461,7 @@ export const ContentAboveHeader = meta.story({
                   <TasklistIcon aria-label="Gjøremål ikon" />
                 </Header.MenuIcon>
                 <span>Gjøremål</span>
-                <Header.MenuBadge color="info">19</Header.MenuBadge>
+                <Header.MenuBadge data-color="info">19</Header.MenuBadge>
               </Link>
             </Header.MenuRow>
             <Divider />

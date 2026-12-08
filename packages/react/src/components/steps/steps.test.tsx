@@ -212,7 +212,7 @@ describe("Steps", () => {
   });
 
   describe("StepMark", () => {
-    test("renders with correct CSS class", () => {
+    test("renders with styling hook", () => {
       const { container } = render(
         <Steps>
           <Steps.Step>
@@ -222,7 +222,7 @@ describe("Steps", () => {
       );
 
       expect(
-        container.querySelector(".at-steps__step-mark"),
+        container.querySelector('[data-steps="mark"]'),
       ).toBeInTheDocument();
     });
 
@@ -235,7 +235,7 @@ describe("Steps", () => {
         </Steps>,
       );
 
-      expect(container.querySelector(".at-steps__step-mark")).toHaveAttribute(
+      expect(container.querySelector('[data-steps="mark"]')).toHaveAttribute(
         "data-color",
         "danger",
       );

@@ -1,5 +1,4 @@
 import { Slot } from "@radix-ui/react-slot";
-import clsx from "clsx";
 import type { HTMLAttributes } from "react";
 import type { DefaultProps } from "../../types";
 
@@ -19,7 +18,9 @@ export function HeaderMenuRow({
 }: Readonly<HeaderMenuRowProps>) {
   return (
     <Slot
-      className={clsx("at-header__menu-row", padded && "padded", className)}
+      data-header="menu-row"
+      data-padded={padded || undefined}
+      className={className}
       {...rest}
     />
   );
@@ -32,22 +33,22 @@ export function HeaderMenuIcon({
   className,
   ...rest
 }: Readonly<HeaderMenuIconProps>) {
-  return <div className={clsx("at-header__menu-icon", className)} {...rest} />;
+  return <div data-header="menu-icon" className={className} {...rest} />;
 }
 
 export interface HeaderMenuBadgeProps
-  extends DefaultProps<HTMLDivElement>, HTMLAttributes<HTMLDivElement> {
-  color?: "info" | "warning" | "success" | "danger";
-}
+  extends DefaultProps<HTMLDivElement>, HTMLAttributes<HTMLDivElement> {}
 
 export function HeaderMenuBadge({
   className,
-  color = "info",
+  "data-color": color = "info",
   ...rest
 }: Readonly<HeaderMenuBadgeProps>) {
   return (
     <div
-      className={clsx(`at-header__menu-badge-${color}`, className)}
+      data-header="menu-badge"
+      data-color={color}
+      className={className}
       {...rest}
     />
   );

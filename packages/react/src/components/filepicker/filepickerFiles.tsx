@@ -1,5 +1,4 @@
 import { TrashIcon } from "@navikt/aksel-icons";
-import { clsx } from "clsx/lite";
 import { type HTMLAttributes, use } from "react";
 import { Button, Link, Table } from "../../digdir";
 import type { DefaultProps } from "../../types";
@@ -38,7 +37,7 @@ export function FilePickerFiles({
   }
 
   return (
-    <Table className={clsx("at-filepicker-files-table", className)} {...rest}>
+    <Table data-filepicker="files" className={className} {...rest}>
       <Table.Head>
         <Table.Row>
           <Table.HeaderCell title={columnNames[0]}>
@@ -57,19 +56,14 @@ export function FilePickerFiles({
           const size = formatFileSize(file.size);
           return (
             <Table.Row key={id} data-error={hasError}>
-              <Table.Cell
-                title={file.name}
-                className="at-filepicker-files-file__name"
-              >
+              <Table.Cell title={file.name}>
                 <Link
                   href={disabled ? undefined : URL.createObjectURL(file)}
                   target="_blank"
                   rel="noreferrer"
                   aria-disabled={disabled}
                 >
-                  <span className="at-filepicker-files-file__text">
-                    {file.name}
-                  </span>
+                  <span>{file.name}</span>
                 </Link>
               </Table.Cell>
               <Table.Cell title={size}>{size}</Table.Cell>
@@ -80,7 +74,6 @@ export function FilePickerFiles({
                   disabled={disabled}
                   aria-label={`${removeButtonLabel} ${file.name}`}
                   onClick={() => onRemove(id)}
-                  className="at-filepicker-files-file__button"
                 >
                   {removeButtonLabel}
                   <TrashIcon aria-hidden />

@@ -1,4 +1,3 @@
-import { clsx } from "clsx/lite";
 import { type HTMLAttributes, use } from "react";
 import { ValidationMessage } from "../../digdir";
 import type { DefaultProps } from "../../types";
@@ -21,7 +20,7 @@ export function FilePickerErrors({
   }
 
   return (
-    <output className={clsx("at-filepicker-errors", className)} {...rest}>
+    <output data-filepicker="errors" className={className} {...rest}>
       {errors.map((error, index) => (
         // oxlint-disable-next-line react/no-array-index-key
         <ValidationMessage key={index}>{error}</ValidationMessage>

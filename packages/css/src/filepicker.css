@@ -6,144 +6,142 @@
   max-width: var(--at-filepicker-max-width);
   gap: var(--ds-size-1);
   container-type: inline-size;
-}
 
-/**
-* Dropzone
-*/
-.at-filepicker-dropzone-wrapper {
-  position: relative;
-}
-
-.at-filepicker-dropzone {
-  display: flex;
-  width: 100%;
-  --filepicker-dropzone-min-height: calc(var(--ds-size-30) + var(--ds-size-3));
-  min-height: var(--filepicker-dropzone-min-height);
-  padding: var(--ds-size-6) 0;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--ds-size-0);
-  border-radius: var(--ds-border-radius-default);
-  border: 2px dashed var(--ds-color-border-default);
-  background-color: var(--ds-color-surface-default);
-  color: var(--ds-color-text-default);
-  cursor: pointer;
-
-  &:hover:not(:disabled) {
-    background-color: var(--ds-color-surface-tinted);
+  /* Dropzone */
+  & [data-filepicker="dropzone"] {
+    position: relative;
   }
 
-  & span {
+  & [data-filepicker="dropzone"] > button {
+    display: flex;
+    width: 100%;
+    --filepicker-dropzone-min-height: calc(
+      var(--ds-size-30) + var(--ds-size-3)
+    );
+    min-height: var(--filepicker-dropzone-min-height);
+    padding: var(--ds-size-6) 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-size-0);
+    border-radius: var(--ds-border-radius-default);
+    border: 2px dashed var(--ds-color-border-default);
+    background-color: var(--ds-color-surface-default);
+    color: var(--ds-color-text-default);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background-color: var(--ds-color-surface-tinted);
+    }
+
+    & span {
+      gap: var(--ds-size-2);
+    }
+
+    /* Ensure all child elements don't interfere with pointer events and inherit cursor */
+    & * {
+      pointer-events: none;
+      cursor: inherit;
+    }
+
+    /* When disabled, restore pointer events for child elements but use disabled cursor */
+    &:disabled {
+      cursor: not-allowed;
+
+      & * {
+        pointer-events: auto;
+        cursor: not-allowed;
+      }
+    }
+
+    &[aria-busy="true"] {
+      cursor: progress;
+    }
+
+    &[data-dragging] {
+      border-style: solid; /* switch from dashed while dragging */
+      border-color: var(--ds-color-border-default);
+      background-color: var(--ds-color-surface-tinted);
+    }
+  }
+
+  /* Errors */
+  & [data-filepicker="errors"] {
+    display: flex;
+    flex-direction: column;
     gap: var(--ds-size-2);
   }
 
-  /* Ensure all child elements don't interfere with pointer events and inherit cursor */
-  & * {
-    pointer-events: none;
-    cursor: inherit;
-  }
+  /* Files table */
+  & [data-filepicker="files"] {
+    table-layout: fixed;
 
-  /* When disabled, restore pointer events for child elements but use disabled cursor */
-  &:disabled {
-    cursor: not-allowed;
-
-    & * {
-      pointer-events: auto;
-      cursor: not-allowed;
-    }
-  }
-
-  &[aria-busy="true"] {
-    cursor: progress;
-  }
-
-  &.is-drag {
-    border-style: solid; /* switch from dashed while dragging */
-    border-color: var(--ds-color-border-default);
-    background-color: var(--ds-color-surface-tinted);
-  }
-}
-
-/**
-* Errors
-*/
-.at-filepicker-errors {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ds-size-2);
-}
-
-/**
-* Files table
-*/
-.at-filepicker-files-table {
-  table-layout: fixed;
-
-  /* Prevent wrapping + enable ellipsis everywhere */
-  th,
-  td {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  /* Name column gets remaining space */
-  :is(th, td):nth-child(1) {
-    width: auto;
-  }
-
-  :is(th, td):nth-child(2) {
-    width: var(--ds-size-22);
-
-    @container (max-width: 400px) {
-      width: var(--ds-size-18);
+    /* Prevent wrapping + enable ellipsis everywhere */
+    th,
+    td {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    @container (max-width: 350px) {
-      width: var(--ds-size-14);
+    /* Name column gets remaining space */
+    :is(th, td):nth-child(1) {
+      width: auto;
+    }
+
+    :is(th, td):nth-child(2) {
+      width: var(--ds-size-22);
+
+      @container (max-width: 400px) {
+        width: var(--ds-size-18);
+      }
+
+      @container (max-width: 350px) {
+        width: var(--ds-size-14);
+      }
+    }
+
+    :is(th, td):nth-child(3) {
+      width: var(--ds-size-26);
+    }
+
+    tr[data-error="true"] {
+      background: var(--ds-color-danger-surface-tinted);
+
+      &:has(> td:first-child:hover) {
+        background: var(--ds-color-danger-surface-hover);
+      }
+    }
+
+    tr:not([data-error="true"]):has(> td:first-child:hover) {
+      background: var(--ds-color-surface-tinted);
+    }
+
+    /* File name link */
+    td:first-child a {
+      display: flex;
+      align-items: center;
+      gap: var(--ds-size-1);
+
+      &[aria-disabled="true"] {
+        cursor: not-allowed;
+        opacity: var(--opacity-disabled, 0.3);
+      }
+
+      & > span {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex: 1; /* Keep showing icon while text is overflowing */
+      }
+    }
+
+    /* Remove button */
+    td:last-child > .ds-button {
+      --dsc-button-color: var(--ds-color-text-subtle);
+      --dsc-button-color--hover: var(--ds-color-text-default);
+      --dsc-button-padding: var(--ds-size-1) var(--ds-size-4);
+      min-height: unset;
     }
   }
-
-  :is(th, td):nth-child(3) {
-    width: var(--ds-size-26);
-  }
-
-  tr[data-error="true"] {
-    background: var(--ds-color-danger-surface-tinted);
-
-    &:has(.at-filepicker-files-file__name:hover) {
-      background: var(--ds-color-danger-surface-hover);
-    }
-  }
-
-  tr:not([data-error="true"]):has(.at-filepicker-files-file__name:hover) {
-    background: var(--ds-color-surface-tinted);
-  }
-}
-
-.at-filepicker-files-file__text {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  flex: 1; /* Keep showing icon while text is overflowing */
-}
-
-.at-filepicker-files-file__name a {
-  display: flex;
-  align-items: center;
-  gap: var(--ds-size-1);
-
-  &[aria-disabled="true"] {
-    cursor: not-allowed;
-    opacity: var(--opacity-disabled, 0.3);
-  }
-}
-
-.at-filepicker-files-file__button {
-  --dsc-button-color: var(--ds-color-text-subtle);
-  --dsc-button-color--hover: var(--ds-color-text-default);
-  --dsc-button-padding: var(--ds-size-1) var(--ds-size-4);
-  min-height: unset;
 }

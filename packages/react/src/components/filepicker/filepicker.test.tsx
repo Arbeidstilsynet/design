@@ -280,6 +280,23 @@ describe("FilePicker", () => {
     expect(screen.getByText("Test error")).toBeInTheDocument();
   });
 
+  test("marks dropzone button with data-error only when there are errors", () => {
+    const { rerender } = render(
+      <FilePicker {...defaultProps} errors={[]}>
+        <FilePicker.Dropzone />
+      </FilePicker>,
+    );
+    const button = screen.getByRole("button");
+    expect(button).not.toHaveAttribute("data-error");
+
+    rerender(
+      <FilePicker {...defaultProps} errors={["Test error"]}>
+        <FilePicker.Dropzone />
+      </FilePicker>,
+    );
+    expect(button).toHaveAttribute("data-error");
+  });
+
   test("applies custom className to root element", () => {
     const { container } = render(
       <FilePicker {...defaultProps} className="custom-class">

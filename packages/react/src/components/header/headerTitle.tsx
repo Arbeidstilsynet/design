@@ -1,4 +1,3 @@
-import { clsx } from "clsx/lite";
 import type { HTMLAttributes, ReactNode } from "react";
 import type { DefaultProps } from "../../types";
 
@@ -39,7 +38,7 @@ export function HeaderTitle({
   ...rest
 }: Readonly<HeaderTitleProps>) {
   return (
-    <div className={clsx("at-header__left", className)} {...rest}>
+    <div data-header="title" className={className} {...rest}>
       {children}
     </div>
   );

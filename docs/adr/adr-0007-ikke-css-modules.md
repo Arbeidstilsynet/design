@@ -52,7 +52,9 @@ Storybook-sider.
 
 - Ingen automatisk scoping. Kollisjoner unngås ved at hver komponent har en
   rotklasse med `at-`-prefiks (`at-header`), og at resten av stylingen nøstes
-  under den.
+  under den. Som hos Digdir er det bare rotelementet som får klassenavn.
+  Underelementer treffes via struktur, element eller ARIA, og ellers med
+  `data-<komponent>="<del>"` (som Digdirs `data-field="description"`).
 - Konsumenten må importere CSS-pakken selv i tillegg til React-pakken.
 
 ## Alternativer vurdert
@@ -70,5 +72,8 @@ Forfatter: Grunde Thorheim
 ## Relaterte dokumenter
 
 - [issue #1360](https://github.com/Arbeidstilsynet/design/issues/1360)
+- Bare klassenavn på rotelementet: [#1356](https://github.com/Arbeidstilsynet/design/issues/1356),
+  [#1357](https://github.com/Arbeidstilsynet/design/issues/1357),
+  [#1556](https://github.com/Arbeidstilsynet/design/issues/1556)
 - [ADR-0003 - Bruk av Digdirs komponenter](./adr-0003-digdir-komponenter.md)
 - [packages/css/src/index.css](../../packages/css/src/index.css)
