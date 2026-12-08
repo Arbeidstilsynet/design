@@ -12,6 +12,7 @@
     "lint": "oxlint .",
     "dev": "pnpm storybook",
     "test": "vitest run --project '!@arbeidstilsynet/storybook (storybook-*)'",
+    "test:consumer": "tsx scripts/test-consumer.ts",
     "build": "pnpm -r build",
     "build:react": "pnpm --filter @arbeidstilsynet/design-react build",
     "build:storybook": "pnpm --filter storybook... build",

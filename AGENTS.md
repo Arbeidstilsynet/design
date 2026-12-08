@@ -10,6 +10,7 @@ pnpm dev                  # Run Storybook locally
 pnpm build                # Build all packages
 pnpm build:react          # Build only the React package
 pnpm test                 # Run all tests
+pnpm test:consumer        # Pack the packages and typecheck/build tests/consumer with them
 pnpm --filter @arbeidstilsynet/design-react test  # Tests for one package
 pnpm vitest run packages/react/src/components/header  # Run tests for a single component
 pnpm typecheck            # Type-check all packages
@@ -101,6 +102,10 @@ Note: Figma designs may refer to colors as "main" — this corresponds to the "a
 - Assertions: `@testing-library/jest-dom`
 - Rendering: `@testing-library/react` + `@testing-library/user-event`
 - Tests are co-located with components
+- `tests/consumer` is an app outside the workspace that installs the packed
+  packages with npm, like a consumer. Its typecheck runs separate TypeScript
+  programs, because Vite's client types declare every `*.css` import and theme
+  types apply to the whole program. CI runs it with `pnpm test:consumer`.
 
 ### Chromatic visual tests
 
