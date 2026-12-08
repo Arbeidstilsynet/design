@@ -9,15 +9,16 @@
  *   --release <version>  prints the version as markdown, for the GitHub release and the release PR
  *   --check              checks changelog.json, that every package is listed, and the changesets
  *
- * Versions already in changelog.json are kept, so they can be edited by hand, e.g. to merge two
- * changes. The `version` script runs this after postprocess-changelogs.ts, which writes the
- * `Released:` dates it reads.
+ * Versions already in changelog.json are kept, so released versions can be edited by hand on main,
+ * e.g. to merge two changes. The release PR is rebuilt from main on every push, so change an
+ * unreleased version in its changeset instead. The `version` script runs this after
+ * postprocess-changelogs.ts, which writes the `Released:` dates it reads.
  */
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import type { ListItem, Nodes } from "mdast";
+import type { ListItem, Nodes, RootContent } from "mdast";
 import { fromMarkdown as parseMarkdown } from "mdast-util-from-markdown";
 import { toString as textOf } from "mdast-util-to-string";
 import { CHANGELOG_PACKAGES } from "./changelog-packages";
@@ -97,39 +98,81 @@ interface PackageVersion {
   items: { type: ChangeType; markdown: string }[];
 }
 
-/** The stable versions in a package's CHANGELOG.md, in file order, down to FIRST_VERSION */
-export function parsePackageChangelog(md: string): PackageVersion[] {
-  const versions: PackageVersion[] = [];
-  let version: PackageVersion | null = null;
-  let type: ChangeType = "patch";
+const STABLE = /^\d+\.\d+\.\d+$/;
 
-  for (const node of parseMarkdown(md).children) {
+/** The first node in the tree, depth first, of one of the types */
+function findNode(tree: Nodes, types: Nodes["type"][]): Nodes | undefined {
+  if (types.includes(tree.type)) return tree;
+  if (!("children" in tree)) return undefined;
+  for (const child of tree.children) {
+    const found = findNode(child, types);
+    if (found) return found;
+  }
+  return undefined;
+}
+
+// A change is stored without the rest of the changelog, so a link defined elsewhere would be lost
+const REFERENCE_PROBLEM =
+  "is a reference link, which loses its definition. Write an inline link.";
+
+/** The top-level nodes under each `##` heading, with the heading's text */
+function versionSections(nodes: RootContent[]) {
+  const sections: { heading: string; nodes: RootContent[] }[] = [];
+  for (const node of nodes) {
     if (node.type === "heading" && node.depth === 2) {
-      const heading = textOf(node).trim();
-      // A pre-release heading, e.g. `## 1.0.0-next.1`, ends the version before it and is left out
-      const stable = /^\d+\.\d+\.\d+$/.test(heading);
-      if (stable && compareVersions(heading, FIRST_VERSION) < 0) break;
-      version = stable
-        ? { version: heading, date: undefined, items: [] }
-        : null;
-      if (version) versions.push(version);
-      type = "patch";
-      continue;
+      sections.push({ heading: textOf(node).trim(), nodes: [] });
+    } else {
+      sections.at(-1)?.nodes.push(node);
     }
-    if (!version) continue;
+  }
+  return sections;
+}
 
-    if (node.type === "heading" && node.depth === 3) {
-      const heading = textOf(node).trim();
-      type =
-        CHANGE_TYPES.find((key) => CHANGE_HEADINGS[key] === heading) ?? type;
+/** The type a `### Patch Changes` heading starts, or undefined for another heading */
+const changeTypeOf = (node: RootContent) =>
+  node.type === "heading" && node.depth === 3
+    ? CHANGE_TYPES.find((key) => CHANGE_HEADINGS[key] === textOf(node).trim())
+    : undefined;
+
+/** A version's date and changes, from the nodes under its heading */
+function parseVersion(
+  version: string,
+  nodes: RootContent[],
+  source: string,
+): PackageVersion {
+  const parsed: PackageVersion = { version, date: undefined, items: [] };
+  let type: ChangeType = "patch";
+  for (const node of nodes) {
+    if (node.type === "heading") {
+      type = changeTypeOf(node) ?? type;
     } else if (node.type === "paragraph") {
-      const released = RELEASED.exec(textOf(node).trim());
-      if (released) version.date ??= released[1];
+      parsed.date ??= RELEASED.exec(textOf(node).trim())?.[1];
     } else if (node.type === "list") {
       for (const item of node.children) {
-        version.items.push({ type, markdown: itemMarkdown(md, item) });
+        const reference = findNode(item, ["linkReference", "imageReference"]);
+        if (reference)
+          throw new Error(
+            `${version}: [${textOf(reference)}] ${REFERENCE_PROBLEM}`,
+          );
+        parsed.items.push({ type, markdown: itemMarkdown(source, item) });
       }
     }
+  }
+  return parsed;
+}
+
+/** The stable versions in a package's CHANGELOG.md, in file order, down to FIRST_VERSION */
+export function parsePackageChangelog(file: string): PackageVersion[] {
+  // The parser leaves a BOM out of its offsets, so slicing would be off by one
+  const md = file.replace(/^\uFEFF/, "");
+  const versions: PackageVersion[] = [];
+  for (const { heading, nodes } of versionSections(
+    parseMarkdown(md).children,
+  )) {
+    // A pre-release, e.g. `## 1.0.0-next.1`, is left out
+    if (!STABLE.test(heading)) continue;
+    if (compareVersions(heading, FIRST_VERSION) < 0) break;
+    versions.push(parseVersion(heading, nodes, md));
   }
   return versions;
 }
@@ -155,55 +198,65 @@ const sortChanges = (changes: Change[]) =>
     )
     .map(({ change }) => change);
 
+interface GroupedRelease {
+  version: string;
+  date: string | undefined;
+  changes: Map<string, Change>;
+}
+
+/** Adds a package's version to the release with the same version */
+function addPackageVersion(
+  release: GroupedRelease,
+  name: string,
+  { version, date, items }: PackageVersion,
+) {
+  if (!date) {
+    throw new Error(
+      `${name} ${version} has no "Released: YYYY-MM-DD" line in its CHANGELOG.md`,
+    );
+  }
+  if (release.date && release.date !== date) {
+    throw new Error(
+      `${version} is released on both ${release.date} and ${date}, but the packages are released together`,
+    );
+  }
+  release.date = date;
+
+  // The same text in several package changelogs is one change
+  for (const { type, markdown } of items) {
+    const change: Change = release.changes.get(markdown) ?? {
+      type,
+      packages: [],
+      markdown,
+    };
+    // A change is listed under the biggest bump any of its packages got
+    if (CHANGE_TYPES.indexOf(type) < CHANGE_TYPES.indexOf(change.type))
+      change.type = type;
+    if (!change.packages.includes(name)) change.packages.push(name);
+    release.changes.set(markdown, change);
+  }
+}
+
 /** The package changelogs as one list of changes per version, newest first */
 export function groupChangelogs(
   pkgs: Iterable<{ name: string; markdown: string }>,
 ): Release[] {
-  const releases = new Map<
-    string,
-    { version: string; date: string | undefined; changes: Map<string, Change> }
-  >();
+  const releases = new Map<string, GroupedRelease>();
   // Lists the packages of a change in the order of CHANGELOG_PACKAGES, and fails on any other
   const order = new Map([...pkgs].map((pkg) => [pkg, packageOrder(pkg.name)]));
   const sorted = [...order.keys()].toSorted(
     (a, b) => order.get(a)! - order.get(b)!,
   );
   for (const pkg of sorted) {
-    for (const { version, date, items } of parsePackageChangelog(
-      pkg.markdown,
-    )) {
+    for (const packageVersion of parsePackageChangelog(pkg.markdown)) {
+      const { version } = packageVersion;
       const release = releases.get(version) ?? {
         version,
         date: undefined,
         changes: new Map<string, Change>(),
       };
       releases.set(version, release);
-
-      if (!date) {
-        throw new Error(
-          `${pkg.name} ${version} has no "Released: YYYY-MM-DD" line in its CHANGELOG.md`,
-        );
-      }
-      if (release.date && release.date !== date) {
-        throw new Error(
-          `${version} is released on both ${release.date} and ${date}, but the packages are released together`,
-        );
-      }
-      release.date = date;
-
-      // The same text in several package changelogs is one change
-      for (const { type, markdown } of items) {
-        const change: Change = release.changes.get(markdown) ?? {
-          type,
-          packages: [],
-          markdown,
-        };
-        // A change is listed under the biggest bump any of its packages got
-        if (CHANGE_TYPES.indexOf(type) < CHANGE_TYPES.indexOf(change.type))
-          change.type = type;
-        if (!change.packages.includes(pkg.name)) change.packages.push(pkg.name);
-        release.changes.set(markdown, change);
-      }
+      addPackageVersion(release, pkg.name, packageVersion);
     }
   }
   return [...releases.values()]
@@ -241,13 +294,8 @@ export function formatRelease(release: Release): string {
 
 /** The first raw HTML in markdown, e.g. `<Button>` outside backticks. It isn't shown, so it fails */
 function rawHtml(markdown: string): string | undefined {
-  let found: string | undefined;
-  const visit = (node: Nodes) => {
-    if (node.type === "html") found ??= node.value;
-    else if ("children" in node) node.children.forEach(visit);
-  };
-  visit(parseMarkdown(markdown));
-  return found;
+  const node = findNode(parseMarkdown(markdown), ["html"]);
+  return node?.type === "html" ? node.value : undefined;
 }
 const HTML_PROBLEM = "is read as HTML. Write code in backticks.";
 
@@ -261,48 +309,52 @@ const isDate = (day: unknown) =>
 const RELEASE_KEYS = ["version", "date", "changes"];
 const CHANGE_KEYS = ["type", "packages", "markdown"];
 
+const isText = (value: unknown) =>
+  typeof value === "string" && value.trim() !== "";
+
+type Fail = (problem: string) => never;
+
+/** Fails on a key that isn't in `keys`, e.g. `change` for `changes`, which would be ignored */
+function checkKeys(object: object, keys: string[], fail: Fail) {
+  for (const key of Object.keys(object))
+    if (!keys.includes(key)) fail(`${key} is not one of ${keys.join(", ")}`);
+}
+
+function checkChange(change: unknown, fail: Fail) {
+  if (!change || typeof change !== "object") fail("a change is not an object");
+  checkKeys(change, CHANGE_KEYS, fail);
+  const { type, packages, markdown } = change as Change;
+  if (!CHANGE_TYPES.includes(type)) fail(`${type} is not a change type`);
+  if (!isText(markdown)) fail("a change has no markdown");
+  const html = rawHtml(markdown);
+  if (html) fail(`${html} ${HTML_PROBLEM}`);
+  if (!Array.isArray(packages) || packages.length === 0)
+    fail("a change has no packages");
+  const unknown = (packages as unknown[]).findIndex(
+    (name) => typeof name !== "string" || !PACKAGE_ORDER.includes(name),
+  );
+  if (unknown !== -1)
+    fail(`${JSON.stringify(packages[unknown])} is not in CHANGELOG_PACKAGES`);
+  if (new Set(packages).size !== packages.length)
+    fail("a change lists a package twice");
+}
+
 /**
  * Checks a version, since changelog.json can be edited by hand. A mistake fails here, before the
  * release, instead of showing up wrong in the GitHub release, which can't be edited afterwards.
  * The type is what it should be, not what it is, so every field is checked.
  */
-const isText = (value: unknown) =>
-  typeof value === "string" && value.trim() !== "";
-
 function checkRelease(release: Release) {
   const { version, date, changes } = release;
-  const fail: (problem: string) => never = (problem) => {
+  const fail: Fail = (problem) => {
     throw new Error(`changelog.json, version ${version}: ${problem}`);
   };
-  // e.g. `change` for `changes`, which would be ignored without a word
-  const checkKeys = (object: object, keys: string[]) => {
-    for (const key of Object.keys(object))
-      if (!keys.includes(key)) fail(`${key} is not one of ${keys.join(", ")}`);
-  };
-
-  if (typeof version !== "string" || !/^\d+\.\d+\.\d+$/.test(version))
+  if (typeof version !== "string" || !STABLE.test(version))
     fail("not an x.y.z version");
-  checkKeys(release, RELEASE_KEYS);
+  checkKeys(release, RELEASE_KEYS, fail);
   if (!isDate(date)) fail(`${date} is not a YYYY-MM-DD date`);
   if (!Array.isArray(changes)) fail("has no list of changes");
-  for (const change of changes as unknown[]) {
-    if (!change || typeof change !== "object")
-      fail("a change is not an object");
-    const { type, packages, markdown } = change as Change;
-    checkKeys(change, CHANGE_KEYS);
-    if (!CHANGE_TYPES.includes(type)) fail(`${type} is not a change type`);
-    if (!isText(markdown)) fail("a change has no markdown");
-    const html = rawHtml(markdown);
-    if (html) fail(`${html} ${HTML_PROBLEM}`);
-    if (!Array.isArray(packages) || packages.length === 0)
-      fail("a change has no packages");
-    for (const name of packages as unknown[]) {
-      if (typeof name !== "string" || !PACKAGE_ORDER.includes(name))
-        fail(`${String(name)} is not in CHANGELOG_PACKAGES`);
-    }
-    if (new Set(packages).size !== packages.length)
-      fail("a change lists a package twice");
-  }
+  for (const change of changes as unknown[]) checkChange(change, fail);
 }
 
 /** Checks every version, and that they are newest first, each once */
@@ -342,25 +394,57 @@ export function addMissingReleases(
  * together, the `fixed` group in .changeset/config.json, or the packages with a changelog. Found
  * in the PR that changes them, rather than at the next release.
  */
-export function checkPackages(released: string[], withChangelog: string[]) {
+export function checkPackages(fixed: string[][], withChangelog: string[]) {
   const twice = PACKAGE_ORDER.find(
     (name, i) => PACKAGE_ORDER.indexOf(name) !== i,
   );
   if (twice) throw new Error(`"${twice}" is in CHANGELOG_PACKAGES twice`);
-  for (const name of [...released, ...withChangelog]) packageOrder(name);
-  for (const name of PACKAGE_ORDER) {
-    if (!released.includes(name))
+  for (const name of [...fixed.flat(), ...withChangelog]) packageOrder(name);
+  const together = fixed.find((group) =>
+    PACKAGE_ORDER.every((name) => group.includes(name)),
+  );
+  if (!together)
+    throw new Error(
+      `${PACKAGE_ORDER.join(" and ")} are not in one \`fixed\` group in .changeset/config.json`,
+    );
+  const missing = PACKAGE_ORDER.find((name) => !withChangelog.includes(name));
+  if (missing) throw new Error(`${missing} has no CHANGELOG.md`);
+}
+
+/**
+ * Fails when changelog.json doesn't have the versions in the package changelogs, with their dates.
+ * A missing version would fail the release after npm publish, and an extra one would keep its
+ * placeholder changes when the real version is added.
+ */
+export function checkVersions(stored: Release[], generated: Release[]) {
+  const dates = new Map(stored.map(({ version, date }) => [version, date]));
+  for (const { version, date } of generated) {
+    if (!dates.has(version))
       throw new Error(
-        `${name} is in CHANGELOG_PACKAGES, but not in \`fixed\` in .changeset/config.json`,
+        `changelog.json has no version ${version}. Run \`pnpm exec tsx scripts/group-changelogs.ts\`.`,
       );
+    if (dates.get(version) !== date)
+      throw new Error(
+        `changelog.json has ${version} on ${dates.get(version)}, but the package changelogs on ${date}`,
+      );
+    dates.delete(version);
   }
+  const [extra] = dates.keys();
+  if (extra)
+    throw new Error(
+      `changelog.json has ${extra}, which is not in the package changelogs`,
+    );
 }
 
 /** Fails on HTML in a changeset, in the PR that adds it rather than when the release is prepared */
 export function checkChangeset(file: string, text: string) {
   // Without the front matter
-  const html = rawHtml(text.replace(/^---\n[\s\S]*?\n---\n/, ""));
+  const body = text.replace(/^---\n[\s\S]*?\n---\n/, "");
+  const html = rawHtml(body);
   if (html) throw new Error(`${file}: ${html} ${HTML_PROBLEM}`);
+  const definition = findNode(parseMarkdown(body), ["definition"]);
+  if (definition?.type === "definition")
+    throw new Error(`${file}: [${definition.label}] ${REFERENCE_PROBLEM}`);
 }
 
 /** The packages with a changelog, in packages/ */
@@ -411,8 +495,12 @@ async function check() {
   const { fixed } = JSON.parse(
     await fs.readFile(path.join(ROOT, ".changeset/config.json"), "utf8"),
   ) as { fixed: string[][] };
-  const withChangelog = (await readPackageChangelogs()).map(({ name }) => name);
-  checkPackages(fixed.flat(), withChangelog);
+  const pkgs = await readPackageChangelogs();
+  checkPackages(
+    fixed,
+    pkgs.map(({ name }) => name),
+  );
+  checkVersions(releases, groupChangelogs(pkgs));
 
   for await (const file of fs.glob(".changeset/*.md", { cwd: ROOT })) {
     if (file.endsWith("README.md")) continue;

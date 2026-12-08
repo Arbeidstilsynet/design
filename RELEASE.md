@@ -15,7 +15,9 @@ We currently use [Changesets](https://github.com/changesets/changesets) and [Cha
 
 - Approve and merge the changesets versioning PR.
 
-- [Changeset Release Action](https://github.com/changesets/action) will now publish the new package version to [NPM](https://www.npmjs.com/org/arbeidstilsynet). The workflow then creates one [GitHub release](https://github.com/Arbeidstilsynet/design/releases) `vX.Y.Z` with its tag for both packages, with the notes from the unified changelog.
+- [Changeset Release Action](https://github.com/changesets/action) will now publish the new package version to [NPM](https://www.npmjs.com/org/arbeidstilsynet). The workflow then creates one [GitHub release](https://github.com/Arbeidstilsynet/design/releases) `vX.Y.Z` with its tag for both packages, with the notes from the unified changelog. If that fails after the packages
+  are published, re-run the workflow: it creates a release that is missing for
+  the version the commit releases.
 
 - After packages are published, Storybook is deployed to
   [gnist.arbeidstilsynet.no](https://gnist.arbeidstilsynet.no), so production
@@ -44,10 +46,12 @@ the release PR and the GitHub release show it.
   [group-changelogs.ts](./scripts/group-changelogs.ts), from the package
   changelogs that Changesets writes. A change with the same text in both is
   listed once.
-- Versions already in it are kept, so you can edit them by hand in the release
-  PR, e.g. to merge two changes.
-- CI runs `pnpm changelog:check`, which checks it and that every version can be
-  shown. GitHub releases are immutable, so a mistake fails the PR instead of
+- Versions already in it are kept, so you can edit released versions by hand
+  in a PR to `main`, e.g. to merge two changes. The release PR is rebuilt from
+  `main` on every push, so edit the changesets instead to change the next
+  version.
+- CI runs `pnpm changelog:check`, which checks it, that it has the versions in
+  the package changelogs, and that every version can be shown. GitHub releases are immutable, so a mistake fails the PR instead of
   showing up in a release that can't be fixed.
 - The package changelogs, `packages/*/CHANGELOG.md`, are kept complete. The
   versions before 0.4.0 are only there, since the packages released the same

@@ -5,6 +5,7 @@ import {
   checkChangelog,
   checkChangeset,
   checkPackages,
+  checkVersions,
   formatRelease,
   groupChangelogs,
   parsePackageChangelog,
@@ -112,6 +113,27 @@ Released: 2026-12-01
 `);
 
     expect(versions).toEqual([]);
+  });
+
+  it("fails on a reference link, which would lose its definition", () => {
+    expect(() =>
+      parsePackageChangelog(`## 1.0.0
+
+### Patch Changes
+
+- See the [guide][guide].
+
+[guide]: https://example.com
+`),
+    ).toThrow("1.0.0: [guide] is a reference link");
+  });
+
+  it("keeps the whole change when the file starts with a BOM", () => {
+    const [version] = parsePackageChangelog(`\uFEFF${reactChangelog}`);
+
+    expect(version!.items[0]!.markdown).toBe(
+      `**Tabs**: Add a variant. ${PR(3)}`,
+    );
   });
 });
 
@@ -236,7 +258,7 @@ describe("checkChangelog", () => {
     [
       "an unknown package",
       release([{ ...change, packages: ["other"] }]),
-      "other is not in CHANGELOG_PACKAGES",
+      '"other" is not in CHANGELOG_PACKAGES',
     ],
     [
       "a package listed twice",
@@ -281,18 +303,53 @@ describe("addMissingReleases", () => {
 
 describe("checkPackages", () => {
   it("accepts the packages released together", () => {
-    expect(() => checkPackages([CSS, REACT], [CSS, REACT])).not.toThrow();
+    expect(() => checkPackages([[CSS, REACT]], [CSS, REACT])).not.toThrow();
   });
 
-  it("fails on a listed package that isn't released together", () => {
-    expect(() => checkPackages([CSS], [CSS])).toThrow(
-      `${REACT} is in CHANGELOG_PACKAGES, but not in \`fixed\``,
+  it("fails when the packages aren't in one fixed group", () => {
+    expect(() => checkPackages([[CSS], [REACT]], [CSS, REACT])).toThrow(
+      "are not in one `fixed` group",
+    );
+  });
+
+  it("fails on a listed package without a changelog", () => {
+    expect(() => checkPackages([[CSS, REACT]], [CSS])).toThrow(
+      `${REACT} has no CHANGELOG.md`,
     );
   });
 
   it("fails on a package with a changelog that isn't listed", () => {
-    expect(() => checkPackages([CSS, REACT], ["other"])).toThrow(
+    expect(() => checkPackages([[CSS, REACT]], [CSS, REACT, "other"])).toThrow(
       "other is not in CHANGELOG_PACKAGES",
+    );
+  });
+});
+
+describe("checkVersions", () => {
+  const generated = [release([]), { ...release([]), version: "0.9.0" }];
+
+  it("accepts the versions in the package changelogs, edited or not", () => {
+    const edited = [{ ...generated[0]!, changes: [] }, generated[1]!];
+    expect(() => checkVersions(edited, generated)).not.toThrow();
+  });
+
+  it("fails on a missing version", () => {
+    expect(() => checkVersions([generated[1]!], generated)).toThrow(
+      "changelog.json has no version 1.0.0",
+    );
+  });
+
+  it("fails on a version that isn't released", () => {
+    const extra = { ...release([]), version: "1.1.0" };
+    expect(() => checkVersions([extra, ...generated], generated)).toThrow(
+      "changelog.json has 1.1.0, which is not in the package changelogs",
+    );
+  });
+
+  it("fails on a different date", () => {
+    const moved = { ...generated[0]!, date: "2026-12-04" };
+    expect(() => checkVersions([moved, generated[1]!], generated)).toThrow(
+      "changelog.json has 1.0.0 on 2026-12-04",
     );
   });
 });
@@ -307,5 +364,14 @@ describe("checkChangeset", () => {
     expect(() =>
       checkChangeset("a.md", changeset("**Button**: Fix <button>")),
     ).toThrow("a.md: <button> is read as HTML");
+  });
+
+  it("fails on a link definition", () => {
+    expect(() =>
+      checkChangeset(
+        "a.md",
+        changeset("**Button**: See [the guide][guide].\n\n[guide]: https://x"),
+      ),
+    ).toThrow("a.md: [guide] is a reference link");
   });
 });

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { releaseArgs, releasePrBody, releaseVersion } from "./release-notes";
+import {
+  createRelease,
+  type GitHubApi,
+  releasePrBody,
+  releaseVersion,
+} from "./release-notes";
 
 const pkg = (version: string) => JSON.stringify({ version });
 
@@ -48,20 +53,58 @@ describe("releasePrBody", () => {
   });
 });
 
-describe("releaseArgs", () => {
-  it("creates the release vX.Y.Z at the commit, with the notes from stdin", () => {
-    expect(releaseArgs("org/repo", "1.2.3", "abc")).toEqual([
-      "release",
-      "create",
-      "v1.2.3",
-      "--repo",
-      "org/repo",
-      "--title",
-      "v1.2.3",
-      "--notes-file",
-      "-",
-      "--target",
-      "abc",
+/** A fake API with the given GET responses, which records the requests */
+const fakeApi = (responses: Record<string, unknown>) => {
+  const requests: unknown[][] = [];
+  const api: GitHubApi = async (method, path, body) => {
+    requests.push(body ? [method, path, body] : [method, path]);
+    return method === "GET" ? responses[path] : {};
+  };
+  return { api, requests };
+};
+
+describe("createRelease", () => {
+  it("creates the release vX.Y.Z and its tag at the commit, with the notes", async () => {
+    const { api, requests } = fakeApi({});
+
+    expect(await createRelease(api, "1.2.3", "abc", "## 1.2.3")).toBe(
+      "created",
+    );
+    expect(requests.at(-1)).toEqual([
+      "POST",
+      "releases",
+      {
+        name: "v1.2.3",
+        tag_name: "v1.2.3",
+        target_commitish: "abc",
+        body: "## 1.2.3",
+      },
     ]);
+  });
+
+  it("creates the release for a tag at the commit", async () => {
+    const { api } = fakeApi({
+      "git/ref/tags/v1.2.3": { object: { sha: "abc" } },
+    });
+
+    expect(await createRelease(api, "1.2.3", "abc", "notes")).toBe("created");
+  });
+
+  it("leaves an existing release, so a rerun succeeds", async () => {
+    const { api, requests } = fakeApi({ "releases/tags/v1.2.3": { id: 1 } });
+
+    expect(await createRelease(api, "1.2.3", "abc", "notes")).toBe("exists");
+    expect(requests).toEqual([["GET", "releases/tags/v1.2.3"]]);
+  });
+
+  it("fails on a tag at another commit", async () => {
+    const { api, requests } = fakeApi({
+      "git/ref/tags/v1.2.3": { object: { sha: "def" } },
+    });
+
+    await expect(createRelease(api, "1.2.3", "abc", "notes")).rejects.toThrow(
+      "The tag v1.2.3 is at def, not at abc",
+    );
+    expect(requests.map(([method]) => method)).not.toContain("POST");
   });
 });

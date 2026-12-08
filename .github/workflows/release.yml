@@ -19,6 +19,7 @@ jobs:
       id-token: write
     outputs:
       published: ${{ steps.changeset.outputs.published }}
+      released: ${{ steps.github-release.outputs.released }}
     steps:
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         id: app-token
@@ -52,11 +53,15 @@ jobs:
           PR_NUMBER: ${{ steps.changeset.outputs.pr-number }}
         run: pnpm exec tsx scripts/release-notes.ts pr-body
 
+      # Also when nothing was published, so a rerun creates a release that failed after publish
       - name: Create GitHub release
-        if: steps.changeset.outputs.published == 'true'
+        id: github-release
+        if: steps.changeset.outputs.has-changesets == 'false'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
-        run: pnpm exec tsx scripts/release-notes.ts release
+        run: |
+          PREVIOUS_VERSION=$(git show HEAD^:packages/css/package.json | jq -r .version) \
+            pnpm exec tsx scripts/release-notes.ts release
 
       - name: Notify Slack about published packages
         if: steps.changeset.outputs.published == 'true'
@@ -93,7 +98,7 @@ jobs:
 
   deploy_prod:
     needs: release
-    if: needs.release.outputs.published == 'true'
+    if: needs.release.outputs.released == 'true'
     name: Deploy Storybook prod
     permissions:
       contents: read

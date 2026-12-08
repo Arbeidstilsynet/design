@@ -4,6 +4,7 @@ import changelogJson from "../../../changelog.json";
 import { CHANGELOG_PACKAGES } from "../../../scripts/changelog-packages";
 import {
   CHANGE_HEADINGS,
+  type Change,
   type Changelog as ChangelogData,
   type ChangeType,
   NO_CHANGES,
@@ -18,8 +19,52 @@ const PACKAGES = new Map(
 
 const CHANGE_TYPES = Object.keys(CHANGE_HEADINGS) as ChangeType[];
 
-// Like GitHub shows the release, e.g. one line per updated dependency
-const hardBreaks = (markdown: string) => markdown.replaceAll("\n", "  \n");
+/**
+ * Line breaks as GitHub shows them in the release, e.g. one line per updated dependency, except in
+ * fenced code, which is shown as it is
+ */
+function hardBreaks(markdown: string) {
+  let fence: string | undefined;
+  const lines = markdown.split("\n");
+  return lines
+    .map((line, i) => {
+      const marker = /^ *(`{3,}|~{3,})/.exec(line)?.[1];
+      if (marker && (!fence || marker.startsWith(fence))) {
+        fence = fence ? undefined : marker;
+        return line;
+      }
+      return fence || i === lines.length - 1 ? line : `${line}  `;
+    })
+    .join("\n");
+}
+
+function PackageTags({ packages }: { packages: string[] }) {
+  return (
+    <span data-tags>
+      {packages.map((name) => {
+        const pkg = PACKAGES.get(name);
+        return (
+          <Tag key={name} data-size="sm" data-color={pkg?.color}>
+            {pkg?.label ?? name}
+          </Tag>
+        );
+      })}
+    </span>
+  );
+}
+
+function ChangeList({ changes }: { changes: Change[] }) {
+  return (
+    <ul>
+      {changes.map((change) => (
+        <li key={change.markdown}>
+          <Markdown>{hardBreaks(change.markdown)}</Markdown>
+          <PackageTags packages={change.packages} />
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /** changelog.json, newest version first, with a tag for each package a change affects */
 export function Changelog() {
@@ -36,27 +81,7 @@ export function Changelog() {
             return (
               <div key={type}>
                 <h3 className="skip-toc">{CHANGE_HEADINGS[type]}</h3>
-                <ul>
-                  {ofType.map((change) => (
-                    <li key={change.markdown}>
-                      <Markdown>{hardBreaks(change.markdown)}</Markdown>
-                      <span data-tags>
-                        {change.packages.map((name) => {
-                          const pkg = PACKAGES.get(name);
-                          return (
-                            <Tag
-                              key={name}
-                              data-size="sm"
-                              data-color={pkg?.color}
-                            >
-                              {pkg?.label ?? name}
-                            </Tag>
-                          );
-                        })}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <ChangeList changes={ofType} />
               </div>
             );
           })}
