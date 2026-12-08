@@ -400,7 +400,7 @@ export function checkPackages(fixed: string[][], withChangelog: string[]) {
   );
   if (twice) throw new Error(`"${twice}" is in CHANGELOG_PACKAGES twice`);
   for (const name of [...fixed.flat(), ...withChangelog]) packageOrder(name);
-  const together = fixed.find((group) =>
+  const together = fixed.some((group) =>
     PACKAGE_ORDER.every((name) => group.includes(name)),
   );
   if (!together)
