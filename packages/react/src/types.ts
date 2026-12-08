@@ -20,4 +20,4 @@ export interface DefaultProps<TRef> {
   "data-color"?: Color | SeverityColors | (string & {});
 }
 
-export type { Color, Size };
+export type { Color, SeverityColors, Size };
