@@ -1,0 +1,965 @@
+{
+  "releases": [
+    {
+      "version": "0.13.0",
+      "date": "2026-12-03",
+      "changes": [
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "**AvatarStack**: Re-export stable `AvatarStack` component from `@digdir/designsystemet-react` (`EXPERIMENTAL_AvatarStack` is removed). ([#1524](https://github.com/Arbeidstilsynet/design/pull/1524))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@digdir/designsystemet-css` to `1.24.1`. ([#1524](https://github.com/Arbeidstilsynet/design/pull/1524))\nUpdated dependency `@digdir/designsystemet-react` to `1.24.1`.\nUpdated dependency `@digdir/designsystemet-types` to `1.24.1`.\nUpdated dependency `@digdir/designsystemet` to `1.24.1`."
+        }
+      ]
+    },
+    {
+      "version": "0.12.6",
+      "date": "2026-11-30",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "**Header**: Center the header illustration and reduce gap between illustration and logo ([#1493](https://github.com/Arbeidstilsynet/design/pull/1493))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@navikt/aksel-icons` to `^8.23.2`. ([#1506](https://github.com/Arbeidstilsynet/design/pull/1506))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `react-dropzone` to `^20.2.1`. ([#1476](https://github.com/Arbeidstilsynet/design/pull/1476))"
+        }
+      ]
+    },
+    {
+      "version": "0.12.5",
+      "date": "2026-10-28",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "**FilePicker**: Include the visible remove-button label in its accessible name before the filename. This fixes the label-content-name mismatch reported by axe-core 4.14 and respects custom labels. ([#1388](https://github.com/Arbeidstilsynet/design/pull/1388))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "**Link**: Remove redundant visited color override. Designsystemet already uses the link color for visited links. ([#1370](https://github.com/Arbeidstilsynet/design/pull/1370))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@navikt/aksel-icons` to `^8.20.0`. ([#1386](https://github.com/Arbeidstilsynet/design/pull/1386))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@radix-ui/react-slot` to `^1.5.0`. ([#1325](https://github.com/Arbeidstilsynet/design/pull/1325))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `react-dropzone` to `^20.1.4`. ([#1352](https://github.com/Arbeidstilsynet/design/pull/1352))"
+        }
+      ]
+    },
+    {
+      "version": "0.12.4",
+      "date": "2026-10-12",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "**Header**: Hide entire mobile-only dropdown items on desktop to prevent empty rows before resizing. ([#1315](https://github.com/Arbeidstilsynet/design/pull/1315))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@navikt/aksel-icons` to `^8.19.0`. ([#1312](https://github.com/Arbeidstilsynet/design/pull/1312))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@radix-ui/react-slot` to `^1.4.0`. ([#1293](https://github.com/Arbeidstilsynet/design/pull/1293))"
+        }
+      ]
+    },
+    {
+      "version": "0.12.3",
+      "date": "2026-10-06",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@digdir/designsystemet-css` to `1.23.0`. ([#1279](https://github.com/Arbeidstilsynet/design/pull/1279))\nUpdated dependency `@digdir/designsystemet-react` to `1.23.0`.\nUpdated dependency `@digdir/designsystemet-types` to `1.23.0`.\nUpdated dependency `@digdir/designsystemet` to `1.23.0`."
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@navikt/aksel-icons` to `^8.17.2`. ([#1259](https://github.com/Arbeidstilsynet/design/pull/1259))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@navikt/aksel-icons` to `^8.18.0`. ([#1274](https://github.com/Arbeidstilsynet/design/pull/1274))"
+        }
+      ]
+    },
+    {
+      "version": "0.12.2",
+      "date": "2026-09-23",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "**Chip**: Changed the default background color from `surface-tinted` to `surface-default`. ([#1231](https://github.com/Arbeidstilsynet/design/pull/1231))"
+        }
+      ]
+    },
+    {
+      "version": "0.12.1",
+      "date": "2026-09-21",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Add missing `EXPERIMENTAL_SuggestionToggle` to exports, upstream added in `@digdir/designsystemet-react@1.19.0`. Updated `Suggestion` stories to show usage. ([#1200](https://github.com/Arbeidstilsynet/design/pull/1200))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@digdir/designsystemet-css` to `1.22.0`. ([#1200](https://github.com/Arbeidstilsynet/design/pull/1200))\nUpdated dependency `@digdir/designsystemet` to `1.22.0`.\nUpdated dependency `@digdir/designsystemet-react` to `1.22.0`.\nUpdated dependency `@digdir/designsystemet-types` to `1.22.0`."
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `react-dropzone` to `^20.1.2`. ([#1212](https://github.com/Arbeidstilsynet/design/pull/1212))"
+        }
+      ]
+    },
+    {
+      "version": "0.12.0",
+      "date": "2026-09-09",
+      "changes": [
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@digdir/designsystemet-css` to `1.21.0`. ([#1183](https://github.com/Arbeidstilsynet/design/pull/1183))\nUpdated dependency `@digdir/designsystemet` to `1.21.0`.\nUpdated dependency `@digdir/designsystemet-react` to `1.21.0`.\nUpdated dependency `@digdir/designsystemet-types` to `1.21.0`."
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@navikt/aksel-icons` to `8.16.2`. ([#1162](https://github.com/Arbeidstilsynet/design/pull/1162))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@radix-ui/react-slot` to `^1.3.3`. ([#1057](https://github.com/Arbeidstilsynet/design/pull/1057))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `react-dropzone` to `^20.1.1`. ([#1129](https://github.com/Arbeidstilsynet/design/pull/1129))"
+        }
+      ]
+    },
+    {
+      "version": "0.11.1",
+      "date": "2026-06-23",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "**Button**: Updated background color of hovered/active buttons. ([#973](https://github.com/Arbeidstilsynet/design/pull/973))"
+        }
+      ]
+    },
+    {
+      "version": "0.11.0",
+      "date": "2026-06-23",
+      "changes": [
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "**Steps**: New component 🎉 Based on the [Steps component by Mattilsynet](https://github.com/Mattilsynet/design/tree/next/designsystem/steps). ([#958](https://github.com/Arbeidstilsynet/design/pull/958))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "**FilePicker**: Restyle the dropzone to match the updated Gnist design. FilePicker now uses the default main color context and contextual color tokens for the dropzone outline and backgrounds, while the hover state keeps the dashed border and the drag state drops the elevation shadow. ([#935](https://github.com/Arbeidstilsynet/design/pull/935))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "**FilePicker**: Use the standard danger color context for file remove buttons in the files table. ([#935](https://github.com/Arbeidstilsynet/design/pull/935))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "**Link**: Override styles to match updated Gnist design. Changes default text color from `text-subtle` to `text-default`, hover color to `base-hover`, and visited color to match default. ([#918](https://github.com/Arbeidstilsynet/design/pull/918))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "**Suggestion**: upstream redesign for Suggestion from [@digdir/designsystemet-css@1.14.0](https://github.com/digdir/designsystemet/releases/tag/v1.14.0) ([#861](https://github.com/Arbeidstilsynet/design/pull/861))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@digdir/designsystemet-css` to `1.16.1`. ([#964](https://github.com/Arbeidstilsynet/design/pull/964))\nUpdated dependency `@digdir/designsystemet` to `1.16.1`.\nUpdated dependency `@digdir/designsystemet-react` to `1.16.1`.\nUpdated dependency `@digdir/designsystemet-types` to `1.16.1`."
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@navikt/aksel-icons` to `^8.13.0`. ([#970](https://github.com/Arbeidstilsynet/design/pull/970))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@radix-ui/react-slot` to `^1.3.0`. ([#972](https://github.com/Arbeidstilsynet/design/pull/972))"
+        }
+      ]
+    },
+    {
+      "version": "0.10.4",
+      "date": "2026-04-27",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@digdir/designsystemet-css` to `1.13.3`. ([#802](https://github.com/Arbeidstilsynet/design/pull/802))\nUpdated dependency `@digdir/designsystemet` to `1.13.3`.\nUpdated dependency `@digdir/designsystemet-react` to `1.13.3`.\nUpdated dependency `@digdir/designsystemet-types` to `1.13.3`."
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@navikt/aksel-icons` to `^8.10.2`. ([#823](https://github.com/Arbeidstilsynet/design/pull/823))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `react` to `19.2.5`. ([#788](https://github.com/Arbeidstilsynet/design/pull/788))\nUpdated dependency `react-dom` to `19.2.5`."
+        }
+      ]
+    },
+    {
+      "version": "0.10.3",
+      "date": "2026-04-07",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "**ToggleGroup**: fix missing active styles ([#774](https://github.com/Arbeidstilsynet/design/pull/774))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@digdir/designsystemet-css` to `1.13.1`. ([#763](https://github.com/Arbeidstilsynet/design/pull/763))\nUpdated dependency `@digdir/designsystemet` to `1.13.1`.\nUpdated dependency `@digdir/designsystemet-react` to `1.13.1`.\nUpdated dependency `@digdir/designsystemet-types` to `1.13.1`."
+        }
+      ]
+    },
+    {
+      "version": "0.10.2",
+      "date": "2026-03-25",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "**Header**: Remove hardcoded header height in mobile view ([#748](https://github.com/Arbeidstilsynet/design/pull/748))"
+        }
+      ]
+    },
+    {
+      "version": "0.10.1",
+      "date": "2026-03-24",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "**Header**: decreased font size to avoid overly large links with the change in theme `v0.7.0` ([#746](https://github.com/Arbeidstilsynet/design/pull/746))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@navikt/aksel-icons` to `^8.8.0`. ([#744](https://github.com/Arbeidstilsynet/design/pull/744))"
+        }
+      ]
+    },
+    {
+      "version": "0.10.0",
+      "date": "2026-03-18",
+      "changes": [
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Publish package only as ESM. Removed `main` and `exports.require` from `package.json`. ([#738](https://github.com/Arbeidstilsynet/design/pull/738))"
+        },
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Removed [React Compiler](https://react.dev/learn/react-compiler) handling in Vite. Consumers should activate React Compiler themselves, e.g. in [Next](https://nextjs.org/docs/app/api-reference/config/next-config-js/reactCompiler). ([#738](https://github.com/Arbeidstilsynet/design/pull/738))"
+        },
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Removed unintentional `react/jsx-runtime` inclusion in bundle. This should have no negative impact on consumers. ([#738](https://github.com/Arbeidstilsynet/design/pull/738))"
+        }
+      ]
+    },
+    {
+      "version": "0.9.2",
+      "date": "2026-03-18",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "**Header**: Adjusted font sizes, increased menu button size on mobile view, added padding to menu badges and fixed misalignment issue of the menu dropdown (Regressions from recent changes). ([#735](https://github.com/Arbeidstilsynet/design/pull/735))"
+        }
+      ]
+    },
+    {
+      "version": "0.9.1",
+      "date": "2026-03-17",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "**Pagination**: fix missing current page styles when using `usePagination` ([#731](https://github.com/Arbeidstilsynet/design/pull/731))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@digdir/designsystemet-css` to `1.13.0`. ([#729](https://github.com/Arbeidstilsynet/design/pull/729))\nUpdated dependency `@digdir/designsystemet` to `1.13.0`.\nUpdated dependency `@digdir/designsystemet-react` to `1.13.0`.\nUpdated dependency `@digdir/designsystemet-types` to `1.13.0`."
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@navikt/aksel-icons` to `^8.7.0`. ([#714](https://github.com/Arbeidstilsynet/design/pull/714))"
+        }
+      ]
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-03-09",
+      "changes": [
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Several fixes and minor changes from `@digdir/designsystemet*`, see [v1.12.0 release](https://github.com/digdir/designsystemet/releases/tag/v1.12.0). Note that the new `@digdir/designsystemet-web` package for web components is not re-exported, but can be used as is with our css and theme packages. ([#683](https://github.com/Arbeidstilsynet/design/pull/683))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "**Button**: Overwritten default styles (colors and padding) + updated stories. ([#667](https://github.com/Arbeidstilsynet/design/pull/667))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "**FilePicker**: change body text back from small to default medium. This is meant to be used with the new change to base size in theme package. ([#670](https://github.com/Arbeidstilsynet/design/pull/670))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Fix swapped `module` and `main` fields in package ([#688](https://github.com/Arbeidstilsynet/design/pull/688))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@digdir/designsystemet` to `1.12.1`. ([#683](https://github.com/Arbeidstilsynet/design/pull/683))\nUpdated dependency `@digdir/designsystemet-css` to `1.12.1`.\nUpdated dependency `@digdir/designsystemet-react` to `1.12.1`.\nUpdated dependency `@digdir/designsystemet-types` to `1.12.1`."
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@navikt/aksel-icons` to `^8.6.0`. ([#684](https://github.com/Arbeidstilsynet/design/pull/684))"
+        }
+      ]
+    },
+    {
+      "version": "0.8.2",
+      "date": "2026-02-18",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "**Header**: increased `--at-header-max-width` to 108 rem. Also reduced horizontal padding to 1 rem. ([#663](https://github.com/Arbeidstilsynet/design/pull/663))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@navikt/aksel-icons` to `^8.4.1`. ([#659](https://github.com/Arbeidstilsynet/design/pull/659))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `react-dropzone` to `^15.0.0`. ([#652](https://github.com/Arbeidstilsynet/design/pull/652))"
+        }
+      ]
+    },
+    {
+      "version": "0.8.1",
+      "date": "2026-02-12",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "**Security**: Updated the transitive `qs` dependency to a patched version that fixes a reported vulnerability. ([#648](https://github.com/Arbeidstilsynet/design/pull/648))"
+        }
+      ]
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-02-12",
+      "changes": [
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "**LightDarkImage**: new component that replaces `LightDarkLogo`. `LightDarkImage` can be used with any pair of images to alternate based on current color scheme. `LogoBlack`, `LogoWhite`, `LogoGreen` are still exported. ([#639](https://github.com/Arbeidstilsynet/design/pull/639))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "**Header**: updated styling, including tweaked padding and added top margin. `Header.Menu` now properly places `Switch` children. ([#644](https://github.com/Arbeidstilsynet/design/pull/644))"
+        }
+      ]
+    },
+    {
+      "version": "0.7.1",
+      "date": "2026-02-11",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@digdir/designsystemet-css` to `1.11.1`. ([#623](https://github.com/Arbeidstilsynet/design/pull/623))\nUpdated dependency `@digdir/designsystemet` to `1.11.1`.\nUpdated dependency `@digdir/designsystemet-react` to `1.11.1`.\nUpdated dependency `@digdir/designsystemet-types` to `1.11.1`."
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@navikt/aksel-icons` to `^8.3.0`. ([#545](https://github.com/Arbeidstilsynet/design/pull/545))"
+        }
+      ]
+    },
+    {
+      "version": "0.7.0",
+      "date": "2026-02-06",
+      "changes": [
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated the styles of the header component + New header menu row component ([#606](https://github.com/Arbeidstilsynet/design/pull/606))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@storybook/addon-a11y` to `10.2.4`. ([#609](https://github.com/Arbeidstilsynet/design/pull/609))\nUpdated dependency `@storybook/addon-docs` to `10.2.4`.\nUpdated dependency `@storybook/addon-vitest` to `10.2.4`.\nUpdated dependency `@storybook/react-vite` to `10.2.4`.\nUpdated dependency `eslint-plugin-storybook` to `10.2.4`.\nUpdated dependency `storybook` to `10.2.4`."
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@types/node` to `24.10.10`. ([#613](https://github.com/Arbeidstilsynet/design/pull/613))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@types/react` to `19.2.10`. ([#572](https://github.com/Arbeidstilsynet/design/pull/572))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@vitejs/plugin-react` to `5.1.3`. ([#607](https://github.com/Arbeidstilsynet/design/pull/607))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "Updated dependency `autoprefixer` to `10.4.24`. ([#577](https://github.com/Arbeidstilsynet/design/pull/577))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `jsdom` to `28.0.0`. ([#590](https://github.com/Arbeidstilsynet/design/pull/590))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `react` to `19.2.4`. ([#569](https://github.com/Arbeidstilsynet/design/pull/569))\nUpdated dependency `react-dom` to `19.2.4`."
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `react-dropzone` to `^14.4.0`. ([#574](https://github.com/Arbeidstilsynet/design/pull/574))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `typescript-eslint` to `8.54.0`. ([#570](https://github.com/Arbeidstilsynet/design/pull/570))"
+        }
+      ]
+    },
+    {
+      "version": "0.6.0",
+      "date": "2026-01-28",
+      "changes": [
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Header: can now use any ReactNode as Logo/Title, allowing link to root ([#563](https://github.com/Arbeidstilsynet/design/pull/563))"
+        },
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Header: full rewrite, new API using compound components ([#563](https://github.com/Arbeidstilsynet/design/pull/563))"
+        },
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Header: set max-width on contents, configurable with CSS variable `--at-header-max-width`. Defaults to 82.5rem (~1320px). ([#563](https://github.com/Arbeidstilsynet/design/pull/563))"
+        },
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Re-export new component `EXPERIMENTAL_AvatarStack` from `@digdir/designsystemet-react@1.11.0` ([#557](https://github.com/Arbeidstilsynet/design/pull/557))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Header: fix background overlay in mobile covering Header logo and menu button ([#563](https://github.com/Arbeidstilsynet/design/pull/563))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Header: fix menu close only registering on chevron icon ([#563](https://github.com/Arbeidstilsynet/design/pull/563))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@digdir/designsystemet-css` to `1.11.0`. ([#557](https://github.com/Arbeidstilsynet/design/pull/557))\nUpdated dependency `@digdir/designsystemet` to `1.11.0`.\nUpdated dependency `@digdir/designsystemet-react` to `1.11.0`.\nUpdated dependency `@digdir/designsystemet-types` to `1.11.0`."
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@navikt/aksel-icons` to `^7.40.0`. ([#544](https://github.com/Arbeidstilsynet/design/pull/544))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@storybook/addon-a11y` to `10.2.0`. ([#558](https://github.com/Arbeidstilsynet/design/pull/558))\nUpdated dependency `@storybook/addon-docs` to `10.2.0`.\nUpdated dependency `@storybook/addon-vitest` to `10.2.0`.\nUpdated dependency `@storybook/react-vite` to `10.2.0`.\nUpdated dependency `eslint-plugin-storybook` to `10.2.0`.\nUpdated dependency `storybook` to `10.2.0`."
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@testing-library/react` to `16.3.2`. ([#551](https://github.com/Arbeidstilsynet/design/pull/551))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@types/node` to `24.10.9`. ([#546](https://github.com/Arbeidstilsynet/design/pull/546))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@types/react` to `19.2.9`. ([#555](https://github.com/Arbeidstilsynet/design/pull/555))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "Updated dependency `postcss-nesting` to `14.0.0`. ([#541](https://github.com/Arbeidstilsynet/design/pull/541))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `typescript-eslint` to `8.53.1`. ([#552](https://github.com/Arbeidstilsynet/design/pull/552))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `vite` to `7.3.1`. ([#529](https://github.com/Arbeidstilsynet/design/pull/529))"
+        }
+      ]
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-01-08",
+      "changes": [
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "Export upstream individual CSS files ([#519](https://github.com/Arbeidstilsynet/design/pull/519))"
+        },
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "FilePicker.Files: remove file icons ([#523](https://github.com/Arbeidstilsynet/design/pull/523))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "FilePicker: Decrease font size to small. Delete button now scales with data-size. ([#523](https://github.com/Arbeidstilsynet/design/pull/523))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "FilePicker.Files: use neutral color by default ([#523](https://github.com/Arbeidstilsynet/design/pull/523))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@digdir/designsystemet-css` to `1.9.0`. ([#519](https://github.com/Arbeidstilsynet/design/pull/519))\nUpdated dependency `@digdir/designsystemet` to `1.9.0`.\nUpdated dependency `@digdir/designsystemet-react` to `1.9.0`.\nUpdated dependency `@digdir/designsystemet-types` to `1.9.0`."
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@eslint/js` to `9.39.2`. ([#513](https://github.com/Arbeidstilsynet/design/pull/513))\nUpdated dependency `eslint` to `9.39.2`."
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@navikt/aksel-icons` to `^7.37.0`. ([#521](https://github.com/Arbeidstilsynet/design/pull/521))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@testing-library/react` to `16.3.1`. ([#506](https://github.com/Arbeidstilsynet/design/pull/506))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@types/node` to `24.10.4`. ([#509](https://github.com/Arbeidstilsynet/design/pull/509))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@vitejs/plugin-react` to `5.1.2`. ([#511](https://github.com/Arbeidstilsynet/design/pull/511))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "Updated dependency `autoprefixer` to `10.4.23`. ([#512](https://github.com/Arbeidstilsynet/design/pull/512))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `jsdom` to `27.4.0`. ([#517](https://github.com/Arbeidstilsynet/design/pull/517))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `react` to `19.2.3`. ([#515](https://github.com/Arbeidstilsynet/design/pull/515))\nUpdated dependency `react-dom` to `19.2.3`."
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `typescript-eslint` to `8.51.0`. ([#503](https://github.com/Arbeidstilsynet/design/pull/503))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `vite` to `7.3.0`. ([#518](https://github.com/Arbeidstilsynet/design/pull/518))"
+        }
+      ]
+    },
+    {
+      "version": "0.4.2",
+      "date": "2025-12-16",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Add support for custom link components in header ([#498](https://github.com/Arbeidstilsynet/design/pull/498))"
+        }
+      ]
+    },
+    {
+      "version": "0.4.1",
+      "date": "2025-12-11",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Header: moved links into menu in mobile view, added close button ([#492](https://github.com/Arbeidstilsynet/design/pull/492))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Header: use nav for links ([#492](https://github.com/Arbeidstilsynet/design/pull/492))"
+        }
+      ]
+    },
+    {
+      "version": "0.4.0",
+      "date": "2025-12-09",
+      "changes": [
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Header: complete redesign ([#487](https://github.com/Arbeidstilsynet/design/pull/487))"
+        },
+        {
+          "type": "minor",
+          "packages": [
+            "@arbeidstilsynet/design-css",
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Update upstream @digdir/designsystemet to v1.8.0 ([#489](https://github.com/Arbeidstilsynet/design/pull/489))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Use the new `@digdir/designsystemet-theme` package instead of `@digdir/designsystemet/types` for types in DefaultProps ([#489](https://github.com/Arbeidstilsynet/design/pull/489))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `vite` to `7.2.6`. ([#485](https://github.com/Arbeidstilsynet/design/pull/485))"
+        }
+      ]
+    }
+  ]
+}
