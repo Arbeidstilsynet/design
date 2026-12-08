@@ -84,7 +84,7 @@ export const Preview = meta.story({
                 <InboxIcon aria-label="Innboks ikon" />
               </Header.MenuIcon>
               <span>Innboks</span>
-              <Header.MenuBadge color="warning">19</Header.MenuBadge>
+              <Header.MenuBadge data-color="warning">19</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Header.MenuRow>
@@ -93,7 +93,7 @@ export const Preview = meta.story({
                 <TasklistIcon aria-label="Gjøremål ikon" />
               </Header.MenuIcon>
               <span>Gjøremål</span>
-              <Header.MenuBadge color="info">19</Header.MenuBadge>
+              <Header.MenuBadge data-color="info">19</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Divider />
@@ -209,7 +209,7 @@ export const CustomMaxWidth = meta.story({
                 <InboxIcon aria-label="Innboks ikon" />
               </Header.MenuIcon>
               <span>Innboks</span>
-              <Header.MenuBadge color="warning">19</Header.MenuBadge>
+              <Header.MenuBadge data-color="warning">19</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Header.MenuRow>
@@ -218,7 +218,7 @@ export const CustomMaxWidth = meta.story({
                 <TasklistIcon aria-label="Gjøremål ikon" />
               </Header.MenuIcon>
               <span>Gjøremål</span>
-              <Header.MenuBadge color="info">19</Header.MenuBadge>
+              <Header.MenuBadge data-color="info">19</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Divider />
@@ -270,7 +270,7 @@ export const SVGLogo = meta.story({
                 <InboxIcon aria-label="Innboks ikon" />
               </Header.MenuIcon>
               <span>Innboks</span>
-              <Header.MenuBadge color="warning">19</Header.MenuBadge>
+              <Header.MenuBadge data-color="warning">19</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Header.MenuRow>
@@ -279,7 +279,7 @@ export const SVGLogo = meta.story({
                 <TasklistIcon aria-label="Gjøremål ikon" />
               </Header.MenuIcon>
               <span>Gjøremål</span>
-              <Header.MenuBadge color="info">19</Header.MenuBadge>
+              <Header.MenuBadge data-color="info">19</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Divider />
@@ -349,7 +349,7 @@ export const DifferentMenuRows = meta.story({
                 <CircleIcon aria-label="Circle icon" />
               </Header.MenuIcon>
               <span>Badge (info)</span>
-              <Header.MenuBadge color="info">1</Header.MenuBadge>
+              <Header.MenuBadge data-color="info">1</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Header.MenuRow>
@@ -358,7 +358,7 @@ export const DifferentMenuRows = meta.story({
                 <CircleIcon aria-label="Circle icon" />
               </Header.MenuIcon>
               <span>Badge (warning)</span>
-              <Header.MenuBadge color="warning">2</Header.MenuBadge>
+              <Header.MenuBadge data-color="warning">2</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Header.MenuRow>
@@ -367,7 +367,7 @@ export const DifferentMenuRows = meta.story({
                 <CircleIcon aria-label="Circle icon" />
               </Header.MenuIcon>
               <span>Badge (success)</span>
-              <Header.MenuBadge color="success">3</Header.MenuBadge>
+              <Header.MenuBadge data-color="success">3</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Header.MenuRow>
@@ -376,7 +376,7 @@ export const DifferentMenuRows = meta.story({
                 <CircleIcon aria-label="Circle icon" />
               </Header.MenuIcon>
               <span>Badge (danger)</span>
-              <Header.MenuBadge color="danger">4</Header.MenuBadge>
+              <Header.MenuBadge data-color="danger">4</Header.MenuBadge>
             </Link>
           </Header.MenuRow>
           <Header.MenuRow>
@@ -452,7 +452,7 @@ export const ContentAboveHeader = meta.story({
                   <InboxIcon aria-label="Innboks ikon" />
                 </Header.MenuIcon>
                 <span>Innboks</span>
-                <Header.MenuBadge color="warning">19</Header.MenuBadge>
+                <Header.MenuBadge data-color="warning">19</Header.MenuBadge>
               </Link>
             </Header.MenuRow>
             <Header.MenuRow>
@@ -461,7 +461,7 @@ export const ContentAboveHeader = meta.story({
                   <TasklistIcon aria-label="Gjøremål ikon" />
                 </Header.MenuIcon>
                 <span>Gjøremål</span>
-                <Header.MenuBadge color="info">19</Header.MenuBadge>
+                <Header.MenuBadge data-color="info">19</Header.MenuBadge>
               </Link>
             </Header.MenuRow>
             <Divider />

@@ -37,21 +37,19 @@ export function HeaderMenuIcon({
 }
 
 export interface HeaderMenuBadgeProps
-  extends DefaultProps<HTMLDivElement>, HTMLAttributes<HTMLDivElement> {
-  color?: "info" | "warning" | "success" | "danger";
-}
+  extends DefaultProps<HTMLDivElement>, HTMLAttributes<HTMLDivElement> {}
 
 export function HeaderMenuBadge({
   className,
-  color = "info",
+  "data-color": color = "info",
   ...rest
 }: Readonly<HeaderMenuBadgeProps>) {
   return (
     <div
       data-header="menu-badge"
+      data-color={color}
       className={className}
       {...rest}
-      data-color={color}
     />
   );
 }

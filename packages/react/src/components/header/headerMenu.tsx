@@ -60,7 +60,7 @@ export interface HeaderMenuProps
    *         <InboxIcon aria-label="Innboks ikon" />
    *       </Header.MenuIcon>
    *       <span>Innboks</span>
-   *       <Header.MenuBadge color="warning">19</Header.MenuBadge>
+   *       <Header.MenuBadge data-color="warning">19</Header.MenuBadge>
    *     </Link>
    *   </Header.MenuRow>
    *   <Header.MenuRow>
@@ -69,7 +69,7 @@ export interface HeaderMenuProps
    *         <TasklistIcon aria-label="Gjøremål ikon" />
    *       </Header.MenuIcon>
    *       <span>Gjøremål</span>
-   *       <Header.MenuBadge color="info">19</Header.MenuBadge>
+   *       <Header.MenuBadge data-color="info">19</Header.MenuBadge>
    *     </Link>
    *   </Header.MenuRow>
    *   <Divider />
@@ -109,7 +109,7 @@ export interface HeaderMenuProps
  *         <InboxIcon aria-label="Innboks ikon" />
  *       </Header.MenuIcon>
  *       <span>Innboks</span>
- *       <Header.MenuBadge color="warning">19</Header.MenuBadge>
+ *       <Header.MenuBadge data-color="warning">19</Header.MenuBadge>
  *     </Link>
  *   </Header.MenuRow>
  *   <Header.MenuRow>
@@ -118,7 +118,7 @@ export interface HeaderMenuProps
  *         <TasklistIcon aria-label="Gjøremål ikon" />
  *       </Header.MenuIcon>
  *       <span>Gjøremål</span>
- *       <Header.MenuBadge color="info">19</Header.MenuBadge>
+ *       <Header.MenuBadge data-color="info">19</Header.MenuBadge>
  *     </Link>
  *   </Header.MenuRow>
  *   <Divider />

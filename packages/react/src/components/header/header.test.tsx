@@ -224,16 +224,6 @@ describe("Header", () => {
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
   });
 
-  test("MenuBadge color takes precedence over data-color", () => {
-    render(
-      <Header.MenuBadge color="danger" data-color="neutral">
-        3
-      </Header.MenuBadge>,
-    );
-
-    expect(screen.getByText("3")).toHaveAttribute("data-color", "danger");
-  });
-
   test("passes through HTML attributes to header", () => {
     render(
       <Header data-testid="header" aria-label="Main navigation header">
