@@ -23,8 +23,10 @@ Alternatively, import in CSS:
 @import "@arbeidstilsynet/design-css/theme.css";
 ```
 
-Importing the theme in TypeScript also narrows the `Color` type from
-`@digdir/designsystemet-types`, used by `data-color`, to the theme's colors.
+Importing the theme from TypeScript also narrows the `Color` type from
+`@digdir/designsystemet-types` to the theme's colors, so `data-color` suggests
+them. `data-color` still accepts any string. Importing the theme only from CSS
+doesn't narrow the type.
 
 The theme can be replaced by another Designsystemet theme: import that theme
 instead of ours.
