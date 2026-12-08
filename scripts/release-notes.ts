@@ -14,6 +14,7 @@
  *
  * Both need GH_TOKEN and GITHUB_REPOSITORY, and fail when the version isn't in changelog.json.
  */
+import { type ExecFileSyncOptions, execFileSync } from "node:child_process";
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
 import { readReleaseNotes } from "./group-changelogs";
@@ -89,28 +90,27 @@ function env(name: string): string {
   return value;
 }
 
+/** Calls the GitHub REST API with the gh CLI, which reads GH_TOKEN */
 const github: GitHubApi = async (method, path, body) => {
-  const api = process.env.GITHUB_API_URL ?? "https://api.github.com";
-  const response = await fetch(
-    `${api}/repos/${env("GITHUB_REPOSITORY")}/${path}`,
-    {
-      method,
-      headers: {
-        Accept: "application/vnd.github+json",
-        Authorization: `Bearer ${env("GH_TOKEN")}`,
-        "X-GitHub-Api-Version": "2022-11-28",
-        ...(body && { "Content-Type": "application/json" }),
-      },
-      ...(body && { body: JSON.stringify(body) }),
-    },
-  );
-  if (method === "GET" && response.status === 404) return undefined;
-  if (!response.ok) {
-    throw new Error(
-      `${method} ${path} failed with ${response.status}: ${await response.text()}`,
-    );
+  const args = ["api", "--method", method];
+  if (body) args.push("--input", "-");
+  args.push(`repos/${env("GITHUB_REPOSITORY")}/${path}`);
+  try {
+    // stderr is kept for the error, so a 404 isn't logged
+    const options: ExecFileSyncOptions = {
+      input: body && JSON.stringify(body),
+      stdio: "pipe",
+    };
+    // gh is found in PATH, which the GitHub Actions runner sets
+    const output = execFileSync("gh", args, options).toString(); // NOSONAR
+    return JSON.parse(output) as unknown;
+  } catch (error) {
+    const stderr = (error as { stderr?: Buffer }).stderr?.toString() ?? "";
+    if (method === "GET" && stderr.includes("(HTTP 404)")) return undefined;
+    throw new Error(`${method} ${path} failed: ${stderr.trim()}`, {
+      cause: error,
+    });
   }
-  return response.json();
 };
 
 async function main() {

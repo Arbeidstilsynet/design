@@ -1,6 +1,6 @@
 import { Tag } from "@arbeidstilsynet/design-react";
 import { Markdown } from "@storybook/addon-docs/blocks";
-import changelogJson from "../../../changelog.json";
+import changelogJson from "../../../changelog.json" with { type: "json" };
 import { CHANGELOG_PACKAGES } from "../../../scripts/changelog-packages";
 import {
   CHANGE_HEADINGS,
