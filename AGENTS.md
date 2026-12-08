@@ -21,11 +21,10 @@ pnpm changeset            # Add a changeset for release tracking
 
 ## Architecture
 
-The repo is a **pnpm workspace monorepo** with three publishable packages and a Storybook app:
+The repo is a **pnpm workspace monorepo** with two publishable packages and a Storybook app:
 
 - **`packages/react`** — React components (`@arbeidstilsynet/design-react`). Re-exports all components from `@digdir/designsystemet-react` plus custom components (Header, FilePicker, LightDarkImage, Logo).
-- **`packages/css`** — CSS for custom components (`@arbeidstilsynet/design-css`). Uses PostCSS with nesting. CSS is organized in layers: `at.overrides` for Digdir overrides, `at.components` for custom components.
-- **`packages/theme`** — Generated theme tokens (`@arbeidstilsynet/design-theme`). Built from Figma design tokens via `pnpm tokens:build`.
+- **`packages/css`** — CSS for custom components (`@arbeidstilsynet/design-css`). Uses PostCSS with nesting. CSS is organized in layers: `at.overrides` for Digdir overrides, `at.components` for custom components. Also ships the theme (`@arbeidstilsynet/design-css/theme.css`), generated into `packages/css/theme/` from Figma design tokens via `pnpm tokens:build`. See `docs/adr/adr-0008-theme-i-css-pakken.md`.
 - **`apps/storybook`** — Storybook documentation site. Every merge to `main`
   deploys Storybook to gnist.dev.arbeidstilsynet.no; when Changesets publishes
   packages, the same `main` branch Storybook is deployed to
@@ -147,7 +146,7 @@ Note: `gh pr edit --title` can fail with a "Projects (classic) is being deprecat
 
 ### Design tokens
 
-Tokens are managed in Figma via Tokens Studio plugin and synced to the `design-tokens/` directory. Run `pnpm tokens:build` to regenerate theme CSS from tokens. See `docs/TOKENS.md` for full workflow.
+Tokens are managed in Figma via Tokens Studio plugin and synced to the `design-tokens/` directory. Run `pnpm tokens:build` to regenerate the theme CSS and type declarations in `packages/css/theme/` (configured by `output` in `designsystemet.config.json`). Don't edit those files by hand. See `docs/TOKENS.md` for full workflow.
 
 The Storybook UI theme (sidebar, toolbar, docs pages) in `apps/storybook/.storybook/theme.ts` reads `--ds-color-*` values from the theme CSS at runtime, so changed token values apply automatically. If a token it uses is renamed or removed, update `theme.ts`; Storybook fails to load with `Storybook theme: missing --ds-color-…` until then.
 

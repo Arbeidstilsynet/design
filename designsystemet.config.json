@@ -1,6 +1,19 @@
 {
   "$schema": "node_modules/@digdir/designsystemet/dist/config.schema.json",
-  "outDir": "./design-tokens",
+  "output": [
+    {
+      "type": "css",
+      "dir": "./packages/css/theme",
+      "tokensDir": "./design-tokens",
+      "cleanDir": true
+    },
+    {
+      "type": "types",
+      "dir": "./packages/css/theme",
+      "tokensDir": "./design-tokens",
+      "cleanDir": true
+    }
+  ],
   "themes": {
     "arbeidstilsynet": {
       "borderRadius": 4,

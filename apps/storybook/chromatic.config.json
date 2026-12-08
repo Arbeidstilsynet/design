@@ -4,5 +4,5 @@
   "storybookBaseDir": "apps/storybook",
   "zip": true,
   "buildScriptName": "build",
-  "externals": ["packages/css/**/*.css", "packages/theme/**/*.css"]
+  "externals": ["packages/css/**/*.css"]
 }

@@ -2,7 +2,7 @@ repos:
   - repo: builtin
     hooks:
       - id: trailing-whitespace
-        exclude: ^packages/theme/brand/.*\.css$
+        exclude: ^packages/css/theme/.*\.css$
       - id: check-added-large-files
       - id: check-merge-conflict
       - id: check-symlinks

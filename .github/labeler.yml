@@ -4,12 +4,6 @@ packages/react:
           - "packages/react/**"
           - "!packages/react/package.json"
 
-packages/theme:
-  - changed-files:
-      - all-globs-to-any-file:
-          - "packages/theme/**"
-          - "!packages/theme/package.json"
-
 packages/css:
   - changed-files:
       - all-globs-to-any-file:

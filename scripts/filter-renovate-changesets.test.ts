@@ -40,16 +40,14 @@ Updated dependency \`@digdir/designsystemet-react\` to \`1.11.1\`.
 
     it("handles non-dependency changesets", () => {
       const content = `---
-"@arbeidstilsynet/design-theme": minor
+"@arbeidstilsynet/design-css": minor
 ---
 
-Updated 4 colors (3 accent-* + base-active)
+**Theme**: Updated 4 colors (3 accent-* + base-active)
 `;
       const result = parseChangesetFile(content);
 
-      expect(result.affectedPackages).toEqual([
-        "@arbeidstilsynet/design-theme",
-      ]);
+      expect(result.affectedPackages).toEqual(["@arbeidstilsynet/design-css"]);
       expect(result.updatedDependencies).toEqual([]);
     });
 
@@ -83,17 +81,9 @@ Updated 4 colors (3 accent-* + base-active)
       [
         "css",
         {
-          dependencies: new Set(["@digdir/designsystemet-css"]),
+          dependencies: new Set(["@digdir/designsystemet-types"]),
           peerDependencies: new Set<string>(),
-          devDependencies: new Set<string>(),
-        },
-      ],
-      [
-        "theme",
-        {
-          dependencies: new Set<string>(),
-          peerDependencies: new Set<string>(),
-          devDependencies: new Set<string>(),
+          devDependencies: new Set(["@digdir/designsystemet-css"]),
         },
       ],
     ]);
@@ -161,7 +151,7 @@ Updated 4 colors (3 accent-* + base-active)
     it("keeps non-dependency changesets", () => {
       expect(
         shouldKeepChangeset(
-          ["@arbeidstilsynet/design-theme"],
+          ["@arbeidstilsynet/design-css"],
           [],
           mockPackageDeps,
         ),

@@ -15,7 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-const projects = ["react", "css", "theme"] as const;
+const projects = ["react", "css"] as const;
 const packagesDir = path.resolve(process.cwd(), "packages");
 
 // --- Version detection ---

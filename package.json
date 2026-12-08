@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "tokens:create": "pnpm designsystemet tokens create --clean",
-    "tokens:build": "pnpm designsystemet tokens build --clean -o ./packages/theme/brand",
+    "tokens:build": "pnpm designsystemet --config designsystemet.config.json",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "typecheck": "tsc -b",

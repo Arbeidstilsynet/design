@@ -10,26 +10,46 @@
   },
   "files": [
     "./types.d.ts",
+    "theme/types.d.ts",
     "dist"
   ],
   "type": "module",
   "exports": {
+    "./theme": {
+      "types": "./theme/types.d.ts",
+      "default": "./dist/theme/arbeidstilsynet.css"
+    },
+    "./theme.css": {
+      "types": "./theme/types.d.ts",
+      "default": "./dist/theme/arbeidstilsynet.css"
+    },
+    "./theme/*": {
+      "types": "./theme/types.d.ts",
+      "default": "./dist/theme/*"
+    },
     ".": {
       "types": "./types.d.ts",
       "default": "./dist/src/index.css"
     },
-    "./digdir/*": "./dist/digdir/*",
-    "./*": "./dist/src/*"
+    "./digdir/*": {
+      "types": "./types.d.ts",
+      "default": "./dist/digdir/*"
+    },
+    "./*": {
+      "types": "./types.d.ts",
+      "default": "./dist/src/*"
+    }
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "dev": "postcss ./src/*.css --base . --dir ./dist --watch",
-    "build": "del-cli ./dist && postcss ./src/*.css --env production --base . --dir ./dist && tsx ./scripts/copy-digdir-css.ts"
+    "dev": "postcss ./src/*.css ./theme/*.css --base . --dir ./dist --watch",
+    "build": "del-cli ./dist && postcss ./src/*.css ./theme/*.css --env production --base . --dir ./dist && tsx ./scripts/copy-digdir-css.ts"
   },
   "dependencies": {
-    "@digdir/designsystemet-css": "1.24.1"
+    "@digdir/designsystemet-css": "1.24.1",
+    "@digdir/designsystemet-types": "1.24.1"
   },
   "devDependencies": {
     "@types/node": "26.6.11",

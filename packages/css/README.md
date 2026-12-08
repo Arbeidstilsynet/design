@@ -2,14 +2,17 @@
 
 This package wraps [@digdir/designsystemet-css](https://www.npmjs.com/package/@digdir/designsystemet-css) and adds CSS for additional components based on [designsystemet.no](https://www.designsystemet.no).
 
+It also includes Arbeidstilsynet's theme, generated from our [design tokens](../../docs/TOKENS.md).
+
 Our additional components use the [@layer](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) `at.components`. CSS tweaks to base components use the layer `at.overrides`. Base components still use layers prefixed with `ds`.
 
 ## Usage
 
 ```ts
 // layout.tsx or other top level component.
-// This only has to be imported once.
+// These only have to be imported once.
 import "@arbeidstilsynet/design-css";
+import "@arbeidstilsynet/design-css/theme.css";
 ```
 
 Alternatively, import in CSS:
@@ -17,7 +20,14 @@ Alternatively, import in CSS:
 ```css
 /* global.css */
 @import "@arbeidstilsynet/design-css";
+@import "@arbeidstilsynet/design-css/theme.css";
 ```
+
+Importing the theme in TypeScript also narrows the `Color` type from
+`@digdir/designsystemet-types`, used by `data-color`, to the theme's colors.
+
+The theme can be replaced by another Designsystemet theme: import that theme
+instead of ours.
 
 ## Individual component CSS
 
