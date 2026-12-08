@@ -1,4 +1,5 @@
 import { defineMain } from "@storybook/react-vite/node";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,6 +7,26 @@ import remarkGfm from "remark-gfm";
 
 const storybookConfigFile = fileURLToPath(import.meta.url);
 const storybookConfigDir = dirname(storybookConfigFile);
+
+/**
+ * The version of the last commit. `pnpm run version` adds the next version to
+ * changelog.json, which the changelog then shows as unreleased.
+ */
+function releasedVersion() {
+  const packageJson = "packages/css/package.json";
+  const repoRoot = resolve(storybookConfigDir, "../../..");
+  const args = ["show", `HEAD:${packageJson}`];
+  const options = { cwd: repoRoot, stdio: "pipe" } as const;
+  let json: string;
+  try {
+    json = execFileSync("git", args, options).toString(); // NOSONAR
+  } catch {
+    // The Docker build has no git history. The dev deploy keeps package.json
+    // at the released version.
+    json = readFileSync(resolve(repoRoot, packageJson), "utf8");
+  }
+  return (JSON.parse(json) as { version: string }).version;
+}
 
 export default defineMain({
   framework: {
@@ -62,6 +83,12 @@ export default defineMain({
     check: true,
   },
   async viteFinal(viteConfig) {
+    viteConfig.define = {
+      ...viteConfig.define,
+      "import.meta.env.STORYBOOK_RELEASED_VERSION":
+        JSON.stringify(releasedVersion()),
+    };
+
     // Alias @arbeidstilsynet/design-react to its source for HMR.
     viteConfig.resolve = viteConfig.resolve || {};
     viteConfig.resolve.alias = {

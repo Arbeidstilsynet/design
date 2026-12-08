@@ -9,16 +9,44 @@ on:
       mixin:
         required: true
         type: string
+      unreleased-changes:
+        description: Show the changes of the next version in the changelog
+        type: boolean
+        default: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: read
-      id-token: write
+    # Inherits the caller's permissions: contents: read and id-token: write, and
+    # pull-requests: read for unreleased-changes to find the PRs of the changes
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # The changelog links each change to its PR, found through the commit that added it
+          fetch-depth: ${{ inputs.unreleased-changes && '0' || '1' }}
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        if: inputs.unreleased-changes
+      - name: Add the next version to changelog.json
+        id: version
+        if: inputs.unreleased-changes
+        # Deploy the released changelog if this fails
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: pnpm run version
+      # Storybook shows the versions after the one in package.json as unreleased
+      - name: Undo the other changes of the version
+        if: inputs.unreleased-changes
+        env:
+          VERSION_OUTCOME: ${{ steps.version.outcome }}
+        run: |
+          if [ "$VERSION_OUTCOME" = success ]; then
+            git restore -- ':!changelog.json'
+          else
+            git restore .
+          fi
+          git status --short
       - uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef # v1
         id: docker
         with:

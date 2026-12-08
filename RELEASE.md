@@ -9,7 +9,8 @@ We currently use [Changesets](https://github.com/changesets/changesets) and [Cha
 - Merge the PR after checks pass.
 
 - The merge deploys the current `main` branch Storybook to
-  [gnist.dev.arbeidstilsynet.no](https://gnist.dev.arbeidstilsynet.no).
+  [gnist.dev.arbeidstilsynet.no](https://gnist.dev.arbeidstilsynet.no). Its
+  `Changelog` page shows the changes of the next version as unreleased.
 
 - [Changeset Release Action](https://github.com/changesets/action) should notice the changesets (inside `.changeset/`) and generate or update a PR with bumped version and changelog. The PR description shows the new version from the [unified changelog](#unified-changelog).
 
@@ -53,6 +54,13 @@ the release PR and the GitHub release show it.
 - CI runs `pnpm changelog:check`, which checks it, that it has the versions in
   the package changelogs, and that every version can be shown. GitHub releases are immutable, so a mistake fails the PR instead of
   showing up in a release that can't be fixed.
+- The `Changelog` page shows versions newer than the committed
+  `packages/css/package.json` as unreleased. Without git, as in the Docker
+  build, it uses the file instead. The dev Storybook deploy runs the `version`
+  script and keeps only its changelog.json, so it shows the next version as
+  the release will. If the script fails, it shows the released versions. To
+  preview locally, run `GITHUB_TOKEN=$(gh auth token) pnpm run version`,
+  reload Storybook, and undo with `git restore .` afterwards.
 - The package changelogs, `packages/*/CHANGELOG.md`, are kept complete. The
   versions before 0.4.0 are only there, since the packages released the same
   version numbers on different dates.
@@ -62,7 +70,9 @@ the release PR and the GitHub release show it.
 All Storybook deploys use the reusable
 [Nais workflow](./.github/workflows/deploy-storybook-nais.yml), which installs
 the Nais CLI with `nais/setup` and deploys with `nais apply --wait`. The newly
-built container image is supplied through `--set spec.image`.
+built container image is supplied through `--set spec.image`. Its job inherits
+the caller's permissions; the dev caller also grants `pull-requests: read` for
+`unreleased-changes`, which finds the PRs of the unreleased changes.
 
 The shared [application manifest](./.nais/storybook.yml) is merged with a
 plain YAML mixin selected by the caller:

@@ -17,6 +17,8 @@ declare module "*.css" {
 interface ImportMetaEnv {
   /** Set by vitest.upstream.config.ts to run plays without axe. */
   readonly STORYBOOK_SKIP_A11Y?: string;
+  /** Set by .storybook/main.ts. The changelog shows newer versions as unreleased. */
+  readonly STORYBOOK_RELEASED_VERSION?: string;
 }
 
 interface ImportMeta {

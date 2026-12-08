@@ -13,6 +13,11 @@ import classes from "./Changelog.module.css";
 
 const changelog = changelogJson as ChangelogData;
 
+/** Versions before it are added by `pnpm run version` for a preview */
+const releasedIndex = changelog.releases.findIndex(
+  ({ version }) => version === import.meta.env.STORYBOOK_RELEASED_VERSION,
+);
+
 const PACKAGES = new Map(
   CHANGELOG_PACKAGES.map((pkg) => [pkg.packageName as string, pkg]),
 );
@@ -70,10 +75,15 @@ function ChangeList({ changes }: { changes: Change[] }) {
 export function Changelog() {
   return (
     <div className={classes.changelog}>
-      {changelog.releases.map(({ version, date, changes }) => (
+      {changelog.releases.map(({ version, date, changes }, index) => (
         <section key={version}>
-          <h2 id={`v${version.replaceAll(".", "-")}`}>{version}</h2>
-          <p>Released: {date}</p>
+          <h2 id={`v${version.replaceAll(".", "-")}`}>
+            {version}
+            {index < releasedIndex && " (unreleased)"}
+          </h2>
+          <p>
+            {index < releasedIndex ? "Not released yet" : `Released: ${date}`}
+          </p>
           {changes.length === 0 && <p>{NO_CHANGES}</p>}
           {CHANGE_TYPES.map((type) => {
             const ofType = changes.filter((change) => change.type === type);
