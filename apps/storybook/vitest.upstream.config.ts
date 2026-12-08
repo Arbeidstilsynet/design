@@ -1,5 +1,5 @@
 import { defineConfig } from "vitest/config";
-import { browserProject } from "./vitest.config";
+import { browserProject } from "./vitest.browser.ts";
 
 // Runs the play functions of the adapted copies in stories/digdir*/**, which
 // the default config excludes. a11y is off: upstream example markup has known

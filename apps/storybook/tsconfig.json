@@ -1,6 +1,7 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "paths": {
       "@arbeidstilsynet/design-react": ["../../packages/react/src/index.ts"]
     },
