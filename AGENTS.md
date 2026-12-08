@@ -14,6 +14,7 @@ pnpm test:consumer        # Pack the packages and typecheck/build/SSR tests/cons
 pnpm --filter @arbeidstilsynet/design-react test  # Tests for one package
 pnpm vitest run packages/react/src/components/header  # Run tests for a single component
 pnpm typecheck            # Type-check all packages
+pnpm changelog:check      # Check changelog.json and the changesets
 pnpm lint                 # Lint with oxlint
 pnpm format               # Format with oxfmt
 pnpm format:check         # Check formatting
@@ -137,6 +138,8 @@ Note: Figma designs may refer to colors as "main" — this corresponds to the "a
 ### Releases
 
 Use [Changesets](https://github.com/changesets/changesets). Run `pnpm changeset` after making changes to generate a changeset file. CI handles versioning and publishing to npm.
+
+The `version` script also adds the new version to `changelog.json`, the unified changelog for both packages that Storybook, the release PR and the GitHub release `vX.Y.Z` show. `pnpm changelog:check` validates it and the changesets. See `RELEASE.md`.
 
 Changeset descriptions must follow the format: `**ComponentName**: description of change`. For example:
 

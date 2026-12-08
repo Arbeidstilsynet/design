@@ -4,6 +4,7 @@
   "ignorePatterns": [
     "pnpm-*.yaml",
     ".changeset",
+    "changelog.json",
     "design-tokens",
     "packages/css/theme"
   ]

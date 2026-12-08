@@ -11,11 +11,11 @@ We currently use [Changesets](https://github.com/changesets/changesets) and [Cha
 - The merge deploys the current `main` branch Storybook to
   [gnist.dev.arbeidstilsynet.no](https://gnist.dev.arbeidstilsynet.no).
 
-- [Changeset Release Action](https://github.com/changesets/action) should notice the changesets (inside `.changeset/`) and generate or update a PR with bumped version and changelog.
+- [Changeset Release Action](https://github.com/changesets/action) should notice the changesets (inside `.changeset/`) and generate or update a PR with bumped version and changelog. The PR description shows the new version from the [unified changelog](#unified-changelog).
 
 - Approve and merge the changesets versioning PR.
 
-- [Changeset Release Action](https://github.com/changesets/action) will now publish the new package version to [NPM](https://www.npmjs.com/org/arbeidstilsynet), add a git tag and create [GitHub releases](https://github.com/Arbeidstilsynet/design/releases).
+- [Changeset Release Action](https://github.com/changesets/action) will now publish the new package version to [NPM](https://www.npmjs.com/org/arbeidstilsynet). The workflow then creates one [GitHub release](https://github.com/Arbeidstilsynet/design/releases) `vX.Y.Z` with its tag for both packages, with the notes from the unified changelog.
 
 - After packages are published, Storybook is deployed to
   [gnist.arbeidstilsynet.no](https://gnist.arbeidstilsynet.no), so production
@@ -32,6 +32,26 @@ We currently use [Changesets](https://github.com/changesets/changesets) and [Cha
   with a 24-hour TTL, and fails if run from `main`.
 
 - Verify that new version is available in [NPM](https://www.npmjs.com/org/arbeidstilsynet) and on [GitHub releases](https://github.com/Arbeidstilsynet/design/releases)
+
+## Unified changelog
+
+`design-css` and `design-react` are released together, with the same version.
+[changelog.json](./changelog.json) lists each version from 0.4.0 once, with
+each change once and the packages it affects. The Storybook `Changelog` page,
+the release PR and the GitHub release show it.
+
+- The `version` script adds the new version to it with
+  [group-changelogs.ts](./scripts/group-changelogs.ts), from the package
+  changelogs that Changesets writes. A change with the same text in both is
+  listed once.
+- Versions already in it are kept, so you can edit them by hand in the release
+  PR, e.g. to merge two changes.
+- CI runs `pnpm changelog:check`, which checks it and that every version can be
+  shown. GitHub releases are immutable, so a mistake fails the PR instead of
+  showing up in a release that can't be fixed.
+- The package changelogs, `packages/*/CHANGELOG.md`, are kept complete. The
+  versions before 0.4.0 are only there, since the packages released the same
+  version numbers on different dates.
 
 ## Storybook deployment configuration
 

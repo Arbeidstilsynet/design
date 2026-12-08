@@ -30,7 +30,6 @@ Thumbs.db
 docs
 *.md
 packages/**/*.md
-!packages/**/CHANGELOG.md
 LICENSE
 
 # Tests
@@ -44,6 +43,9 @@ scripts
 # The root tsconfig.json references it; Vite falls back to the root project for
 # Gnist stories, which packages/react/tsconfig.json excludes.
 !scripts/tsconfig.json
+# Storybook shows changelog.json with these
+!scripts/changelog-types.ts
+!scripts/changelog-packages.ts
 
 # Raw tokens (JSON)
 design-tokens

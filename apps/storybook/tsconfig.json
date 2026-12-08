@@ -15,6 +15,9 @@
     "*.ts",
     "*.mjs",
     "global.d.ts",
-    "../../packages/react/src/**/*"
+    "../../packages/react/src/**/*",
+    "../../changelog.json",
+    "../../scripts/changelog-types.ts",
+    "../../scripts/changelog-packages.ts"
   ]
 }

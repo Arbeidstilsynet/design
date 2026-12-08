@@ -41,6 +41,22 @@ jobs:
           commit-message: "chore(release): 📦 version packages"
           pr-title: "chore(release): 📦 version packages"
           push-with-git-cli: true
+          # One release vX.Y.Z for both packages, from changelog.json, is created below
+          create-github-releases: false
+          push-git-tags: false
+
+      - name: Show changelog.json in the release PR
+        if: steps.changeset.outputs.pr-number != ''
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PR_NUMBER: ${{ steps.changeset.outputs.pr-number }}
+        run: pnpm exec tsx scripts/release-notes.ts pr-body
+
+      - name: Create GitHub release
+        if: steps.changeset.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: pnpm exec tsx scripts/release-notes.ts release
 
       - name: Notify Slack about published packages
         if: steps.changeset.outputs.published == 'true'
