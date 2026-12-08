@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext"
+  },
+  // design-react's types don't resolve with NodeNext yet. Include all of `src`
+  // once https://github.com/Arbeidstilsynet/design/issues/1563 is fixed.
+  "include": ["src/css-imports.ts"]
+}
