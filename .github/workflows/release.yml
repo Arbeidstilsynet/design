@@ -19,7 +19,7 @@ jobs:
       id-token: write
     outputs:
       published: ${{ steps.changeset.outputs.published }}
-      released: ${{ steps.github-release.outputs.released }}
+      published-packages: ${{ steps.changeset.outputs.published-packages }}
     steps:
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         id: app-token
@@ -53,11 +53,26 @@ jobs:
           PR_NUMBER: ${{ steps.changeset.outputs.pr-number }}
         run: pnpm exec tsx scripts/release-notes.ts pr-body
 
-      - name: Notify Slack about published packages
+      # If this fails after the packages are published, create the release by hand, see RELEASE.md
+      - name: Create GitHub release
         if: steps.changeset.outputs.published == 'true'
         env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: pnpm exec tsx scripts/release-notes.ts release
+
+  # Separate jobs, which run when the packages are published, also when the GitHub release fails,
+  # and can be rerun on their own, e.g. when the Slack webhook fails
+  notify_slack:
+    needs: release
+    if: needs.release.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Notify Slack about published packages
+        env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-          PUBLISHED_PACKAGES: ${{ steps.changeset.outputs.published-packages }}
+          PUBLISHED_PACKAGES: ${{ needs.release.outputs.published-packages }}
           CHANNEL_NAME: "#plattform"
         run: |
           if [ -z "$SLACK_WEBHOOK_URL" ]; then
@@ -86,21 +101,9 @@ jobs:
             exit 1
           }
 
-      # Also when nothing was published, so a rerun creates a release that failed after publish.
-      # release-notes.ts decides whether this commit releases a version.
-      - name: Create GitHub release
-        id: github-release
-        if: steps.changeset.outputs.has-changesets == 'false'
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          PUBLISHED: ${{ steps.changeset.outputs.published }}
-        run: |
-          PREVIOUS_VERSION=$(git show HEAD^:packages/css/package.json | jq -r .version) \
-            pnpm exec tsx scripts/release-notes.ts release
-
   deploy_prod:
     needs: release
-    if: needs.release.outputs.released == 'true'
+    if: needs.release.outputs.published == 'true'
     name: Deploy Storybook prod
     permissions:
       contents: read

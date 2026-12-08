@@ -76,9 +76,6 @@ function run(script: string, args: string[], env: Record<string, string> = {}) {
           FAKE_GH_DIR: dir,
           GITHUB_REPOSITORY: "Arbeidstilsynet/design",
           GITHUB_SHA: "abc123",
-          GITHUB_OUTPUT: path.join(dir, "github-output"),
-          PUBLISHED: "false",
-          PREVIOUS_VERSION: "1.0.0",
           ...env,
         },
       },
@@ -108,7 +105,6 @@ beforeEach(() => {
   fs.chmodSync(path.join(dir, "bin/gh"), 0o755);
   write("calls.jsonl", "");
   write("responses.json", "{}");
-  write("github-output", "");
   write(".changeset/config.json", JSON.stringify({ fixed: [[CSS, REACT]] }));
   for (const [folder, name, change] of [
     ["css", CSS, "**Theme**: Ship the theme."],
@@ -190,7 +186,7 @@ describe("release-notes.ts release", () => {
     groupChangelogs();
   });
 
-  it("creates the release at the commit with the notes, when the commit changes the version", () => {
+  it("creates the release at the commit with the notes", () => {
     expect(run("release-notes.ts", ["release"])).toMatchObject({ ok: true });
 
     const notes = run("group-changelogs.ts", ["--release", "1.1.0"]).output;
@@ -207,19 +203,9 @@ describe("release-notes.ts release", () => {
         },
       },
     ]);
-    expect(read("github-output")).toBe("released=true\n");
   });
 
-  it("creates the release when a later commit publishes the version", () => {
-    run("release-notes.ts", ["release"], {
-      PREVIOUS_VERSION: "1.1.0",
-      PUBLISHED: "true",
-    });
-
-    expect(ghCalls().at(-1)?.route).toBe(`POST ${REPO}/releases`);
-  });
-
-  it("leaves an existing release on a rerun", () => {
+  it("leaves an existing release", () => {
     write(
       "responses.json",
       JSON.stringify({ [`GET ${REPO}/releases/tags/v1.1.0`]: { id: 1 } }),
@@ -227,15 +213,6 @@ describe("release-notes.ts release", () => {
 
     expect(run("release-notes.ts", ["release"])).toMatchObject({ ok: true });
     expect(ghCalls()).toHaveLength(1);
-    expect(read("github-output")).toBe("released=true\n");
-  });
-
-  it("does nothing on a later commit that doesn't publish", () => {
-    expect(
-      run("release-notes.ts", ["release"], { PREVIOUS_VERSION: "1.1.0" }),
-    ).toMatchObject({ ok: true });
-    expect(ghCalls()).toEqual([]);
-    expect(read("github-output")).toBe("");
   });
 
   it("creates the release for a tag already at the commit", () => {

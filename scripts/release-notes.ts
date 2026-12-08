@@ -6,11 +6,9 @@
  *   pr-body  replaces the changes per package in the release PR body. changesets/action rewrites
  *            the body each time and leaves the workspace on the release branch, with the new
  *            version. Needs PR_NUMBER.
- *   release  creates the GitHub release vX.Y.Z when changesets published the version or the
- *            commit changes it, unless it exists, so a rerun after a failure creates it. Releases
- *            are immutable, so it fails rather than create one with missing or wrong notes, or on
- *            a tag at another commit. Needs GITHUB_SHA, PREVIOUS_VERSION, the version before the
- *            commit, and PUBLISHED. Writes `released=true` to GITHUB_OUTPUT when it releases.
+ *   release  creates the GitHub release vX.Y.Z at the commit, after changesets published the
+ *            version, unless it exists. Releases are immutable, so it fails rather than create
+ *            one with missing or wrong notes, or on a tag at another commit. Needs GITHUB_SHA.
  *
  * Both need GH_TOKEN and GITHUB_REPOSITORY, and fail when the version isn't in changelog.json.
  */
@@ -84,16 +82,6 @@ export async function createRelease(
   return "created";
 }
 
-/**
- * Whether the run releases the version: changesets published it, e.g. after a fix to a failed
- * publish, or the commit changes it, e.g. on a rerun after the release failed
- */
-export const releasesVersion = (
-  version: string,
-  previousVersion: string,
-  published: boolean,
-) => published || previousVersion !== version;
-
 function env(name: string): string {
   const value = process.env[name];
   if (!value) throw new Error(`${name} is not set`);
@@ -133,17 +121,6 @@ async function main() {
       fs.readFileSync(file, "utf8"),
     ),
   );
-  if (
-    command === "release" &&
-    !releasesVersion(
-      version,
-      env("PREVIOUS_VERSION"),
-      process.env.PUBLISHED === "true",
-    )
-  ) {
-    console.log(`v${version} was released before this commit`);
-    return;
-  }
   const notes = await readReleaseNotes(version);
   if (!notes) throw new Error(`No version ${version} in changelog.json`);
 
@@ -159,8 +136,6 @@ async function main() {
         ? `Created the release v${version}`
         : `The release v${version} exists`,
     );
-    if (process.env.GITHUB_OUTPUT)
-      fs.appendFileSync(process.env.GITHUB_OUTPUT, "released=true\n");
     return;
   }
 

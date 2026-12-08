@@ -16,9 +16,12 @@ We currently use [Changesets](https://github.com/changesets/changesets) and [Cha
 
 - Approve and merge the changesets versioning PR.
 
-- [Changeset Release Action](https://github.com/changesets/action) will now publish the new package version to [NPM](https://www.npmjs.com/org/arbeidstilsynet). The workflow then creates one [GitHub release](https://github.com/Arbeidstilsynet/design/releases) `vX.Y.Z` with its tag for both packages, with the notes from the unified changelog. If that fails after the packages
-  are published, re-run the workflow: it creates a release that is missing for
-  the version the commit releases.
+- [Changeset Release Action](https://github.com/changesets/action) will now publish the new package version to [NPM](https://www.npmjs.com/org/arbeidstilsynet). The workflow then creates one [GitHub release](https://github.com/Arbeidstilsynet/design/releases) `vX.Y.Z` with its tag for both packages, with the notes from the unified changelog. A rerun doesn't
+  create it, since the packages are already published. If it fails, create the
+  release by hand at the release commit, with the tag `vX.Y.Z` and the notes
+  from `pnpm exec tsx scripts/group-changelogs.ts --release X.Y.Z`. The Slack
+  notification and the Storybook deploy are then skipped until the next
+  release.
 
 - After packages are published, Storybook is deployed to
   [gnist.arbeidstilsynet.no](https://gnist.arbeidstilsynet.no), so production
