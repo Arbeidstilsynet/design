@@ -10,11 +10,10 @@ import { pathToFileURL } from "node:url";
 
 const CHANGESET_DIR = ".changeset";
 const RENOVATE_CHANGESET_PREFIX = "renovate-";
-const PUBLISHED_PACKAGES = ["react", "css", "theme"] as const;
+const PUBLISHED_PACKAGES = ["react", "css"] as const;
 const PACKAGE_NAME_TO_DIR: Record<string, string> = {
   "@arbeidstilsynet/design-react": "react",
   "@arbeidstilsynet/design-css": "css",
-  "@arbeidstilsynet/design-theme": "theme",
 };
 
 type PackageDeps = {

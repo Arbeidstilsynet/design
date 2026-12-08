@@ -1,4 +1,4 @@
-import type { Color, Size } from "@digdir/designsystemet-types";
+import type { Color, SeverityColors, Size } from "@digdir/designsystemet-types";
 
 export interface DefaultProps<TRef> {
   /**
@@ -14,7 +14,10 @@ export interface DefaultProps<TRef> {
    * Changes color for descendant Designsystemet components.
    * Select from predefined colors and colors defined using theme.designsystemet.no.
    */
-  "data-color"?: Color;
+  // Same as Digdir's DefaultProps. Color and SeverityColors are `string` until
+  // a theme's types augment them, which they don't in this package.
+  // oxlint-disable-next-line typescript/no-duplicate-type-constituents
+  "data-color"?: Color | SeverityColors | (string & {});
 }
 
-export type { Color, Size };
+export type { Color, SeverityColors, Size };

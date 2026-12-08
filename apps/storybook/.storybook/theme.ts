@@ -1,7 +1,7 @@
 import { create, type ThemeVars } from "storybook/theming";
 
 /*
- * Colors are read from @arbeidstilsynet/design-theme tokens at runtime.
+ * Colors are read from the @arbeidstilsynet/design-css theme tokens at runtime.
  * Storybook derives extra shades from theme colors, which it skips for CSS
  * variables, so the resolved values are passed instead of `var(--ds-*)`.
  */

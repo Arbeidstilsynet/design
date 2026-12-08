@@ -65,3 +65,5 @@ Forfatter: Grunde Thorheim
 ## Notater
 
 ADR er skrevet retroaktivt. Jeg har forsøkt å dokumentere tankegangen som ble gjort for ca. en måned siden.
+
+Theme-pakken er slått sammen med CSS-pakken, se [ADR-0008](adr-0008-theme-i-css-pakken.md). Resten av beslutningen gjelder fortsatt.

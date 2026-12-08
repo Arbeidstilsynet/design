@@ -36,9 +36,9 @@ You can now "pull from GitHub" (button on top right) to fetch the tokens. When d
 
 Repository rules prevent pushing directly to `main`, from Figma or otherwise. Make changes in a new branch (`create branch from -> main`). When you have pushed your changes and want to merge them to `main`, ask a developer to create a PR or create it yourself.
 
-When changes to design-tokens are pushed to a GitHub branch, the generate-tokens workflow will start. It runs the Digdir CLI to generate the [brand .css files](../packages/theme/brand/). Any changes will be committed to that branch by the workflow.
+When changes to design-tokens are pushed to a GitHub branch, the generate-tokens workflow will start. It runs the Digdir CLI to generate the [theme CSS and type declarations](../packages/css/theme/), as configured by `output` in the [config file](../designsystemet.config.json). Any changes will be committed to that branch by the workflow.
 
-To document the changes, run `pnpm changeset` from the repo root, commit & push, and create a PR. This will also enable Changesets to publish a new version of the `@arbeidstilsynet/design-tokens` package.
+To document the changes, run `pnpm changeset` from the repo root, select `@arbeidstilsynet/design-css` and start the description with `**Theme**:`. Commit & push, and create a PR. This lets Changesets publish a new version of the `@arbeidstilsynet/design-css` package.
 
 ## Local generation
 

@@ -5,6 +5,6 @@
     "pnpm-*.yaml",
     ".changeset",
     "design-tokens",
-    "packages/theme/brand"
+    "packages/css/theme"
   ]
 }

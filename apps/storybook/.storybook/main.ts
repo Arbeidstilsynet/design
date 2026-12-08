@@ -1,6 +1,5 @@
 import { defineMain } from "@storybook/react-vite/node";
 import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import remarkGfm from "remark-gfm";
@@ -39,10 +38,13 @@ export default defineMain({
   },
   // The manager theme reads its colors from the Gnist tokens (see theme.ts).
   // The CSS sits in an inert <template> so it doesn't style the manager.
+  // Read the generated source, not the package export, so it doesn't depend
+  // on the CSS build that `pnpm dev` runs in parallel.
   managerHead: (head) => `${head}
 <template id="gnist-theme-tokens"><style>${readFileSync(
-    createRequire(import.meta.url).resolve(
-      "@arbeidstilsynet/design-theme/arbeidstilsynet.css",
+    resolve(
+      storybookConfigDir,
+      "../../../packages/css/theme/arbeidstilsynet.css",
     ),
     "utf8",
   )}</style></template>`,
