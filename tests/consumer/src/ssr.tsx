@@ -1,7 +1,7 @@
 // Renders the app in plain Node. Vite keeps dependencies external in SSR
 // builds, so Node resolves the installed packages like a server would.
 import { renderToString } from "react-dom/server";
-import { App } from "./app";
+import { App } from "./app.js";
 
 console.error = (...args: unknown[]) => {
   throw new Error(args.map(String).join(" "));

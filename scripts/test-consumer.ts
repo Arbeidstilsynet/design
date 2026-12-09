@@ -1,8 +1,9 @@
 /**
  * Tests the published packages the way a consumer uses them.
  *
- * Builds and packs the packages, installs the tarballs with npm into a copy of
- * the app in tests/consumer, and runs its typecheck, build and a server-side
+ * Builds and packs the packages, checks the type resolution of the react
+ * tarball with Are the Types Wrong?, installs the tarballs with npm into a copy
+ * of the app in tests/consumer, and runs its typecheck, build and a server-side
  * render in Node. The copy lives in a temporary directory outside the
  * workspace, so nothing resolves through workspace links.
  *
@@ -35,13 +36,21 @@ try {
     );
   }
 
+  const tarballs = fs
+    .readdirSync(packDir)
+    .map((file) => path.join(packDir, file));
+  const reactTarball = tarballs.find((file) =>
+    path.basename(file).startsWith("arbeidstilsynet-design-react-"),
+  );
+  if (!reactTarball) {
+    throw new Error(`No design-react tarball in ${packDir}`);
+  }
+  run("pnpm", ["exec", "attw", reactTarball, "--profile", "esm-only"], rootDir);
+
   fs.cpSync(path.join(rootDir, "tests/consumer"), appDir, {
     recursive: true,
     filter: (src) => !/[/\\](node_modules|dist)$/.test(src),
   });
-  const tarballs = fs
-    .readdirSync(packDir)
-    .map((file) => path.join(packDir, file));
   run("npm", ["install", ...tarballs], appDir);
 
   run("npm", ["run", "typecheck"], appDir);

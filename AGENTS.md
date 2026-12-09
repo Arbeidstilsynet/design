@@ -141,12 +141,12 @@ Use [Changesets](https://github.com/changesets/changesets). Run `pnpm changeset`
 
 The `version` script also adds the new version to `changelog.json`, the unified changelog for both packages that Storybook, the release PR and the GitHub release `vX.Y.Z` show. `pnpm changelog:check` validates it and the changesets. See `RELEASE.md`.
 
-Changeset descriptions must follow the format: `**ComponentName**: description of change`. For example:
-
-```
-**Link**: Override styles to match updated Gnist design.
-**Header**: Remove hardcoded header height in mobile view.
-```
+Start a changeset description with the names of the components it changes in
+bold, e.g. `**FilePicker**: Include the visible remove button label in its
+accessible name.` or `**Button**, **Link**, **Chip**: Remove style overrides,
+now uses the Designsystemet styles.` Changes that don't apply to specific
+components have no prefix. Don't add issue references such as "Fixes #123";
+the changelog links to the PR.
 
 ### Pull requests
 
