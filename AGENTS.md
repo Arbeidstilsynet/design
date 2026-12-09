@@ -150,7 +150,12 @@ the changelog links to the PR.
 
 ### Pull requests
 
-PR titles must follow [Conventional Commits](https://www.conventionalcommits.org): `type(scope): description` (e.g. `fix(FilePicker): restyle dropzone to updated Gnist design`). Use the component name as the scope. Common types: `feat`, `fix`, `docs`, `refactor`, `chore`.
+PR titles must follow [Conventional Commits](https://www.conventionalcommits.org): `type(scope): description` (e.g. `fix(FilePicker): restyle dropzone to updated Gnist design`). Common types: `feat`, `fix`, `docs`, `refactor`, `chore`.
+
+For component changes, the scope is the PascalCase component name,
+comma-separated for several (e.g. `fix(Button, Chip, Link)`). Other changes use
+a lowercase area as the scope, e.g. `tokens` for theme and design token changes,
+`css` or `deps`.
 
 Note: `gh pr edit --title` can fail with a "Projects (classic) is being deprecated" GraphQL error. If that happens, set the title via the REST API instead: `gh api -X PATCH repos/Arbeidstilsynet/design/pulls/<n> -f title="..."`.
 
