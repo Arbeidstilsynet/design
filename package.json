@@ -23,6 +23,7 @@
     "storybook:serve": "pnpm --filter storybook serve"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
     "@changesets/cli": "3.1.0",
     "@changesets/get-github-info": "1.0.1",
     "@changesets/types": "7.1.0",
@@ -40,6 +41,7 @@
     "oxlint-tsgolint": "7.0.2009",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
+    "vite": "8.4.1",
     "vitest": "5.1.2"
   },
   "devEngines": {
