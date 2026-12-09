@@ -43,7 +43,7 @@
       },
       "11": {
         "$type": "color",
-        "$value": "#064640"
+        "$value": "#04312D"
       },
       "12": {
         "$type": "color",
@@ -555,23 +555,23 @@
       },
       "7": {
         "$type": "color",
-        "$value": "#FFE88A"
+        "$value": "#EEB04C"
       },
       "8": {
         "$type": "color",
-        "$value": "#F0C507"
+        "$value": "#A56D13"
       },
       "9": {
         "$type": "color",
-        "$value": "#E9B611"
+        "$value": "#80540F"
       },
       "10": {
         "$type": "color",
-        "$value": "#E9B611"
+        "$value": "#80540F"
       },
       "11": {
         "$type": "color",
-        "$value": "#080808"
+        "$value": "#3C2807"
       },
       "12": {
         "$type": "color",

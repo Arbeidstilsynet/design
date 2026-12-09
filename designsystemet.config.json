@@ -86,7 +86,7 @@
             },
             "text-default": {
               "dark": "#EAEDEC",
-              "light": "#064640"
+              "light": "#04312D"
             },
             "text-subtle": {
               "dark": "#7BCCC3",
@@ -485,15 +485,15 @@
             },
             "border-default": {
               "dark": "#A37A46",
-              "light": "#F0C507"
+              "light": "#A56D13"
             },
             "border-strong": {
               "dark": "#D39E5B",
-              "light": "#E9B611"
+              "light": "#80540F"
             },
             "border-subtle": {
               "dark": "#654B2B",
-              "light": "#FFE88A"
+              "light": "#EEB04C"
             },
             "surface-active": {
               "dark": "#543F24",
@@ -512,11 +512,11 @@
             },
             "text-default": {
               "dark": "#F7EBDB",
-              "light": "#080808"
+              "light": "#3C2807"
             },
             "text-subtle": {
               "dark": "#D39E5B",
-              "light": "#E9B611"
+              "light": "#80540F"
             }
           }
         },
