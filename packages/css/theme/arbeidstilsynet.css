@@ -114,8 +114,8 @@ Import this file after @digdir/designsystemet-css, for example:
   --ds-color-accent-text-subtle: #085C53;
   --ds-color-accent-text-default: #04312D;
   --ds-color-accent-base-default: #0B8477;
-  --ds-color-accent-base-hover: #085C53;
-  --ds-color-accent-base-active: #06423C;
+  --ds-color-accent-base-hover: #09695F;
+  --ds-color-accent-base-active: #095D55;
   --ds-color-accent-base-contrast-subtle: #FCFDFD;
   --ds-color-accent-base-contrast-default: #FFFFFF;
   --ds-color-reverse-background-default: #032824;
@@ -283,8 +283,8 @@ Import this file after @digdir/designsystemet-css, for example:
   --ds-color-accent-text-subtle: #085C53;
   --ds-color-accent-text-default: #04312D;
   --ds-color-accent-base-default: #0B8477;
-  --ds-color-accent-base-hover: #085C53;
-  --ds-color-accent-base-active: #06423C;
+  --ds-color-accent-base-hover: #09695F;
+  --ds-color-accent-base-active: #095D55;
   --ds-color-accent-base-contrast-subtle: #FCFDFD;
   --ds-color-accent-base-contrast-default: #FFFFFF;
   --ds-color-reverse-background-default: #032824;
