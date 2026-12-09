@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/tabs/tabs.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/tabs/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/tabs/tabs.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/tabs/metadata.json
 
 import { Tabs, Tooltip } from "@arbeidstilsynet/design-react";
 import { BicycleIcon, CarIcon, MotorcycleIcon } from "@navikt/aksel-icons";

@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/skeleton/skeleton.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/skeleton/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/skeleton/skeleton.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/skeleton/metadata.json
 
 import { Heading, Paragraph, Skeleton } from "@arbeidstilsynet/design-react";
 import preview from "../../../.storybook/preview";

@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/details/details.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/details/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/details/details.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/details/metadata.json
 
 import {
   Button,

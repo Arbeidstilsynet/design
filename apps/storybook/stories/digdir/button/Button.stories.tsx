@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/button/button.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/button/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/button/button.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/button/metadata.json
 
 import { Button, type ButtonProps } from "@arbeidstilsynet/design-react";
 import { PencilWritingIcon } from "@navikt/aksel-icons";
@@ -84,8 +84,8 @@ export const CombinedColors = meta.story(() => (
 
 export const AsLink = meta.story(() => (
   <Button asChild>
-    <a target="_blank" rel="noreferrer" href="https://www.designsystemet.no">
-      Go to designsystemet.no
+    <a href="https://designsystemet.no/en/components">
+      See the components on designsystemet.no
     </a>
   </Button>
 ));

@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/checkbox/checkbox.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/checkbox/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/checkbox/checkbox.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/checkbox/metadata.json
 
 import {
   Checkbox,

@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/tag/tag.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/tag/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/tag/tag.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/tag/metadata.json
 
 import { Paragraph, Tag, type TagProps } from "@arbeidstilsynet/design-react";
 import { RobotIcon } from "@navikt/aksel-icons";

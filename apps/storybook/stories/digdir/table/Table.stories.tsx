@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/table/table.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/table/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/table/table.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/table/metadata.json
 
 import {
   Table,
@@ -314,14 +314,8 @@ export const HTMLClickableRows = meta.story({
         <tbody>
           <tr data-clickdelegatefor={id}>
             <td>
-              <a
-                className="ds-link"
-                id={id}
-                href="https://designsystemet.no"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Go to website
+              <a className="ds-link" id={id} href="https://designsystemet.no">
+                designsystemet.no
               </a>
             </td>
             <td>Cell 2</td>

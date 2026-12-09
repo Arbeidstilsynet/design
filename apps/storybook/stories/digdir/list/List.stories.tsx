@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/list/list.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/list/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/list/list.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/list/metadata.json
 
 import { Heading, List } from "@arbeidstilsynet/design-react";
 import preview from "../../../.storybook/preview";

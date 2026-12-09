@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/breadcrumbs/breadcrumbs.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/breadcrumbs/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/breadcrumbs/breadcrumbs.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/breadcrumbs/metadata.json
 
 import { Breadcrumbs } from "@arbeidstilsynet/design-react";
 import preview from "../../../.storybook/preview";

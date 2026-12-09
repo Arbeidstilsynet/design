@@ -1,4 +1,4 @@
-// upstream: digdir/designsystemet@v1.24.1 packages/react/src/components/list/list.chromatic.tsx
+// upstream: digdir/designsystemet@v1.25.0 packages/react/src/components/list/list.chromatic.tsx
 
 import { List } from "@arbeidstilsynet/design-react";
 import preview from "../../../.storybook/preview";
