@@ -1,4 +1,4 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/suggestion/suggestion.dodont.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/suggestion/suggestion.dodont.tsx
 
 import {
   EXPERIMENTAL_Suggestion,

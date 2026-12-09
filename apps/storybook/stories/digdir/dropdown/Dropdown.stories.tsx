@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/dropdown/dropdown.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/dropdown/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/dropdown/dropdown.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/dropdown/metadata.json
 
 import { Button, Dropdown } from "@arbeidstilsynet/design-react";
 import { ChevronDownIcon, ChevronUpIcon, LinkIcon } from "@navikt/aksel-icons";

@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/textarea/textarea.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/textarea/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/textarea/textarea.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/textarea/metadata.json
 
 import { Field, Label, Textarea } from "@arbeidstilsynet/design-react";
 import preview from "../../../.storybook/preview";

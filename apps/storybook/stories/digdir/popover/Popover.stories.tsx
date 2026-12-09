@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/popover/popover.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/popover/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/popover/popover.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/popover/metadata.json
 
 import { Button, Paragraph, Popover } from "@arbeidstilsynet/design-react";
 import { TrashIcon } from "@navikt/aksel-icons";

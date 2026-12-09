@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/avatar/avatar.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/avatar/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/avatar/avatar.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/avatar/metadata.json
 
 import {
   Avatar,

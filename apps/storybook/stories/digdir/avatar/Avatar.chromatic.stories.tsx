@@ -1,4 +1,4 @@
-// upstream: digdir/designsystemet@v1.24.1 packages/react/src/components/avatar/avatar.chromatic.tsx
+// upstream: digdir/designsystemet@v1.25.0 packages/react/src/components/avatar/avatar.chromatic.tsx
 
 import { Avatar } from "@arbeidstilsynet/design-react";
 import preview from "../../../.storybook/preview";

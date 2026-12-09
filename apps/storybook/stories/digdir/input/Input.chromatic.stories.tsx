@@ -1,4 +1,4 @@
-// upstream: digdir/designsystemet@v1.24.1 packages/react/src/components/input/input.chromatic.tsx
+// upstream: digdir/designsystemet@v1.25.0 packages/react/src/components/input/input.chromatic.tsx
 
 import { Input } from "@arbeidstilsynet/design-react";
 import preview from "../../../.storybook/preview";

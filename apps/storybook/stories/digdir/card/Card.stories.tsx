@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/card/card.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/card/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/card/card.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/card/metadata.json
 
 import {
   Card,

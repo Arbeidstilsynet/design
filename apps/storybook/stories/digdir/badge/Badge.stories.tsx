@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/badge/badge.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/badge/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/badge/badge.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/badge/metadata.json
 
 import { Badge, Button, Tabs } from "@arbeidstilsynet/design-react";
 import {

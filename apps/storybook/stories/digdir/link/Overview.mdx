@@ -1,4 +1,4 @@
-{/* upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/link/en/overview.mdx */}
+{/* upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/link/en/overview.mdx */}
 
 import { Canvas, Meta, Subtitle, Title } from "@storybook/addon-docs/blocks";
 import { DoDont } from "../../../../../packages/react/src/docs-components/DoDont";
@@ -78,7 +78,6 @@ There are, however, some exceptions where a link should open in a new tab:
 
 - If the system needs to log the user out when navigating to another page, and it is beneficial to avoid logging them out.
 - When the user is in the middle of a process and risks losing content by clicking the link. A new tab should be considered if the system cannot save the user's input.
-- When linking to content users need while completing a task, for example guidance.
 
 In these cases, we recommend adding “opens in a new tab” as part of the link text so that it is clear to the user.
 
@@ -91,9 +90,8 @@ Good links are self-explanatory and make it clear where the user will end up whe
 ### Principles for link text
 
 - Use the important words (trigger words) early in the link text.
-- “Go to”, “Click here”, “Link to” or “Read more” should never be the entire link text.
-- All links on the same page must have unique link text.
-- A verb should appear early in the link text.
+- Avoid “go to”, “click here” and the word “link” in link text. Do not use “Read more” on its own.
+- Avoid having several links with the same link text on the same page, unless they go to the same address.
 
 <div className="dodont-row">
   <DoDont of={DoDontStories.DoIcon2} variant="do">
@@ -104,4 +102,4 @@ Good links are self-explanatory and make it clear where the user will end up whe
   </DoDont>
 </div>
 
-Find more guidance in the article [Labelling links](https://designsystemet.no/en/patterns/external-links#spr%C3%A5k).
+Find more guidance in the article [Labelling links](https://designsystemet.no/en/patterns/external-links#text).

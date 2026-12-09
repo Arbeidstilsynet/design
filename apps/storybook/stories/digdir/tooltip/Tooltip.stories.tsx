@@ -1,5 +1,5 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/tooltip/tooltip.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/tooltip/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/tooltip/tooltip.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/tooltip/metadata.json
 
 import { Button, Tooltip } from "@arbeidstilsynet/design-react";
 import { FilesIcon } from "@navikt/aksel-icons";

@@ -1,9 +1,8 @@
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/link/link.stories.tsx
-// upstream: digdir/designsystemet@v1.24.1 apps/www/app/content/components/link/metadata.json
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/link/link.stories.tsx
+// upstream: digdir/designsystemet@v1.25.0 apps/www/app/content/components/link/metadata.json
 
 import { Link, Paragraph } from "@arbeidstilsynet/design-react";
 import { Chat2Icon } from "@navikt/aksel-icons";
-import { useId } from "react";
 import preview from "../../../.storybook/preview";
 
 const meta = preview.meta({
@@ -33,21 +32,12 @@ export const Preview = meta.story({
   },
 });
 
-export const InText = meta.story({
-  render: function InText() {
-    const rand = useId();
-
-    return (
-      <Paragraph>
-        We use components from{" "}
-        <Link href={"https://designsystemet.no?q=" + rand}>
-          designsystemet.no
-        </Link>
-        .
-      </Paragraph>
-    );
-  },
-});
+export const InText = meta.story(() => (
+  <Paragraph>
+    We use components from{" "}
+    <Link href={"https://designsystemet.no?"}>designsystemet.no</Link>.
+  </Paragraph>
+));
 
 export const WithIcon = meta.story(() => (
   <Link href="https://designsystemet.no/slack">
