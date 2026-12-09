@@ -18,6 +18,13 @@ autoInstallPeers: false
 
 minimumReleaseAge: 4320
 
+minimumReleaseAgeExclude:
+  - "@digdir/designsystemet@1.25.0"
+  - "@digdir/designsystemet-css@1.25.0"
+  - "@digdir/designsystemet-react@1.25.0"
+  - "@digdir/designsystemet-types@1.25.0"
+  - "@digdir/designsystemet-web@1.25.0"
+
 minimumReleaseAgeExcludePrune: true
 
 overrides:

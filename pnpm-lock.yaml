@@ -202,8 +202,8 @@ importers:
         specifier: 7.1.0
         version: 7.1.0
       '@digdir/designsystemet':
-        specifier: 1.24.1
-        version: 1.24.1(@types/node@26.6.11)
+        specifier: 1.25.0
+        version: 1.25.0(@types/node@26.6.11)
       '@scaleway/changesets-renovate':
         specifier: 4.0.8
         version: 4.0.8(@changesets/cli@3.1.0)(supports-color@11.0.0)
@@ -338,12 +338,12 @@ importers:
   packages/css:
     dependencies:
       '@digdir/designsystemet-types':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0
+        version: 1.25.0
     devDependencies:
       '@digdir/designsystemet-css':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0
+        version: 1.25.0
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
@@ -375,11 +375,11 @@ importers:
   packages/react:
     dependencies:
       '@digdir/designsystemet-react':
-        specifier: 1.24.1
-        version: 1.24.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.25.0
+        version: 1.25.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@digdir/designsystemet-types':
-        specifier: 1.24.1
-        version: 1.24.1
+        specifier: 1.25.0
+        version: 1.25.0
       '@navikt/aksel-icons':
         specifier: ^8.24.0
         version: 8.24.0
@@ -622,23 +622,23 @@ packages:
     peerDependencies:
       postcss-selector-parser: ^7.1.1
 
-  '@digdir/designsystemet-css@1.24.1':
-    resolution: {integrity: sha512-xnLl55Vf1SE3x2zXXvh79CuF9iWhqnZn6MnVc5/Y+hGVSBW3WvA4CKQW3QHOycdNThcnZBhU9kjd4Ua99TU8sg==}
+  '@digdir/designsystemet-css@1.25.0':
+    resolution: {integrity: sha512-w9XWJf6BtyK4ORdUeZUNf08ZFna1kvAZHBHIqzH0GpelOGlFOlwnGOCi+Znkfs1jdpG4d68Gm6TiUYpLDBZPzQ==}
 
-  '@digdir/designsystemet-react@1.24.1':
-    resolution: {integrity: sha512-xfVosEg1XRCcDHk8bMmIUpCXpHZ8p/AjX4gDLqgT5yQHcSSI27HhF3M9u4sCFS57HtY3FZQjZwMS+KBhZn5DNQ==}
+  '@digdir/designsystemet-react@1.25.0':
+    resolution: {integrity: sha512-wBc9jwLyrZlWjZ0KmQy9X69O5ngOehPn4zt0M/2NQWMIU8A5H9IVp+BU8FWVZuWzsMLUXeaLLFtVbxYyGSqTqA==}
     peerDependencies:
       react: '>=18.3.1 || ^19.0.0'
       react-dom: '>=18.3.1 || ^19.0.0'
 
-  '@digdir/designsystemet-types@1.24.1':
-    resolution: {integrity: sha512-DFeldU20YXuI5mlksw39yk+sbTqeVuVdnl1qxg3q17Y/rPxMcVfK+aYr6H8dnpBlsa1ikSweEWOtUe1O51bzKA==}
+  '@digdir/designsystemet-types@1.25.0':
+    resolution: {integrity: sha512-3+xw3Cr9MzQbpTtEHhpWHfemC9hUncIS2GoI0qIF6GpakErAFDwiXcDt5//E20a4rp4z/o7j92zthOS92G3DRg==}
 
-  '@digdir/designsystemet-web@1.24.1':
-    resolution: {integrity: sha512-yqRmkr5+e803my8plncmYPnvXbWZqQvuW8j9nK3085R55mOCw+/QE9BTiyO5wCAWjO47BXaGkn8r+69qQnhlmA==}
+  '@digdir/designsystemet-web@1.25.0':
+    resolution: {integrity: sha512-XWwfJ18F0kEEjMNnhPk7EKHMiRh/S9o4hY1mTeTW/VpxeW/JruycraTpl8jBHAgHqajr8+Q/eLr8DE5jvB7z5A==}
 
-  '@digdir/designsystemet@1.24.1':
-    resolution: {integrity: sha512-NwNP2fvdg8Eoqobvb7E3XNXlci9h931QfpF5OfzRMtBv2gYV1aMIjmtVfyJFPMjVT2V3SmrPI1lny+3YekGyKg==}
+  '@digdir/designsystemet@1.25.0':
+    resolution: {integrity: sha512-TJVOdqsdKwnfvpTeDtrp9Up1ASSBc3HEHs2J3D9lBfUlqZv+oPwGXet3nP9M8NK2FdapubqytumffSvvpVvbJQ==}
     engines: {node: '>=22.12.0'}
     hasBin: true
 
@@ -1801,14 +1801,14 @@ packages:
       react-docgen-typescript:
         optional: true
 
-  '@tanstack/react-virtual@3.14.28':
-    resolution: {integrity: sha512-zoM4eddIVUsOsunOe26ur+h6YJQbvdzU10a2tKzIovThu5P4SvEyQ+cRx0mbeKfgnR0Mz7KR/NwrZ3GzVnUF/g==}
+  '@tanstack/react-virtual@3.14.32':
+    resolution: {integrity: sha512-ptjGbGvyEm8zhdO8gdqLIz7QsS6cbWy5TRd6mhmir+U64Ka8NHa1qb6s6DSe97y/2eaU7WOxTA64DiooomXDbw==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  '@tanstack/virtual-core@3.19.13':
-    resolution: {integrity: sha512-CyCvMm7m5JuvPW6eMPZkZBZk6diySrlUQNNRpQPiEnh2vakyghx82Hw3wW2THFUsl6xJ6uM4lSUaiA2T0oYW8w==}
+  '@tanstack/virtual-core@3.19.17':
+    resolution: {integrity: sha512-oPqgWxdEaEVPdksi76yQ0IuLWA/mPv/ThES3pbTVicrnHOhDAYJMWOrigfPwgTZO0LrebMM/TEW8/VqZWpNCrw==}
 
   '@testing-library/dom@10.4.2':
     resolution: {integrity: sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q==}
@@ -4312,27 +4312,27 @@ snapshots:
     dependencies:
       postcss-selector-parser: 7.2.1
 
-  '@digdir/designsystemet-css@1.24.1':
+  '@digdir/designsystemet-css@1.25.0':
     dependencies:
-      '@digdir/designsystemet-types': 1.24.1
+      '@digdir/designsystemet-types': 1.25.0
 
-  '@digdir/designsystemet-react@1.24.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@digdir/designsystemet-react@1.25.0(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@digdir/designsystemet-types': 1.24.1
-      '@digdir/designsystemet-web': 1.24.1
+      '@digdir/designsystemet-types': 1.25.0
+      '@digdir/designsystemet-web': 1.25.0
       '@floating-ui/dom': 1.8.0
       '@floating-ui/react': 0.26.23(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-slot': 1.5.1(@types/react@19.3.3)(react@19.3.1)
-      '@tanstack/react-virtual': 3.14.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-virtual': 3.14.32(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       clsx: 2.1.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
 
-  '@digdir/designsystemet-types@1.24.1': {}
+  '@digdir/designsystemet-types@1.25.0': {}
 
-  '@digdir/designsystemet-web@1.24.1':
+  '@digdir/designsystemet-web@1.25.0':
     dependencies:
       '@floating-ui/dom': 1.8.0
       '@u-elements/u-combobox': 2.1.5
@@ -4340,10 +4340,10 @@ snapshots:
       '@u-elements/u-details': 1.0.0
       '@u-elements/u-tabs': 1.0.4
 
-  '@digdir/designsystemet@1.24.1(@types/node@26.6.11)':
+  '@digdir/designsystemet@1.25.0(@types/node@26.6.11)':
     dependencies:
       '@commander-js/extra-typings': 15.1.0(commander@15.1.0)
-      '@digdir/designsystemet-types': 1.24.1
+      '@digdir/designsystemet-types': 1.25.0
       '@inquirer/confirm': 6.4.1(@types/node@26.6.11)
       '@tokens-studio/sd-transforms': 2.0.3(style-dictionary@5.8.0)
       '@tokens-studio/types': 0.5.2
@@ -5149,13 +5149,13 @@ snapshots:
       '@types/react': 19.3.3
       '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
-  '@tanstack/react-virtual@3.14.28(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@tanstack/react-virtual@3.14.32(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@tanstack/virtual-core': 3.19.13
+      '@tanstack/virtual-core': 3.19.17
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@tanstack/virtual-core@3.19.13': {}
+  '@tanstack/virtual-core@3.19.17': {}
 
   '@testing-library/dom@10.4.2':
     dependencies:

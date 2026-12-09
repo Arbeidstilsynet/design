@@ -30,8 +30,8 @@
     "circular": "pnpm dlx madge --circular --extensions \"js,jsx,ts,tsx\" --exclude \"\" ."
   },
   "dependencies": {
-    "@digdir/designsystemet-react": "1.24.1",
-    "@digdir/designsystemet-types": "1.24.1",
+    "@digdir/designsystemet-react": "1.25.0",
+    "@digdir/designsystemet-types": "1.25.0",
     "@navikt/aksel-icons": "^8.24.0",
     "@radix-ui/react-slot": "^1.5.1",
     "clsx": "^2.1.1",
