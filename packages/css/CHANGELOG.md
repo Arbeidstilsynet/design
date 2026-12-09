@@ -1,5 +1,37 @@
 # @arbeidstilsynet/design-css
 
+## 0.14.0
+
+Released: 2026-12-09
+
+### Minor Changes
+
+- **EnvironmentBanner**: New component 🎉 Shows the current environment, e.g. "Testmiljø", in a banner above `Header`. ([#1553](https://github.com/Arbeidstilsynet/design/pull/1553))
+
+- **Button**, **Link**, **Chip**: Remove style overrides, now uses the Designsystemet styles. ([#1531](https://github.com/Arbeidstilsynet/design/pull/1531))
+
+- **Header**: ⚠️ Breaking: The `at-header__*` classes are removed. Only the root keeps a class (`at-header`). Instead of targeting `.at-header__container`, style the root through `className`. Parts use `data-header="title|logo|illustration|navbar|menu|menu-row|menu-icon|menu-badge|mobile"`, and `Header.MenuBadge` replaces its `color` prop with `data-color`. ([#1557](https://github.com/Arbeidstilsynet/design/pull/1557))
+
+  **FilePicker**: ⚠️ Breaking: The `at-filepicker-*`, `is-drag` and `has-error` classes are removed. Only the root keeps a class (`at-filepicker`). To target parts, use `data-filepicker="dropzone|files|errors"`. The dropzone button has `data-dragging` while a file is dragged over it and `data-error` when there are errors.
+
+  **Steps**: ⚠️ Breaking: The `at-steps__*` classes are removed. Only the root keeps a class (`at-steps`). Each step is `.at-steps > li` and keeps its `data-state`. Other parts use `data-steps="mark|title|description|details"`.
+
+- **Theme**: Importing `@arbeidstilsynet/design-css/theme.css` in TypeScript now narrows `Color` to the theme's colors, so `data-color` suggests them. `data-color` on Gnist components also suggests the severity colors and still accepts any string, like on Designsystemet's components. `@arbeidstilsynet/design-react` now also exports the `SeverityColors` type. ([#1562](https://github.com/Arbeidstilsynet/design/pull/1562))
+
+- **Theme**: The theme from `@arbeidstilsynet/design-theme` is now part of this package, and `@arbeidstilsynet/design-theme` will no longer be updated. To migrate, replace `import "@arbeidstilsynet/design-theme"` or `import "@arbeidstilsynet/design-theme/arbeidstilsynet.css"` with `import "@arbeidstilsynet/design-css/theme.css"`, then uninstall `@arbeidstilsynet/design-theme`. `.css` subpath imports of the package's CSS and its upstream component CSS now also resolve types, so TypeScript with `noUncheckedSideEffectImports` doesn't need a `*.css` declaration for them. ([#1562](https://github.com/Arbeidstilsynet/design/pull/1562))
+
+### Patch Changes
+
+- Update Designsystemet to [1.25.0](https://github.com/digdir/designsystemet/releases/tag/v1.25.0). **Popover** and **Dropdown** no longer flash in the wrong place for a frame when opened, and **Tooltip** repositions when its text changes. **Suggestion** has more space between the input and chips. Read-only inputs and selects no longer accept dropped content. ([#1573](https://github.com/Arbeidstilsynet/design/pull/1573))
+
+- **CSS**: `@digdir/designsystemet-css` is now a devDependency, since its CSS is bundled into this package at build time. ([#1562](https://github.com/Arbeidstilsynet/design/pull/1562))
+
+- **CSS**: Minify the published CSS. The build never set `NODE_ENV=production`, so cssnano was skipped. ([#1549](https://github.com/Arbeidstilsynet/design/pull/1549))
+
+- **Theme**: In light mode, `accent` `text-default` is darker (`#04312D`), so it looks less green. ([#1571](https://github.com/Arbeidstilsynet/design/pull/1571))
+
+- **Theme**: In light mode, the `warning` text and border colors are browner and darker, so they match the rest of the warning colors. `text-subtle` now has enough contrast against white. ([#1571](https://github.com/Arbeidstilsynet/design/pull/1571))
+
 ## 0.13.0
 
 Released: 2026-12-03

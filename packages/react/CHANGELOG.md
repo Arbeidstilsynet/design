@@ -1,5 +1,33 @@
 # @arbeidstilsynet/design-react
 
+## 0.14.0
+
+Released: 2026-12-09
+
+### Minor Changes
+
+- **EnvironmentBanner**: New component 🎉 Shows the current environment, e.g. "Testmiljø", in a banner above `Header`. ([#1553](https://github.com/Arbeidstilsynet/design/pull/1553))
+
+- **Header**: ⚠️ Breaking: The `at-header__*` classes are removed. Only the root keeps a class (`at-header`). Instead of targeting `.at-header__container`, style the root through `className`. Parts use `data-header="title|logo|illustration|navbar|menu|menu-row|menu-icon|menu-badge|mobile"`, and `Header.MenuBadge` replaces its `color` prop with `data-color`. ([#1557](https://github.com/Arbeidstilsynet/design/pull/1557))
+
+  **FilePicker**: ⚠️ Breaking: The `at-filepicker-*`, `is-drag` and `has-error` classes are removed. Only the root keeps a class (`at-filepicker`). To target parts, use `data-filepicker="dropzone|files|errors"`. The dropzone button has `data-dragging` while a file is dragged over it and `data-error` when there are errors.
+
+  **Steps**: ⚠️ Breaking: The `at-steps__*` classes are removed. Only the root keeps a class (`at-steps`). Each step is `.at-steps > li` and keeps its `data-state`. Other parts use `data-steps="mark|title|description|details"`.
+
+- **Theme**: Importing `@arbeidstilsynet/design-css/theme.css` in TypeScript now narrows `Color` to the theme's colors, so `data-color` suggests them. `data-color` on Gnist components also suggests the severity colors and still accepts any string, like on Designsystemet's components. `@arbeidstilsynet/design-react` now also exports the `SeverityColors` type. ([#1562](https://github.com/Arbeidstilsynet/design/pull/1562))
+
+### Patch Changes
+
+- Update Designsystemet to [1.25.0](https://github.com/digdir/designsystemet/releases/tag/v1.25.0). **Popover** and **Dropdown** no longer flash in the wrong place for a frame when opened, and **Tooltip** repositions when its text changes. **Suggestion** has more space between the input and chips. Read-only inputs and selects no longer accept dropped content. ([#1573](https://github.com/Arbeidstilsynet/design/pull/1573))
+
+- Types now work with `moduleResolution` `"node16"` and `"nodenext"`. ([#1570](https://github.com/Arbeidstilsynet/design/pull/1570))
+
+- Mark the package as free of side effects (`"sideEffects": false`), so bundlers can drop unused components. ([#1570](https://github.com/Arbeidstilsynet/design/pull/1570))
+
+- Updated dependency `@navikt/aksel-icons` to `^8.24.0`. ([#1538](https://github.com/Arbeidstilsynet/design/pull/1538))
+
+- Updated dependency `@radix-ui/react-slot` to `^1.5.1`. ([#1560](https://github.com/Arbeidstilsynet/design/pull/1560))
+
 ## 0.13.0
 
 Released: 2026-12-03
