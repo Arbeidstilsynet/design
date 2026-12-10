@@ -18,6 +18,7 @@ export function ColorsSwatches() {
     if (!parentRef.current) return;
     const themeColors = getGroupedThemeColors(parentRef.current);
     setColors(themeColors);
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies
   }, [scheme, dataColor]);
 
   return (
