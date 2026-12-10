@@ -7,7 +7,7 @@ import classes from "./ColorsSwatches.module.css";
 import { getGroupedThemeColors } from "./getThemeColors";
 
 export function ColorsSwatches() {
-  const parentRef = useRef(null);
+  const parentRef = useRef<HTMLDivElement>(null);
   const [scheme, setScheme] = useState("light");
   const [colors, setColors] = useState<
     ReturnType<typeof getGroupedThemeColors>
@@ -15,11 +15,18 @@ export function ColorsSwatches() {
   const [dataColor, setDataColor] = useState("accent");
 
   useEffect(() => {
-    if (!parentRef.current) return;
-    const themeColors = getGroupedThemeColors(parentRef.current);
-    setColors(themeColors);
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies
-  }, [scheme, dataColor]);
+    const parent = parentRef.current;
+    if (!parent) return;
+    const updateColors = () => setColors(getGroupedThemeColors(parent));
+    updateColors();
+
+    // The computed colors depend on these attributes, so re-read them on change
+    const observer = new MutationObserver(updateColors);
+    observer.observe(parent, {
+      attributeFilter: ["data-color", "data-color-scheme"],
+    });
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <Unstyled>
