@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
-import preview from "../../../../../apps/storybook/.storybook/preview";
-import { FilePicker, type FilePickerItem, type FilePickerProps } from "..";
+import { FilePicker, type FilePickerItem } from "..";
 import { Label, Paragraph } from "../..";
+import preview from "../../../../../apps/storybook/.storybook/preview";
 import { createMockFile, createMockFileInKb } from "./utils";
 
 const meta = preview.meta({
@@ -10,19 +10,16 @@ const meta = preview.meta({
   parameters: {
     layout: "padded",
   },
-  // `files` and `errors` are required props, but several stories leave them
-  // unset. Typing them as provided here keeps them optional per story.
   args: {
+    files: null,
+    errors: null,
     onAdd: (files) => {
       console.log(`onAdd called with ${files.length} files`);
     },
     onRemove: (id) => {
       console.log(`onRemove called with id ${id}`);
     },
-  } as Pick<
-    FilePickerProps<string | number>,
-    "onAdd" | "onRemove" | "files" | "errors"
-  >,
+  },
   subcomponents: {
     ["FilePicker.Dropzone"]: FilePicker.Dropzone,
     ["FilePicker.Files"]: FilePicker.Files,
