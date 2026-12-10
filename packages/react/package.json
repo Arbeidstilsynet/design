@@ -39,9 +39,9 @@
   },
   "devDependencies": {
     "@arbeidstilsynet/design-css": "workspace:*",
-    "@storybook/addon-docs": "11.0.2",
-    "@storybook/addon-vitest": "11.0.2",
-    "@storybook/react-vite": "11.0.2",
+    "@storybook/addon-docs": "11.0.3",
+    "@storybook/addon-vitest": "11.0.3",
+    "@storybook/react-vite": "11.0.3",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
@@ -53,7 +53,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-toastify": "11.2.0",
-    "storybook": "11.0.2",
+    "storybook": "11.0.3",
     "tsdown": "0.23.8",
     "typescript": "7.0.2"
   },
