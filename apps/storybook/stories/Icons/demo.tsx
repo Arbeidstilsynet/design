@@ -2,7 +2,6 @@ import {
   Button,
   Fieldset,
   Radio,
-  Size,
   useRadioGroup,
 } from "@arbeidstilsynet/design-react";
 import { CloudIcon } from "@navikt/aksel-icons";
@@ -22,7 +21,7 @@ export function IconsDemo() {
         ))}
       </Fieldset>
 
-      <Button icon aria-label="Close" data-size={value as Size}>
+      <Button icon aria-label="Close" data-size={value}>
         <CloudIcon aria-hidden />
       </Button>
     </div>
