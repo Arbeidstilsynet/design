@@ -12,8 +12,6 @@ const meta = preview.meta({
   component: Dropdown,
   // Gnist: so Controls shows a tab per compound part.
   subcomponents: {
-    "Dropdown.TriggerContext": Dropdown.TriggerContext,
-    "Dropdown.Trigger": Dropdown.Trigger,
     "Dropdown.Heading": Dropdown.Heading,
     "Dropdown.List": Dropdown.List,
     "Dropdown.Item": Dropdown.Item,
