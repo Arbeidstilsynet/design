@@ -33,7 +33,7 @@
     "@digdir/designsystemet-react": "1.25.0",
     "@digdir/designsystemet-types": "1.25.0",
     "@navikt/aksel-icons": "^8.24.0",
-    "@radix-ui/react-slot": "^1.5.1",
+    "@radix-ui/react-slot": "^1.5.2",
     "clsx": "^2.1.1",
     "react-dropzone": "^20.2.1"
   },
