@@ -1,6 +1,6 @@
-import { Dropdown, Switch } from "@arbeidstilsynet/design-react";
+import { Button, Dropdown, Switch } from "@arbeidstilsynet/design-react";
 import { Unstyled } from "@storybook/addon-docs/blocks";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import { ColorPalette } from "./ColorPalette";
 import classes from "./ColorsSwatches.module.css";
@@ -8,6 +8,7 @@ import { getGroupedThemeColors } from "./getThemeColors";
 
 export function ColorsSwatches() {
   const parentRef = useRef<HTMLDivElement>(null);
+  const dropdownId = useId();
   const [scheme, setScheme] = useState("light");
   const [colors, setColors] = useState<
     ReturnType<typeof getGroupedThemeColors>
@@ -48,30 +49,33 @@ export function ColorsSwatches() {
               setScheme(scheme === "light" ? "dark" : "light");
             }}
           />
-          <Dropdown.TriggerContext>
-            <Dropdown.Trigger className={classes.triggerButton} data-size="sm">
-              [data-color="{dataColor}"]
-            </Dropdown.Trigger>
-            <Dropdown
-              placement="bottom-end"
-              className={classes.dropdownContent}
-            >
-              <Dropdown.List>
-                {Object.keys(colors.ordinary).map((color) => (
-                  <Dropdown.Item key={color}>
-                    <Dropdown.Button
-                      data-color={color.toLowerCase()}
-                      value={color.toLowerCase()}
-                      onClick={() => setDataColor(color.toLowerCase())}
-                      className={classes.listItemButton}
-                    >
-                      {color}
-                    </Dropdown.Button>
-                  </Dropdown.Item>
-                ))}
-              </Dropdown.List>
-            </Dropdown>
-          </Dropdown.TriggerContext>
+          <Button
+            popovertarget={dropdownId}
+            className={classes.triggerButton}
+            data-size="sm"
+          >
+            [data-color="{dataColor}"]
+          </Button>
+          <Dropdown
+            id={dropdownId}
+            placement="bottom-end"
+            className={classes.dropdownContent}
+          >
+            <Dropdown.List>
+              {Object.keys(colors.ordinary).map((color) => (
+                <Dropdown.Item key={color}>
+                  <Dropdown.Button
+                    data-color={color.toLowerCase()}
+                    value={color.toLowerCase()}
+                    onClick={() => setDataColor(color.toLowerCase())}
+                    className={classes.listItemButton}
+                  >
+                    {color}
+                  </Dropdown.Button>
+                </Dropdown.Item>
+              ))}
+            </Dropdown.List>
+          </Dropdown>
         </div>
         <div className={classes.infoText}>
           <span>Semantic colors: </span>
