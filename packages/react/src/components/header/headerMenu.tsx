@@ -8,6 +8,7 @@ import { Slot } from "@radix-ui/react-slot";
 import {
   isValidElement,
   use,
+  useId,
   useLayoutEffect,
   useState,
   type HTMLAttributes,
@@ -138,6 +139,7 @@ export function HeaderMenu({
   const [headerBottom, setHeaderBottom] = useState(0);
   const { links, headerRef } = use(HeaderContext);
   const isMobile = useMediaQuery("(max-width: 48rem)");
+  const dropdownId = useId();
 
   // Calculate backdrop position when menu opens
   useLayoutEffect(() => {
@@ -164,89 +166,91 @@ export function HeaderMenu({
 
   return (
     <div data-header="menu" className={className} {...rest}>
-      <Dropdown.TriggerContext>
-        {/* Have to use a shared Dropdown.Trigger for desktop/mobile or the positioning in Popover becomes wrong */}
-        <Dropdown.Trigger variant={isMobile ? "primary" : "tertiary"}>
-          {isMobile ? (
-            <>
-              {open ? (
-                <XMarkIcon aria-hidden />
-              ) : (
-                <MenuHamburgerIcon aria-hidden />
-              )}
-              {mobileMenuText}
-            </>
-          ) : (
-            <>
-              {triggerContent}
-              {open ? (
-                <ChevronUpIcon aria-hidden />
-              ) : (
-                <ChevronDownIcon aria-hidden />
-              )}
-            </>
-          )}
-        </Dropdown.Trigger>
-
-        <Dropdown
-          open={open}
-          onOpen={() => setOpen(true)}
-          onClose={() => setOpen(false)}
-          placement="bottom"
-          /* Override translate, which was set to '10px 50px' on mobile, causing the dropdown to be misaligned */
-          style={{
-            top: isMobile ? `${headerBottom - 1}px` : undefined,
-          }}
-        >
-          {/* Navigation menu items for mobile, including Divider */}
-          <Dropdown.List>
-            {links?.map((link, index) => (
-              <Dropdown.Item
-                // oxlint-disable-next-line react/no-array-index-key
-                key={"nav-" + index}
-                data-header="mobile"
-              >
-                <div>
-                  {isValidElement(link) ? (
-                    <Slot className="ds-link">{link}</Slot>
-                  ) : (
-                    link
-                  )}
-                </div>
-              </Dropdown.Item>
-            ))}
-
-            {links && links.length > 0 && (
-              <Dropdown.Item data-header="mobile">
-                <div>
-                  <Divider />
-                </div>
-              </Dropdown.Item>
+      {/* Have to use a shared trigger for desktop/mobile or the positioning in Popover becomes wrong */}
+      <Button
+        popovertarget={dropdownId}
+        variant={isMobile ? "primary" : "tertiary"}
+      >
+        {isMobile ? (
+          <>
+            {open ? (
+              <XMarkIcon aria-hidden />
+            ) : (
+              <MenuHamburgerIcon aria-hidden />
             )}
-
-            {/* Misc menu controls that are always shown */}
-            {children && (
-              <Dropdown.Item>
-                <div>{children}</div>
-              </Dropdown.Item>
+            {mobileMenuText}
+          </>
+        ) : (
+          <>
+            {triggerContent}
+            {open ? (
+              <ChevronUpIcon aria-hidden />
+            ) : (
+              <ChevronDownIcon aria-hidden />
             )}
+          </>
+        )}
+      </Button>
 
-            {/* Mobile-only close button */}
-            <Dropdown.Item data-header="mobile">
+      <Dropdown
+        id={dropdownId}
+        open={open}
+        onOpen={() => setOpen(true)}
+        onClose={() => setOpen(false)}
+        placement="bottom"
+        /* Override translate, which was set to '10px 50px' on mobile, causing the dropdown to be misaligned */
+        style={{
+          top: isMobile ? `${headerBottom - 1}px` : undefined,
+        }}
+      >
+        {/* Navigation menu items for mobile, including Divider */}
+        <Dropdown.List>
+          {links?.map((link, index) => (
+            <Dropdown.Item
+              // oxlint-disable-next-line react/no-array-index-key
+              key={"nav-" + index}
+              data-header="mobile"
+            >
               <div>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  onClick={() => setOpen(false)}
-                >
-                  <XMarkIcon aria-hidden />
-                  {closeButtonText}
-                </Button>
+                {isValidElement(link) ? (
+                  <Slot className="ds-link">{link}</Slot>
+                ) : (
+                  link
+                )}
               </div>
             </Dropdown.Item>
-          </Dropdown.List>
-        </Dropdown>
-      </Dropdown.TriggerContext>
+          ))}
+
+          {links && links.length > 0 && (
+            <Dropdown.Item data-header="mobile">
+              <div>
+                <Divider />
+              </div>
+            </Dropdown.Item>
+          )}
+
+          {/* Misc menu controls that are always shown */}
+          {children && (
+            <Dropdown.Item>
+              <div>{children}</div>
+            </Dropdown.Item>
+          )}
+
+          {/* Mobile-only close button */}
+          <Dropdown.Item data-header="mobile">
+            <div>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => setOpen(false)}
+              >
+                <XMarkIcon aria-hidden />
+                {closeButtonText}
+              </Button>
+            </div>
+          </Dropdown.Item>
+        </Dropdown.List>
+      </Dropdown>
 
       {/* overlay */}
       {open ? <div aria-hidden style={{ top: headerBottom }} /> : null}

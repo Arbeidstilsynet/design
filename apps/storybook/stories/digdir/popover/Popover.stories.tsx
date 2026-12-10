@@ -10,11 +10,6 @@ import preview from "../../../.storybook/preview";
 const meta = preview.meta({
   title: "designsystemet.no/Popover",
   component: Popover,
-  // Gnist: so Controls shows a tab per compound part.
-  subcomponents: {
-    "Popover.TriggerContext": Popover.TriggerContext,
-    "Popover.Trigger": Popover.Trigger,
-  },
   tags: ["!autodocs"],
   parameters: {
     docs: {

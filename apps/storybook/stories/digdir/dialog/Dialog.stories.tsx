@@ -24,8 +24,6 @@ const meta = preview.meta({
   // Gnist: so Controls shows a tab per compound part.
   subcomponents: {
     "Dialog.Block": Dialog.Block,
-    "Dialog.TriggerContext": Dialog.TriggerContext,
-    "Dialog.Trigger": Dialog.Trigger,
   },
   tags: ["!autodocs"],
   parameters: {
