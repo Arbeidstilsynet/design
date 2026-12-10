@@ -33,7 +33,7 @@
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "workspace:*",
-    "eslint-plugin-storybook": "11.0.2",
+    "eslint-plugin-storybook": "11.0.3",
     "mdast-util-from-markdown": "2.1.0",
     "mdast-util-to-string": "4.0.0",
     "oxfmt": "0.82.0",
