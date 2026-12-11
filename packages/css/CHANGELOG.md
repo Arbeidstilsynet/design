@@ -1,5 +1,13 @@
 # @arbeidstilsynet/design-css
 
+## 0.14.1
+
+Released: 2026-12-11
+
+### Patch Changes
+
+- **Theme**: In light mode, `accent` `base-hover` (`#09695F`) and `base-active` (`#095D55`) are lighter, so hover and press on primary Buttons and Chips feel smoother. ([#1574](https://github.com/Arbeidstilsynet/design/pull/1574))
+
 ## 0.14.0
 
 Released: 2026-12-09

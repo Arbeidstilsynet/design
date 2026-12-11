@@ -1,6 +1,33 @@
 {
   "releases": [
     {
+      "version": "0.14.1",
+      "date": "2026-12-11",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "**Header**: The menu button opens the menu with `popovertarget` instead of the deprecated `Dropdown.Trigger`. ([#1582](https://github.com/Arbeidstilsynet/design/pull/1582))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-css"
+          ],
+          "markdown": "**Theme**: In light mode, `accent` `base-hover` (`#09695F`) and `base-active` (`#095D55`) are lighter, so hover and press on primary Buttons and Chips feel smoother. ([#1574](https://github.com/Arbeidstilsynet/design/pull/1574))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@radix-ui/react-slot` to `^1.5.3`. ([#1585](https://github.com/Arbeidstilsynet/design/pull/1585))"
+        }
+      ]
+    },
+    {
       "version": "0.14.0",
       "date": "2026-12-09",
       "changes": [

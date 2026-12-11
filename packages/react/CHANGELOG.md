@@ -1,5 +1,15 @@
 # @arbeidstilsynet/design-react
 
+## 0.14.1
+
+Released: 2026-12-11
+
+### Patch Changes
+
+- **Header**: The menu button opens the menu with `popovertarget` instead of the deprecated `Dropdown.Trigger`. ([#1582](https://github.com/Arbeidstilsynet/design/pull/1582))
+
+- Updated dependency `@radix-ui/react-slot` to `^1.5.3`. ([#1585](https://github.com/Arbeidstilsynet/design/pull/1585))
+
 ## 0.14.0
 
 Released: 2026-12-09
