@@ -30,7 +30,7 @@
     "@digdir/designsystemet": "1.25.0",
     "@scaleway/changesets-renovate": "4.0.8",
     "@types/mdast": "4.0.4",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "workspace:*",
     "eslint-plugin-storybook": "11.0.3",
