@@ -1,4 +1,4 @@
-FROM ghcr.io/pnpm/pnpm:12@sha256:c1e1c5314d3d41c540c138073b33094f482ebbff3e8b6f80e3ad62157664377c AS base
+FROM ghcr.io/pnpm/pnpm:12@sha256:bdf57aeab28e9ebf9c0f0c56b19f6211c919e2d7b7d485542ec99bd4aa842f37 AS base
 
 FROM base AS builder
 
