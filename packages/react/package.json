@@ -35,7 +35,7 @@
     "@navikt/aksel-icons": "^8.24.0",
     "@radix-ui/react-slot": "^1.5.3",
     "clsx": "^2.1.1",
-    "react-dropzone": "^20.2.2"
+    "react-dropzone": "^20.2.3"
   },
   "devDependencies": {
     "@arbeidstilsynet/design-css": "workspace:*",
