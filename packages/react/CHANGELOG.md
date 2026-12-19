@@ -1,5 +1,13 @@
 # @arbeidstilsynet/design-react
 
+## 0.14.2
+
+Released: 2026-12-19
+
+### Patch Changes
+
+- Updated dependency `react-dropzone` to `^20.2.2`. ([#1606](https://github.com/Arbeidstilsynet/design/pull/1606))
+
 ## 0.14.1
 
 Released: 2026-12-11

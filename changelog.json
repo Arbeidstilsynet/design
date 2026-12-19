@@ -1,6 +1,19 @@
 {
   "releases": [
     {
+      "version": "0.14.2",
+      "date": "2026-12-19",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `react-dropzone` to `^20.2.2`. ([#1606](https://github.com/Arbeidstilsynet/design/pull/1606))"
+        }
+      ]
+    },
+    {
       "version": "0.14.1",
       "date": "2026-12-11",
       "changes": [
