@@ -202,8 +202,8 @@ importers:
         specifier: 7.1.0
         version: 7.1.0
       '@digdir/designsystemet':
-        specifier: 1.25.0
-        version: 1.25.0(@types/node@26.6.11)
+        specifier: 1.26.0
+        version: 1.26.0(@types/node@26.6.11)
       '@scaleway/changesets-renovate':
         specifier: 4.0.8
         version: 4.0.8(@changesets/cli@3.2.0)(supports-color@11.0.0)
@@ -338,12 +338,12 @@ importers:
   packages/css:
     dependencies:
       '@digdir/designsystemet-types':
-        specifier: 1.25.0
-        version: 1.25.0
+        specifier: 1.26.0
+        version: 1.26.0
     devDependencies:
       '@digdir/designsystemet-css':
-        specifier: 1.25.0
-        version: 1.25.0
+        specifier: 1.26.0
+        version: 1.26.0
       '@types/node':
         specifier: 26.6.11
         version: 26.6.11
@@ -375,11 +375,11 @@ importers:
   packages/react:
     dependencies:
       '@digdir/designsystemet-react':
-        specifier: 1.25.0
-        version: 1.25.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 1.26.0
+        version: 1.26.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@digdir/designsystemet-types':
-        specifier: 1.25.0
-        version: 1.25.0
+        specifier: 1.26.0
+        version: 1.26.0
       '@navikt/aksel-icons':
         specifier: ^8.24.0
         version: 8.24.0
@@ -622,23 +622,23 @@ packages:
     peerDependencies:
       postcss-selector-parser: ^7.1.1
 
-  '@digdir/designsystemet-css@1.25.0':
-    resolution: {integrity: sha512-w9XWJf6BtyK4ORdUeZUNf08ZFna1kvAZHBHIqzH0GpelOGlFOlwnGOCi+Znkfs1jdpG4d68Gm6TiUYpLDBZPzQ==}
+  '@digdir/designsystemet-css@1.26.0':
+    resolution: {integrity: sha512-FBefmiaMRDEwMC0KuyZnh818XHD1VPHBy2HifUwnjfMlpxyUtuUyEAs8pHVb5Vq1H9P6Y0/FVT7kqx1TpKXHqA==}
 
-  '@digdir/designsystemet-react@1.25.0':
-    resolution: {integrity: sha512-wBc9jwLyrZlWjZ0KmQy9X69O5ngOehPn4zt0M/2NQWMIU8A5H9IVp+BU8FWVZuWzsMLUXeaLLFtVbxYyGSqTqA==}
+  '@digdir/designsystemet-react@1.26.0':
+    resolution: {integrity: sha512-LXumM/QeMCHXkup4wtwTlkW4B6ch4DPoe5c0lzsKQPVSnmogSaMEH+lGKAuBuHUNfVAxerC0skhJN0inOfVZuA==}
     peerDependencies:
       react: '>=18.3.1 || ^19.0.0'
       react-dom: '>=18.3.1 || ^19.0.0'
 
-  '@digdir/designsystemet-types@1.25.0':
-    resolution: {integrity: sha512-3+xw3Cr9MzQbpTtEHhpWHfemC9hUncIS2GoI0qIF6GpakErAFDwiXcDt5//E20a4rp4z/o7j92zthOS92G3DRg==}
+  '@digdir/designsystemet-types@1.26.0':
+    resolution: {integrity: sha512-x7roZTu74TXVl7S/P+9MKp2EuFEvIY0Ab2K7ZSIlmK+2uvIAyI6VtO7nTarmxfNnmgveU2VST+/OIiEZKWg2dw==}
 
-  '@digdir/designsystemet-web@1.25.0':
-    resolution: {integrity: sha512-XWwfJ18F0kEEjMNnhPk7EKHMiRh/S9o4hY1mTeTW/VpxeW/JruycraTpl8jBHAgHqajr8+Q/eLr8DE5jvB7z5A==}
+  '@digdir/designsystemet-web@1.26.0':
+    resolution: {integrity: sha512-IYRiUWJki0p06LJagdLxYQp7xT4KvZfltRinvaPyOVBNokb9A1zF7CV1bFcKDz7sCmDoDLKyfqakZT7hUYir4g==}
 
-  '@digdir/designsystemet@1.25.0':
-    resolution: {integrity: sha512-TJVOdqsdKwnfvpTeDtrp9Up1ASSBc3HEHs2J3D9lBfUlqZv+oPwGXet3nP9M8NK2FdapubqytumffSvvpVvbJQ==}
+  '@digdir/designsystemet@1.26.0':
+    resolution: {integrity: sha512-PAPBdr87D0lNzrC7B49M5ZFg2oCELlcHzkgQDLWRwD9MN9GjUIxFbS26MW5DmOL80xu3UePWlObY77e9YJoDww==}
     engines: {node: '>=22.12.0'}
     hasBin: true
 
@@ -834,12 +834,12 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@inquirer/ansi@2.1.1':
-    resolution: {integrity: sha512-WwCc5T9554vU/M3W6mztOJvZK/5RgMwQsGlSZSZpKA/H2IfsTWIPdn1WiS8+HHjhe3H0IsmQCXUlDbvGM6vvuA==}
+  '@inquirer/ansi@2.1.2':
+    resolution: {integrity: sha512-gs91nc/KlpNAEWKdSrxZ+Sqwv/IxWMXvGkORdr0gmAz1eDre1o9Y7RCusRMS78TvUyNGiy+nPjQpIsMk2FDZfg==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
 
-  '@inquirer/confirm@6.4.1':
-    resolution: {integrity: sha512-ZLvGnS/+OtditM3RxULWDI3FVl3lR8mvh1ljZ8GCK8XKyfjI6Fq+ni6/2gbbH6n3gj6tinfNbE3QPplZ/xNVtQ==}
+  '@inquirer/confirm@6.4.2':
+    resolution: {integrity: sha512-4vqBFW+CLfZRwfA5DHAPMvpR3KA7JEoWEpiqkQFAEKKodc60R5I4P2Cus0dKP5hQokkhzvp3plGuhqHY0gvq7A==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -847,8 +847,8 @@ packages:
       '@types/node':
         optional: true
 
-  '@inquirer/core@12.1.1':
-    resolution: {integrity: sha512-JrVSjoB/+B4le+A/0GyZGv/oIK30KgGNUA0eVtEMNQLUmdpizfyXM0zglUZnwTtHLjpKGRlU/q6Iv5z2GYQw9w==}
+  '@inquirer/core@12.1.2':
+    resolution: {integrity: sha512-nKOyNA7cimSDAxFP0P4kl4cOpt1FsGghAlh/PQBoHoz4tKmg9PWhlGD2OEJMuZevR3g8X4SVNrIo7Z6iRzCC4Q==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -860,8 +860,8 @@ packages:
     resolution: {integrity: sha512-63AOoKi9Wlsd1G+X5dKRg15GzN/WIEf0VghxHkcVn9JswideMlwq40qJMAO3II6JyhpDZPmi3CmVKjwOSYBAmA==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
 
-  '@inquirer/type@4.3.1':
-    resolution: {integrity: sha512-WzfM7UPG5F8fhKPey5pTkAZQrGcGjOHbm6YLotuDdiuAkXEHiHSZh59yNeZs4RyrMHcZEZrl+GOcuLzzfLKJqg==}
+  '@inquirer/type@4.3.2':
+    resolution: {integrity: sha512-8qv52TJcz1pUvUcZ4VFJ2xSQQEI3DVbCUJFfVORQ6qAqgb8XaUuNZaZ6ET3D8p9ZBv2dWvNAKPamXNYk+o2vig==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -4320,14 +4320,14 @@ snapshots:
     dependencies:
       postcss-selector-parser: 7.2.1
 
-  '@digdir/designsystemet-css@1.25.0':
+  '@digdir/designsystemet-css@1.26.0':
     dependencies:
-      '@digdir/designsystemet-types': 1.25.0
+      '@digdir/designsystemet-types': 1.26.0
 
-  '@digdir/designsystemet-react@1.25.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@digdir/designsystemet-react@1.26.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@digdir/designsystemet-types': 1.25.0
-      '@digdir/designsystemet-web': 1.25.0
+      '@digdir/designsystemet-types': 1.26.0
+      '@digdir/designsystemet-web': 1.26.0
       '@floating-ui/dom': 1.8.0
       '@floating-ui/react': 0.26.23(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@radix-ui/react-slot': 1.5.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -4339,9 +4339,9 @@ snapshots:
       - '@types/react'
       - '@types/react-dom'
 
-  '@digdir/designsystemet-types@1.25.0': {}
+  '@digdir/designsystemet-types@1.26.0': {}
 
-  '@digdir/designsystemet-web@1.25.0':
+  '@digdir/designsystemet-web@1.26.0':
     dependencies:
       '@floating-ui/dom': 1.8.0
       '@u-elements/u-combobox': 2.1.5
@@ -4349,11 +4349,11 @@ snapshots:
       '@u-elements/u-details': 1.0.0
       '@u-elements/u-tabs': 1.0.4
 
-  '@digdir/designsystemet@1.25.0(@types/node@26.6.11)':
+  '@digdir/designsystemet@1.26.0(@types/node@26.6.11)':
     dependencies:
       '@commander-js/extra-typings': 15.1.0(commander@15.1.0)
-      '@digdir/designsystemet-types': 1.25.0
-      '@inquirer/confirm': 6.4.1(@types/node@26.6.11)
+      '@digdir/designsystemet-types': 1.26.0
+      '@inquirer/confirm': 6.4.2(@types/node@26.6.11)
       '@tokens-studio/sd-transforms': 2.0.3(style-dictionary@5.8.0)
       '@tokens-studio/types': 0.5.2
       chroma-js: 3.3.0
@@ -4495,20 +4495,20 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@inquirer/ansi@2.1.1': {}
+  '@inquirer/ansi@2.1.2': {}
 
-  '@inquirer/confirm@6.4.1(@types/node@26.6.11)':
+  '@inquirer/confirm@6.4.2(@types/node@26.6.11)':
     dependencies:
-      '@inquirer/core': 12.1.1(@types/node@26.6.11)
-      '@inquirer/type': 4.3.1(@types/node@26.6.11)
+      '@inquirer/core': 12.1.2(@types/node@26.6.11)
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
     optionalDependencies:
       '@types/node': 26.6.11
 
-  '@inquirer/core@12.1.1(@types/node@26.6.11)':
+  '@inquirer/core@12.1.2(@types/node@26.6.11)':
     dependencies:
-      '@inquirer/ansi': 2.1.1
+      '@inquirer/ansi': 2.1.2
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.1(@types/node@26.6.11)
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
       cli-width: 4.1.0
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
@@ -4519,7 +4519,7 @@ snapshots:
 
   '@inquirer/figures@2.1.1': {}
 
-  '@inquirer/type@4.3.1(@types/node@26.6.11)':
+  '@inquirer/type@4.3.2(@types/node@26.6.11)':
     optionalDependencies:
       '@types/node': 26.6.11
 
