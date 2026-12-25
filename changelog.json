@@ -1,6 +1,26 @@
 {
   "releases": [
     {
+      "version": "0.14.2",
+      "date": "2026-12-25",
+      "changes": [
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `@radix-ui/react-slot` to `^1.5.4`. ([#1626](https://github.com/Arbeidstilsynet/design/pull/1626))"
+        },
+        {
+          "type": "patch",
+          "packages": [
+            "@arbeidstilsynet/design-react"
+          ],
+          "markdown": "Updated dependency `react-dropzone` to `^20.2.2`. ([#1606](https://github.com/Arbeidstilsynet/design/pull/1606))"
+        }
+      ]
+    },
+    {
       "version": "0.14.1",
       "date": "2026-12-11",
       "changes": [

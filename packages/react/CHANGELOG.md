@@ -1,5 +1,15 @@
 # @arbeidstilsynet/design-react
 
+## 0.14.2
+
+Released: 2026-12-25
+
+### Patch Changes
+
+- Updated dependency `@radix-ui/react-slot` to `^1.5.4`. ([#1626](https://github.com/Arbeidstilsynet/design/pull/1626))
+
+- Updated dependency `react-dropzone` to `^20.2.2`. ([#1606](https://github.com/Arbeidstilsynet/design/pull/1606))
+
 ## 0.14.1
 
 Released: 2026-12-11

@@ -1,5 +1,11 @@
 # @arbeidstilsynet/design-css
 
+## 0.14.2
+
+Released: 2026-12-25
+
+No changes in this release.
+
 ## 0.14.1
 
 Released: 2026-12-11
